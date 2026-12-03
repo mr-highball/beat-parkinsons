@@ -139,11 +139,12 @@ def main():
     parser.add_argument("--revision", default=DEFAULT_REVISION)
     parser.add_argument("--reuse-from-revision", help="allow a verified path/blob with identical physical size and mtime from this prior Git revision")
     parser.add_argument("--normal-io", action="store_true", help="use after other heavy disk work is released")
+    parser.add_argument("--checkpoint-every", type=int, default=1024, help="verified paths per durable SQLite commit")
     parser.add_argument("--files-per-second", type=int, default=175)
     parser.add_argument("--mib-per-second", type=int, default=12)
     parser.add_argument("--stop-utc", help="optional ISO timestamp at which to save progress and stop")
     opt = parser.parse_args()
-    if opt.files_per_second <= 0 or opt.mib_per_second <= 0:
+    if opt.files_per_second <= 0 or opt.mib_per_second <= 0 or opt.checkpoint_every <= 0:
         parser.error("positive rate limits required")
     stop = datetime.fromisoformat(opt.stop_utc).astimezone(timezone.utc) if opt.stop_utc else None
     root = Path(git("rev-parse", "--show-toplevel").decode().strip()).resolve()
@@ -192,6 +193,8 @@ def main():
     counts = collections.Counter()
     CACHE.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(CACHE / "verified.sqlite")
+    journal = db.execute("PRAGMA journal_mode=PERSIST").fetchone()[0]
+    db.execute("PRAGMA synchronous=FULL")
     db.execute("CREATE TABLE IF NOT EXISTS verified (revision TEXT, method TEXT, path TEXT, oid TEXT, size INTEGER, mtime INTEGER, verdict TEXT, PRIMARY KEY (revision, method, path))")
     cached = {row[0]: row[1:] for row in db.execute("SELECT path, oid, size, mtime, verdict FROM verified WHERE revision=? AND method=?", (revision, METHOD))}
     reuse_revision = None
@@ -201,6 +204,7 @@ def main():
         if reuse_revision != revision:
             prior_cached = {row[0]: row[1:] for row in db.execute("SELECT path, oid, size, mtime, verdict FROM verified WHERE revision=? AND method=?", (reuse_revision, METHOD))}
     reused_from_prior = 0
+    matching_prior_signatures = 0
     started = utc()
     tic = time.monotonic()
     prior_clock = tic
@@ -216,6 +220,8 @@ def main():
             atomic_json(CACHE / "progress.json", {"checked": examined, "total": len(tree), "revision": revision, "utc": utc(), "counts": counts, "errors": errors, "paused_at_requested_time": True})
             return 2
         physical = before.get(name)
+        if physical is not None and name in prior_cached and prior_cached[name][:3] == (oid, physical[1], physical[2]) and prior_cached[name][3] in ACCEPTED:
+            matching_prior_signatures += 1
         if physical is None:
             verdict, detail = "missing", ""
         elif physical[0] != "file":
@@ -242,13 +248,14 @@ def main():
             errors.append({"path": name, "git_blob": oid, "status": verdict, "detail": detail})
             print("EXCEPTION", name, verdict, detail, flush=True)
         ordered_digest.update(f"{name}\t{oid}\t{verdict}\n".encode("utf-8"))
-        if examined % 128 == 0:
+        if examined % opt.checkpoint_every == 0:
             db.commit()
-            # Limit both seek/open pressure and bandwidth while the Oracle indexes.
+        if examined % 32 == 0:
+            # Throttle independently of durable transaction size.
             elapsed = time.monotonic() - tic
             target = max((examined - resumed) / opt.files_per_second, bytes_read / (opt.mib_per_second * 1024 * 1024))
             if target > elapsed:
-                time.sleep(min(target - elapsed, 2))
+                time.sleep(target - elapsed)
         if time.monotonic() - prior_clock > 30:
             atomic_json(CACHE / "progress.json", {"checked": examined, "total": len(tree), "revision": revision, "utc": utc(), "counts": counts, "errors": errors})
             print(f"{utc()} {examined}/{len(tree)} {dict(counts)}", flush=True)
@@ -264,6 +271,7 @@ def main():
         "reader": {"workers": 1, "block_bytes": BLOCK, "priority": priority, "target_files_per_second": opt.files_per_second, "target_bytes_per_second": opt.mib_per_second * 1024 * 1024},
         "expected_paths": len(tree), "regular_files_on_disk": sum(row[0] == "file" for row in after.values()),
         "committed_bytes": sum(row[1] for row in tree.values()), "physical_bytes": sum(row[1] for row in after.values()),
+        "checkpoint_every_paths": opt.checkpoint_every, "sqlite_journal_mode": journal, "matching_signatures_in_prior_revision": matching_prior_signatures,
         "reread_paths": examined - resumed, "resumed_verified_paths": resumed, "reuse_from_revision": reuse_revision,
         "verified_paths_reused_from_that_prior_revision": reused_from_prior, "counts": counts,
         "absent_paths": missing, "unexpected_paths": extras, "unstable_paths": changed, "verification_errors": errors,

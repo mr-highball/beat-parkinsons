@@ -110,4 +110,3 @@ if __name__ == "__main__":
     parser.add_argument("--label", default="")
     args = parser.parse_args()
     print(json.dumps(check(args.root, args.revision, args.packet, args.label), indent=2))
-

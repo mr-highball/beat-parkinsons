@@ -117,13 +117,28 @@ def render(revision):
     oracle_base = unique(table("oracle-baseline.tsv"), "id")
     eligible = set(baseline)
     check(len(eligible) == 886 and eligible == queue.keys() == oracle_base.keys(), "Baseline cohort mismatch")
-    group_rows = {}
+    group_rows, originals = {}, {}
     for group in "abcde":
         path = group + "/dispositions.tsv"
-        for cid, r in unique(table(path), "id").items():
-            check(cid not in group_rows and queue[cid]["per_claim_record"] == f"{path} row {cid}", f"{cid} reviewer pointer")
-            group_rows[cid] = r
+        originals[path] = unique(table(path), "id")
+        for cid in originals[path]:
+            check(cid not in group_rows, f"{cid} duplicate reviewer ownership")
+            group_rows[cid] = group
     check(group_rows.keys() == eligible, "Reviewer coverage")
+    resolved = {}
+    for cid, group in group_rows.items():
+        path, separator, row_id = queue[cid]["per_claim_record"].rpartition(" row ")
+        check(separator and row_id == cid, f"{cid} reviewer pointer")
+        permitted = {group + "/dispositions.tsv", group + "/full-native-addendum/dispositions-replace.tsv"}
+        check(path in permitted, f"{cid} reviewer path {path}")
+        if path not in originals:
+            originals[path] = unique(table(path), "id")
+        resolved[cid] = originals[path][cid]
+    for path, indexed in originals.items():
+        if "/full-native-addendum/" in path:
+            check(set(indexed) == {c for c, r in queue.items() if r["per_claim_record"] == f"{path} row {c}"},
+                  f"{path} unreferenced replacement row")
+    group_rows = resolved
     freeze = unique(canonical(sha, "freeze.tsv"), "id")
     verdicts = unique(canonical(sha, "verdicts.tsv"), "id")
     cards = unique(canonical(sha, "followup/scorecards.tsv"), "id")
@@ -181,7 +196,7 @@ def render(revision):
     emit("")
     grid(["Native receipt", "Repository revision", "Indexed paths", "Queries", "Claim-scoped queries",
           "Ranked path occurrences", "Empty queries"], native)
-    emit("For both archive passes the saved paths match the exact native query keys, result totals and consecutive ranks. The full catalog also includes archive-wide and source-verification queries. The smaller scoped run is a separate discovery checkpoint. These passes share many sources.")
+    emit("For both archive passes the saved paths match the exact native query keys, result totals and consecutive ranks. The full catalog also includes archive-wide and source-verification queries. The smaller scoped run is a separate discovery checkpoint. These passes share many sources. The repository revision printed for each native receipt identifies the archive actually searched, independently of the later scientific commit used to adjudicate the results.")
     emit("")
     emit("## Observed results in the assessed source families")
     emit("")
@@ -200,6 +215,26 @@ def render(revision):
     preserved = sum(queue[c]["open_gap"] == baseline[c]["baseline_gap"] for c in eligible)
     emit(f"The open-gap text repeats the exact baseline gap for {preserved} claims. It records the missing comparison. A reported worsening can describe an animal assay, secondary inference or remote exposure. It does not quantify adverse events in people. Mixed outcomes within a family and opposing effects across families have different meanings. A cohort may recur across claims.")
     emit("")
+    first_scientific = "859988c5aadad4ac0098873316cb9141b0255011"
+    if sha != first_scientific:
+        earlier = collections.defaultdict(set)
+        for r in canonical(first_scientific, "followup/scorecard-sources.tsv"):
+            if r["id"] in eligible:
+                earlier[r["id"]].add(r["observed_effect"])
+        emit("### Changes since the first scientific checkpoint")
+        emit("")
+        changes = []
+        for cid in sorted(eligible):
+            added = effects[cid] - earlier[cid]
+            removed = earlier[cid] - effects[cid]
+            if added or removed:
+                affected = ", ".join(r["family"] for r in by_claim[cid] if r["observed_effect"] in added)
+                changes.append((cid, ", ".join(sorted(added)) or "None", ", ".join(sorted(removed)) or "None", affected))
+        grid(["Claim", "Newly present observed code", "No longer present", "Family carrying the new code"], changes)
+        emit("FINS-TEENS compared fish and mixed meat meals in adolescents. Its emotional-symptom composite combined a whole-sample null and an exploratory subgroup contrast (0471, 0478). For 0493, a rheumatoid arthritis study compared mussels against predominantly chicken meals with some ham or beef. Its pain scales differed. For 0604, a healthy-adult pepper meal study measured blood pressure without measuring orthostatic lightheadedness. For 0822, injected sulforaphane failed to improve stride length in rats with spinal cord injury. For 0952, mushrooms produced mixed wall-hugging behavior in a mouse Alzheimer model. For 0991, insomnia scores declined during an uncontrolled ketogenic diet in advanced cancer that included mixed vegetable oil. These observations widen the study record without isolating the frozen food, preparation and Parkinson endpoint.")
+        emit("")
+        emit(f"The previous report is preserved in commit `11826f3d2441181a26f3e0b24d206b1557e5df30` at the same path, with SHA-256 `366196178c34c49d2dac20abecca9d157fc1e55260b549dca0af95bc00f9007a`. Its scientific input was `{first_scientific}`.")
+        emit("")
     emit("## Clinical fit and the directional decisions")
     emit("")
     def fit_counts(group, columns):
@@ -224,6 +259,9 @@ def render(revision):
     emit("")
     emit("Claim 0508 has a firsthand Parkinson constipation account. The contributor described greater bowel regularity with raw beetroot, chili and increased fluids. That observation cannot isolate roasted beetroot. The scored result comes from beetroot juice in a rat model. A Parkinson nitrate review is also present. For 0195 and 0212 a Parkinson cohort measured mortality in relation to apple consumption. A Parkinson diet trial for 0212 included baked apple in the whole menu and did not isolate raw apple or report its effect on rigidity. For 0907 a secondhand clinical remark concerns a multigrain diet and perceived progression. It supplies no comparison of toasted buckwheat and rigidity.")
     emit("")
+    if any(r["family"] == "lampe-1993-sugarbeet-fiber-transit" for r in by_claim["0508"]):
+        emit("Claim 0508 also has a human comparison of milled sugarbeet fiber and wheat-bran fiber. In 17 healthy men, transit time was similar among diets while stool mass increased on both fibers relative to the usual diet. This is a measured null on transit in a different population and food preparation. It cannot establish a null on clinical constipation with roasted table beet.")
+        emit("")
     emit("Both annatto claims (0180, 0193) have a remote animal worsening signal and a separate human null context alongside the signed animal easing result. Those two contexts involve a leaf preparation and a non-Parkinson bone-health cohort, respectively. The mixed context for 0048 involves other allspice material. These sources add uncertainty without establishing opposing results on the frozen clinical comparisons.")
     emit("")
     if any(r["family"] == "postuma-2012-caffeine-pd-fluctuations" for r in by_claim["0617"]):

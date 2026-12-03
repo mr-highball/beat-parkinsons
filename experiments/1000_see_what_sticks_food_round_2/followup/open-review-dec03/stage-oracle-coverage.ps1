@@ -44,4 +44,3 @@ $exe=Join-Path $build 'bin/oraclecoverage.merge.exe'
 & $exe (Join-Path $BaseRoot $lookups) (Join-Path $BaseRoot $batches) $delta $groups $mergedLookup $mergedBatches
 if($LASTEXITCODE){throw 'Native coverage append validation failed'}
 Write-Host "Staged $($rows.Count) audited lookup outcomes under ignored build output."
-

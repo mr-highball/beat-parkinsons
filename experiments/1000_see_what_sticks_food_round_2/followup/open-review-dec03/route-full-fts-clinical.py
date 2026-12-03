@@ -81,4 +81,3 @@ def main(packet):
     (packet/"oracle-full-fts-group-queue.json").write_text(json.dumps(summary,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(summary))
 if __name__=="__main__":main(Path(sys.argv[1]))
-

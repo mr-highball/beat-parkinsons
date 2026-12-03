@@ -70,4 +70,3 @@ if __name__=="__main__":
     parser.add_argument("receipts",type=Path)
     args=parser.parse_args()
     main(args.inputs,args.receipts)
-
