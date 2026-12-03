@@ -1,5 +1,7 @@
 # Cultural and experiential accounts, 2025-2029
 
+The [December 3 Round 3 follow-up](../../../experiments/1000_see_what_sticks_food_round_3/followup/open-review-dec03/source-records.md#2025-2029) links the dated source records for 2025-2029 and the claims for which reviewers assessed them.
+
 - [Daily apples, cramps and perceived medication timing](Conversations/2026-Reddit-Apple-Medication-Timing-and-Cramps.txt).
 
 [Jambi ginger and turmeric literature synthesis](Traditional-Practices/2026-Jambi-Ginger-and-Turmeric-Cultural-Review.txt) records attributed blood-pressure use separately from clinical Parkinson evidence.
