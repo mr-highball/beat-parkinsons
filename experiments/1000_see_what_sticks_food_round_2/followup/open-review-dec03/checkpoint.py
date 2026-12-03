@@ -50,6 +50,7 @@ def main():
     prior=by(read(subprocess.check_output(["git","show",BASE+":"+status_path.relative_to(ROOT).as_posix()],cwd=ROOT)))
     details={}
     statuses={}
+    record_paths={}
     for cohort,fname in [("a",None),("b","research-status.tsv"),("c","research-status-replace.tsv"),("d",None),("e","research-status-updates.tsv")]:
         folder=HERE/cohort
         file=folder/"dispositions.tsv"
@@ -58,7 +59,13 @@ def main():
         e_verdicts = {}
         if cohort=="e" and (folder/"verdict-updates.tsv").exists():
             e_verdicts=by(table(folder/"verdict-updates.tsv"))
-        for r in table(file):
+        dispositions=by(table(file))
+        if cohort=="c":
+            extra=by(table(folder/"full-native-addendum/dispositions-replace.tsv"))
+            if set(extra)-set(dispositions):raise ValueError("A later disposition lacks its baseline")
+            dispositions.update(extra)
+            statuses.update(by(table(folder/"full-native-addendum/research-status-replace.tsv")))
+        for r in dispositions.values():
             ident=r["id"]
             if ident in details or ident not in eligible:raise ValueError("Invalid disposition key "+ident)
             for field in ["ingredient","preparation","symptom"]:
@@ -73,6 +80,7 @@ def main():
                 proposal=e_verdicts.get(ident,{}).get("verdict","Unknown")
             if not reason or proposal not in {"Maybe True","Maybe False","Unknown","True","False"}:
                 raise ValueError(f"Incomplete {cohort} disposition for {ident}, {proposal!r}")
+            record_paths[ident]=(cohort+"/full-native-addendum/dispositions-replace.tsv" if cohort=="c" and ident in extra else cohort+"/dispositions.tsv")
             details[ident]=(cohort,reason,proposal,first(r,"remaining_gap") or statuses.get(ident,{}).get("open_gaps","") or eligible[ident]["baseline_gap"])
     prs={x["ingredient"]:x["key"] for x in table(HERE/"pubmed-queries.tsv")}
     regs={x["ingredient"]:x["key"] for x in table(HERE/"registry-queries.tsv")}
@@ -88,6 +96,12 @@ def main():
     clinical=Counter(r["scope"] for r in table(clinical_file)) if clinical_file.is_file() else Counter()
     if args.final and (set(clinical)!=set(eligible) or not cultural_file.is_file()):
         raise ValueError("Final queue requires a screened native cultural index and completed clinical search for every claim")
+    full_file=HERE/"oracle-refresh-per-claim.tsv"
+    full=by(table(full_file)) if full_file.is_file() else {}
+    full_screen=HERE/"full-fts-screen-index.tsv"
+    routed=Counter(r["id"] for r in table(full_screen)) if full_screen.is_file() else Counter()
+    if args.final and (set(full)!=set(eligible) or not full_screen.is_file()):
+        raise ValueError("Final queue requires the full native catalog receipts and all routed source decisions")
     summary=[]
     for base in queue:
         ident=base["id"]
@@ -101,27 +115,38 @@ def main():
         first_status=scope.get("status","pending")
         retry_status=retries.get(ident,{}).get("status","")
         final_status=("retrieved after retry" if first_status!="retrieved" and retry_status=="retrieved" else first_status)
+        archive=full.get(ident,{})
+        if archive and any(archive[f]!=base[f] for f in ("ingredient","symptom","preparation")):
+            raise ValueError("Final native search uses a different frozen claim "+ident)
         summary.append(dict(id=ident,ingredient=ingr,preparation=base["preparation"],symptom=base["symptom"],
             frozen_direction=base["direction"],baseline_verdict=base["baseline_verdict"],baseline_tier=base["baseline_tier"],
             baseline_status=base["baseline_status"],december_disposition="reviewed" if reviewed else "pending",
             proposed_verdict=proposal,canonical_verdict=verdicts[ident]["verdict"],canonical_tier=cards[ident]["tier"],
             canonical_symptom_effect=cards[ident]["symptom_effect"],disposition_detail=reason,open_gap=gap,
-            per_claim_record=(cohort+"/dispositions.tsv row "+ident) if reviewed else "",
+            per_claim_record=(record_paths[ident]+" row "+ident) if reviewed else "",
             oracle_receipt="oracle-baseline.tsv row "+ident,pubmed_query=prs[ingr],registry_query=regs[ingr],
             scoped_clinical_receipt="oracle-scoped_pairs-searches.tsv scope "+ident if clinical[ident] else "",
             scoped_clinical_queries=clinical[ident],
             scoped_cultural_receipt="oracle-subset-searches.tsv scope "+ingr if cultural_file.is_file() else "",
             cultural_pair_screen="native-cultural-screen-index.tsv ingredient "+ingr if cultural_file.is_file() else "",
             screened_cultural_paths=cultural[ingr.casefold()],
+            full_archive_receipt="oracle-refresh-per-claim.tsv row "+ident if archive else "",
+            full_archive_queries=archive.get("native_fts_queries",""),
+            full_archive_distinct_source_text=archive.get("distinct_source_text_paths",""),
+            full_archive_additional_paths=archive.get("additional_source_text_paths_after_prior_reviews",""),
+            full_archive_primary_screen="full-fts-screen-index.tsv id "+ident if routed[ident] else "",
+            full_archive_primary_pairs=routed[ident] if full_screen.is_file() else "",
             europe_pmc_query=scope.get("key","EP-"+ident),europe_pmc_initial_status=first_status,europe_pmc_retry_status=retry_status,europe_pmc_status=final_status))
         if args.statuses:
             status=prior[ident].copy()
             status["last_checked_utc"]="2026-12-03"
             # Preserve the historical sweep and identify the dated new evidence for this ID.
             status["search_basis"] += (" | December 3 review, followup/open-review-dec03/dispositions.tsv row "+ident+
-                "; Oracle claim and scorecard, "+prs[ingr]+", "+regs[ingr]+", "+cohort+"/dispositions.tsv. "+
+                "; Oracle claim and scorecard, "+prs[ingr]+", "+regs[ingr]+", "+record_paths[ident]+". "+
                 "Supplemental Europe PMC "+final_status+". Scoped native clinical searches "+str(clinical[ident])+
-                ", cultural food/source pairs screened "+str(cultural[ingr.casefold()])+".")
+                ", cultural food/source pairs screened "+str(cultural[ingr.casefold()])+
+                ". Full reviewed catalog, "+archive["native_fts_queries"]+" claim searches and "+str(routed[ident])+
+                " additional prioritized study comparisons, see the dated full-archive receipts.")
             status["open_gaps"]=gap
             prior[ident]=status
     saved(HERE/"dispositions.tsv",summary)

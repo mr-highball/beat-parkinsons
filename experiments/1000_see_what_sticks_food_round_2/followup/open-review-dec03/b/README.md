@@ -54,3 +54,11 @@ The cultural catalog returned 55 food and path combinations for these seven ingr
 
 The final B input counts 18 of 30 animals for 0212, comprising two juice dose groups and their shared haloperidol control. For 0363, 60 of 90 patients contributed to the avocado oil and multivitamin exercise-matched comparison. Separate reference arms were excluded. The original studies and pinned Round 1 examples 0983 and 0662 support this convention. The two exact corrected input tables and both native MCP responses are in `contrast-denominator-mcp.json`. Both remained at the minimum easing tier.
 
+## Full native primary archive review
+
+The full native archive queue at scientific revision 859988c5aadad4ac0098873316cb9141b0255011 returned 33 B claim and source pairs from 26 distinct source paths. All pair keys, paths and Git blob IDs match the shared queue. Each screening decision appears in `full-native-primary-screen.tsv`. The 18 actual rows stored in the first-window file are all included in the final 33.
+
+Three additional unsigned family assessments are proposed. In 0214, ampreloxetine was delivered in filtered apple juice during the inpatient study, which did not estimate a separate apple effect. For 0221, the measured Parkinson lunch study used apple puree and related existing dysphagia to overall energy intake. Its null for puree intake across groups is a different comparison. For 0380, an existing paraquat mouse study reports a null for peel extract on forced rotarod fall latency. The experiment did not measure whether raw edible pulp affects spontaneous falls.
+
+The resulting B proposal contains 35 assessment rows, 35 source-family rows and 24 scorecards. All three revised full family groups passed native MCP validation at this scientific revision, with Unknown and anchor 50. Exact inputs and outputs are in `full-native-primary-scorecard-validation.json`. Cumulative claim dispositions remain two Maybe True, two Maybe False and 182 Unknown from 186 reviewed. Both human primary publications and the animal source note were already in the pinned archive. This supplemental check added no new research files.
+

@@ -68,6 +68,26 @@ def main():
         sfields, assessed = rows((folder/sname).read_bytes())
         if (cfields,ffields,sfields) != (frame,fam_fields,study_fields):
             raise ValueError(f"Changed canonical schema in {group}")
+        if group in {"a","c"}:
+            if group=="a":
+                batch=folder
+                names=("full-native-transfer-scorecards.tsv","full-native-transfer-scorecard-sources.tsv","full-native-transfer-assessments.tsv")
+            else:
+                batch=folder/"full-native-addendum"
+                names=("scorecards-replace.tsv","scorecard-sources-add.tsv","assessments-add.tsv")
+            extra_card_fields, extra_cards = rows((batch/names[0]).read_bytes())
+            extra_family_fields, extra_families = rows((batch/names[1]).read_bytes())
+            extra_study_fields, extra_studies = rows((batch/names[2]).read_bytes())
+            if (extra_card_fields,extra_family_fields,extra_study_fields)!=(frame,fam_fields,study_fields):
+                raise ValueError("Archive-transfer proposal schema differs")
+            cumulative=keyed(cards,"id")
+            updated=keyed(extra_cards,"id")
+            if group=="a" and set(updated)-set(cumulative):
+                raise ValueError("Expected updated rationale for an earlier almond decision")
+            cumulative.update(updated)
+            cards=list(cumulative.values())
+            additions.extend(extra_families)
+            assessed.extend(extra_studies)
         touched = keyed(cards,"id")
         if set(touched)-set(eligible) or set(touched)&set(changed_cards):
             raise ValueError(f"Unexpected claim IDs in {group}")

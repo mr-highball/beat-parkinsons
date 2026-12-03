@@ -38,3 +38,7 @@ The archive also yielded a six-month lean red meat and exercise trial with null 
 - `0508-comparison-counts.tsv` records the three source-level baseline, treatment and comparator decisions, including the two conflicting loperamide routes in the 2024 report and the leaf experiment's inconsistent fecal denominator. Only the 30-animal, two-dose root-juice contrast supplies a signed family. The 18 animals in the companion colitis comparison are retained as context.
 
 The supplemental native catalog screen covers 94 ingredient/path pairs from 89 pinned source blobs, including 76 broad food-only discoveries and 18 prior claim-specific hits. The dated source-specific rulings are in `native-cultural-pair-screen.tsv`. Two related Persian dietetic publications contribute a single unmeasured historical family to 0478. The account of pain after a burger does not identify the meat species. The original Hess crossover supplies an eligible measured null indirect comparison for 0475. The corrected serving schedule and provenance are in `revised-existing-source-index.tsv`. Sauerbier collected both beef intake and NMSS attention/memory but explicitly omitted the food-specific comparison, contributing contextual data to 0473.
+
+### Full native archive follow-up
+
+[Supplemental results and denominators](full-native-addendum/README.md) cover the 154 additional claim/source pairs, the human sugarbeet-fiber trial and the two corrected licensed FINS summaries.
