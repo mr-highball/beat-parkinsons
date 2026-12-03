@@ -61,11 +61,15 @@ def main():
                 if h(get(fn))!=expected_hash:raise ValueError(dirpath+"/"+fn)
                 checks+=1
             assignment=table(get("assigned-pairs.tsv"))
-            if [(r["id"],r["category"],r["ingredient"],r["symptom"]) for r in frozen]!=[
-                (r["pair_id"],r["category"],r["ingredient"],r["symptom"]) for r in assignment]:
+            local_ids=[f"{i:04d}" for i in range(1,expected+1)]
+            global_ids=[f"{i+1000*(num-2):04d}" for i in range(1,expected+1)]
+            if [r["id"] for r in frozen]!=local_ids or [r["pair_id"] for r in assignment]!=global_ids:
+                raise ValueError(dirpath+" local claim or series reservation numbering differs")
+            if [(r["category"],r["ingredient"],r["symptom"]) for r in frozen]!=[
+                (r["category"],r["ingredient"],r["symptom"]) for r in assignment]:
                 raise ValueError(dirpath+" frozen order or assignment differs")
             reserved.update(pairs)
-        if num==2:
+        if num==2 and "--git-only" not in sys.argv[2:]:
             for r in frozen:
                 item = ROOT/dirpath/"statements"/(r["id"]+".txt")
                 head=item.read_text(encoding="utf-8-sig").splitlines()[:7]
