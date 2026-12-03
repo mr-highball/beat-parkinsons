@@ -1145,8 +1145,9 @@ begin
 
   LPanel := MakeEl('section', 'news-sidebar-panel');
   LPanel.appendChild(MakeEl('h2', 'news-sidebar-heading', 'Related Recipes'));
-  LPanel.appendChild(MakeEl('p', 'news-sidebar-sub',
-    'Parkinson’s-friendly dishes built around ingredients featured in this article.'));
+  if Length(AArticle.AllIngredients) > 0 then
+    LPanel.appendChild(MakeEl('p', 'news-sidebar-sub',
+      'Parkinson’s-friendly dishes built around ingredients featured in this article.'));
 
   if not FRecipesLoaded then
   begin
@@ -1157,8 +1158,12 @@ begin
     LRecipes := CollectRelatedRecipes(AArticle);
     if Length(LRecipes) = 0 then
     begin
-      LPanel.appendChild(MakeEl('p', 'news-sidebar-empty',
-        'No direct recipe matches yet—explore the full recipe cookbook from the main workbench.'));
+      if Length(AArticle.AllIngredients) = 0 then
+        LPanel.appendChild(MakeEl('p', 'news-sidebar-empty',
+          'No recipes are linked to this article.'))
+      else
+        LPanel.appendChild(MakeEl('p', 'news-sidebar-empty',
+          'No direct recipe matches yet—explore the full recipe cookbook from the main workbench.'));
     end
     else
     begin

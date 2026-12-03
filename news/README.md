@@ -43,6 +43,12 @@ Mention any food, herb, spice, or culinary oil using double square brackets:
 
 When rendered on the site, hovering over any referenced ingredient opens a quick-consideration floating popover (evidence lean, possible symptom easing, caution notes, and cookbook recipe count), and clicking opens a full interactive floating modal linking straight to the ingredient’s research record and recipes.
 
+## Topic-linked Recipes and Verified No-Matches
+
+Before selecting ingredient and recipe links, query the local evidence MCP using the article's actual symptom, outcome, or intervention and close synonyms. Preserve the returned linkages and evidence labels. Normal linked articles retain 1-4 real catalog recipe IDs and at least one ingredient reference.
+
+When the topic and synonym checks return no matching local options, leave ingredient metadata, ingredient references, and recipe IDs empty. Commit an article-specific [verified no-match evidence record](evidence/README.md) with the captured MCP responses and a whole-article hash. Missing checks, tool errors, unknown results, and filtered-away matches do not authorize this exception. The native tests and publishing exporter use the same guard; no generic recipe quota is filled.
+
 ## Automated Build, Validation & Crawler SEO
 
 You never need to manually edit `sitemap.xml`, `robots.txt`, or RSS feeds. Every local web build (`experiments/tools/parkinsons-oracle/web/build.ps1`), static Pages build (`experiments/tools/parkinsons-oracle/build-pages.ps1`), and GitHub Actions deploy (`.github/workflows/pages.yml`) automatically runs `news.embed.lpr` and `news.tests.lpr` to:

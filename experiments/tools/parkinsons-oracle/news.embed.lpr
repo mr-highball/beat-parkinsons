@@ -5,7 +5,7 @@ program OracleNewsExport;
 
 uses
   SysUtils, StrUtils, Classes, fpjson, parkinsonsoracle.compat,
-  parkinsonsoracle.recipes, parkinsonsoracle.news;
+  parkinsonsoracle.recipes, parkinsonsoracle.news, parkinsonsoracle.news.evidence;
 
 procedure SaveUtf8File(const AFilePath, AContent: String);
 var
@@ -444,9 +444,7 @@ var
   LJson: String;
   LHash: String;
   LIndex: Integer;
-  LRecIdx: Integer;
   LArticle: TNewsArticle;
-  LRecipeId: String;
   LRefIdx: Integer;
   LArchiveFile: String;
 begin
@@ -490,13 +488,7 @@ begin
     for LIndex := 0 to LNews.Count - 1 do
     begin
       LArticle := LNews[LIndex];
-      for LRecIdx := 0 to High(LArticle.RelatedRecipes) do
-      begin
-        LRecipeId := LArticle.RelatedRecipes[LRecIdx];
-        if LRecipes.FindById(LRecipeId) = nil then
-          raise EConvertError.Create('News article "' + LArticle.Slug +
-            '" references unknown recipe ID: ' + LRecipeId);
-      end;
+      ValidateNewsRecipeLinks(LArticle, LRecipes, LRepo);
       for LRefIdx := 0 to High(LArticle.References) do
       begin
         if LArticle.References[LRefIdx].ArchivePath <> '' then

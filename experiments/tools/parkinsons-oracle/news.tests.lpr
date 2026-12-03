@@ -4,7 +4,8 @@ program NewsTests;
 {$mode delphi}{$H+}{$codepage utf8}
 
 uses
-  SysUtils, StrUtils, parkinsonsoracle.recipes, parkinsonsoracle.news;
+  Classes, SysUtils, StrUtils, fpjson, jsonparser, parkinsonsoracle.recipes,
+  parkinsonsoracle.news, parkinsonsoracle.news.evidence;
 
 var
   GChecks: Integer = 0;
@@ -14,6 +15,175 @@ begin
   if not ACondition then
     raise Exception.Create('FAIL: ' + AMessage);
   Inc(GChecks);
+end;
+
+procedure ExpectNoMatchRejected(AArticle: TNewsArticle; const AHash: String;
+  ARecord: TJSONObject; const AMessage: String);
+var
+  LRejected: Boolean;
+begin
+  LRejected := False;
+  try
+    ValidateNewsNoMatchEvidence(AArticle, AHash, ARecord);
+  except
+    on E: EConvertError do LRejected := True;
+  end;
+  Check(LRejected, AMessage);
+end;
+
+procedure ExpectLinksRejected(AArticle: TNewsArticle; ARecipes: TRecipeCatalog;
+  const ARepo, AMessage: String);
+var
+  LRejected: Boolean;
+begin
+  LRejected := False;
+  try
+    ValidateNewsRecipeLinks(AArticle, ARecipes, ARepo);
+  except
+    on E: EConvertError do LRejected := True;
+  end;
+  Check(LRejected, AMessage);
+end;
+
+procedure TestRecordedNoMatches(ACatalog: TNewsCatalog;
+  ARecipes: TRecipeCatalog; const ARepo: String);
+var
+  LZero, LFixture: TNewsArticle;
+  LGood, LBad: TJSONObject;
+  LChecks: TJSONArray;
+  LText: TStringList;
+  LHash: String;
+  LCase, LIndex: Integer;
+  LIds: TNewsStrings;
+begin
+  LZero := ACatalog.FindBySlug('impulse-control-behaviors-fuller-conversation');
+  Check(LZero <> nil, 'The behavior digest is present.');
+  Check((Length(LZero.RelatedRecipes) = 0) and
+    (Length(LZero.FeaturedIngredients) = 0) and
+    (Length(LZero.MentionedIngredients) = 0),
+    'No-match digest contains no invented ingredient or recipe associations.');
+  LHash := NewsArticleSourceHash(ARepo, LZero);
+  LText := TStringList.Create;
+  try
+    LText.LoadFromFile(ARepo + 'news' + PathDelim + 'evidence' + PathDelim +
+      LZero.Slug + '.json');
+    LGood := TJSONObject(GetJSON(LText.Text));
+  finally
+    LText.Free;
+  end;
+  try
+    ValidateNewsNoMatchEvidence(LZero, LHash, LGood);
+    ValidateNewsRecipeLinks(LZero, ARecipes, ARepo);
+    Check(True, 'Recorded main-topic and synonym MCP no-matches permit zero links.');
+    Check(Length(ResolveNewsRelatedRecipes(LZero, ARecipes)) = 0,
+      'The no-match article selects no generic fallback recipes.');
+    Check(NewsArticleContentHash(RawByteString('title: example' + #10 + 'body: café')) =
+      NewsArticleContentHash(RawByteString('title: example' + #13#10 + 'body: café')),
+      'Git LF and CRLF checkouts retain the same whole-article evidence hash.');
+    Check(NewsArticleContentHash(RawByteString('title: example' + #10 + 'body: same')) <>
+      NewsArticleContentHash(RawByteString('title: changed' + #10 + 'body: same')),
+      'Article metadata changes invalidate the evidence hash.');
+    Check(NewsArticleContentHash(RawByteString('title: example' + #13 + 'body: same')) <>
+      NewsArticleContentHash(RawByteString('title: example' + #10 + 'body: same')),
+      'Only CRLF pairs are canonicalized; other source bytes remain bound.');
+    ExpectNoMatchRejected(LZero, StringOfChar('0', 64), LGood,
+      'An edited article cannot reuse a stale evidence hash.');
+    ExpectNoMatchRejected(LZero, LHash, nil,
+      'A missing evidence record does not authorize zero links.');
+
+    for LCase := 0 to 17 do
+    begin
+      LBad := TJSONObject(GetJSON(LGood.AsJSON));
+      try
+        LChecks := LBad.Arrays['checks'];
+        case LCase of
+          0: LBad.Delete('status');
+          1: LBad.Strings['status'] := 'unverified';
+          2: LBad.Strings['schema'] := 'unrecognized';
+          3: LBad.Strings['article_slug'] := 'another-article';
+          4: LBad.Strings['checked_at'] := '2026-12-99T25:00:00Z';
+          5: LBad.Strings['topic'] := 'unqueried topic';
+          6: LChecks.Objects[0].Objects['arguments'].Delete('scope');
+          7: LChecks.Objects[0].Objects['arguments'].Strings['scope'] := 'all';
+          8: LChecks.Objects[0].Objects['arguments'].Booleans['include_culture'] := True;
+          9: LChecks.Objects[0].Objects['arguments'].Add('ingredient', 'oats');
+          10: LChecks.Objects[0].Objects['response'].Integers['total_matches'] := 1;
+          11: LChecks.Objects[0].Objects['response'].Delete('total_matches');
+          12: LChecks.Objects[0].Objects['response'].Arrays['options'].Add(TJSONObject.Create);
+          13: LChecks.Objects[0].Objects['response'].Strings['state'] := 'unavailable';
+          14: LChecks.Objects[0].Objects['response'].Strings['revision'] := StringOfChar('0', 40);
+          15: begin
+            for LIndex := 0 to LChecks.Count - 1 do
+            begin
+              LChecks.Objects[LIndex].Objects['arguments'].Strings['symptom'] := LBad.Strings['topic'];
+              LChecks.Objects[LIndex].Objects['response'].Strings['symptom'] := LBad.Strings['topic'];
+            end;
+          end;
+          16: begin
+            while LChecks.Count > 1 do LChecks.Delete(LChecks.Count - 1);
+          end;
+          17: begin
+            LChecks.Objects[0].Objects['response'].Delete('total_matches');
+            LChecks.Objects[0].Objects['response'].Add('total_matches', '0');
+          end;
+        end;
+        ExpectNoMatchRejected(LZero, LHash, LBad,
+          'Incomplete, unverified, filtered, positive, or inconsistent MCP record rejected (case ' + IntToStr(LCase) + ').');
+      finally
+        LBad.Free;
+      end;
+    end;
+
+    LFixture := LZero.Clone;
+    try
+      LFixture.Slug := 'unrecorded-no-match';
+      ExpectLinksRejected(LFixture, ARecipes, ARepo,
+        'Zero links without an article-specific record are rejected.');
+      LFixture.Slug := LZero.Slug;
+      SetLength(LIds, 1);
+      LIds[0] := 'black-tea-juice-lemon-mint-iced-cooler';
+      LFixture.RelatedRecipes := LIds;
+      ExpectLinksRejected(LFixture, ARecipes, ARepo,
+        'A no-match record cannot accompany even a genuine recipe ID.');
+      LFixture.RelatedRecipes := nil;
+      LIds[0] := 'black tea';
+      LFixture.FeaturedIngredients := LIds;
+      ExpectNoMatchRejected(LFixture, LHash, LGood,
+        'A no-match record cannot accompany featured ingredients.');
+      LFixture.FeaturedIngredients := nil;
+      LFixture.MentionedIngredients := LIds;
+      ExpectNoMatchRejected(LFixture, LHash, LGood,
+        'A no-match record cannot accompany ingredient mentions.');
+    finally
+      LFixture.Free;
+    end;
+
+    LFixture := ACatalog.FindBySlug('magnetic-stimulation-freezing-of-gait-small-trial').Clone;
+    try
+      ValidateNewsRecipeLinks(LFixture, ARecipes, ARepo);
+      Check(True, 'The normal linked black-tea article retains validation.');
+      SetLength(LIds, 1);
+      LIds[0] := 'invented-recipe-id';
+      LFixture.RelatedRecipes := LIds;
+      ExpectLinksRejected(LFixture, ARecipes, ARepo,
+        'The shared publication validator rejects invented recipe IDs.');
+      SetLength(LIds, 5);
+      for LIndex := 0 to High(LIds) do LIds[LIndex] := 'black-tea-juice-lemon-mint-iced-cooler';
+      LFixture.RelatedRecipes := LIds;
+      ExpectLinksRejected(LFixture, ARecipes, ARepo,
+        'The four-recipe maximum remains enforced.');
+      SetLength(LIds, 1);
+      LIds[0] := 'black-tea-juice-lemon-mint-iced-cooler';
+      LFixture.RelatedRecipes := LIds;
+      LFixture.MentionedIngredients := nil;
+      ExpectLinksRejected(LFixture, ARecipes, ARepo,
+        'Normal linked articles still require ingredient mentions.');
+    finally
+      LFixture.Free;
+    end;
+  finally
+    LGood.Free;
+  end;
 end;
 
 procedure Run;
@@ -115,13 +285,12 @@ begin
         'Article ' + LArticle.Slug + ' has valid published date.');
       Check(Length(LArticle.Takeaways) >= 3,
         'Article ' + LArticle.Slug + ' includes caregiver takeaways.');
-      Check((Length(LArticle.RelatedRecipes) >= 1) and (Length(LArticle.RelatedRecipes) <= 4),
-        'Article ' + LArticle.Slug + ' links 1-4 related recipes.');
+      ValidateNewsRecipeLinks(LArticle, LRecipes, LRepo);
+      Check(True, 'Article ' + LArticle.Slug + ' has valid links or recorded MCP no-matches.');
       for LRecIdx := 0 to High(LArticle.RelatedRecipes) do
         Check(LRecipes.FindById(LArticle.RelatedRecipes[LRecIdx]) <> nil,
           'Article ' + LArticle.Slug + ' related recipe exists: ' + LArticle.RelatedRecipes[LRecIdx]);
-      Check(Length(LArticle.MentionedIngredients) >= 1,
-        'Article ' + LArticle.Slug + ' uses reusable [[ingredient]] references.');
+
       Check(Length(LArticle.References) >= 2,
         'Article ' + LArticle.Slug + ' cites structured references.');
       for LRefIdx := 0 to High(LArticle.References) do
@@ -189,6 +358,8 @@ begin
     finally
       LFixture.Free;
     end;
+
+    TestRecordedNoMatches(LCatalog, LRecipes, LRepo);
 
     // 5. JSON round-trip check.
     LJson := LCatalog.ToJSONString(False);
