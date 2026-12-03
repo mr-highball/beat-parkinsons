@@ -93,11 +93,27 @@ def run(check):
             for row in read(PACKET/"cohorts"/group/fname):
                 care[row["local_reference"]].add(row["id"])
     summary, contents, period_targets = [], defaultdict(list), defaultdict(set)
-    for path in changed:
+    # Registers may fingerprint the reviewed checkout or Git's canonical text.
+    # Query Git's clean-filter identity before accepting an end-of-line conversion.
+    algorithm = git("rev-parse", "--show-object-format")[0]
+    object_ids = subprocess.check_output(
+        ["git", "-c", "core.safecrlf=false", "hash-object", "--stdin-paths"],
+        input=("\n".join(changed) + "\n").encode("utf-8"), cwd=ROOT,
+    ).decode("ascii").splitlines()
+    if len(object_ids) != len(changed):
+        raise ValueError("Git returned an incomplete source inventory")
+    for path, object_id in zip(changed, object_ids):
         full = ROOT/path
-        data = full.read_bytes()
+        physical = full.read_bytes()
+        for data in (physical, physical.replace(b"\r\n", b"\n")):
+            header = f"blob {len(data)}\0".encode("ascii")
+            if hashlib.new(algorithm, header + data).hexdigest() == object_id:
+                break
+        else:
+            raise ValueError("Unrecognized Git content conversion at " + path)
         sha = hashlib.sha256(data).hexdigest()
-        if not checksums[path] or any(sha != s for _,s in checksums[path]):
+        verified_hashes = {sha, hashlib.sha256(physical).hexdigest()}
+        if not checksums[path] or any(s not in verified_hashes for _, s in checksums[path]):
             raise ValueError("Unregistered source bytes or stale register at "+path)
         group_names = sorted({g for g,_ in checksums[path]})
         filed_period, section = DATED.fullmatch(path).groups()

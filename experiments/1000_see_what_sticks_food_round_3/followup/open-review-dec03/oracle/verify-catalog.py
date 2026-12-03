@@ -82,7 +82,14 @@ def verify(root,revision,out,prior=None,source_file=None,path_column="path",id_c
             rel=path.relative_to(root).as_posix()
             if eligible_path(rel):file_inventory[rel]=path.stat()
     if set(file_inventory)!=set(blobs):raise ValueError("Git versus physical source membership differs")
-    with sqlite3.connect(db.as_uri()+"?mode=ro&immutable=1",uri=True) as cn:
+    if os.name=="nt":
+        from readonly_winsqlite import ReadOnlySQLite
+        connection=ReadOnlySQLite(db)
+    else:
+        connection=sqlite3.connect(db.as_uri()+"?mode=ro&immutable=1",uri=True)
+    with connection as cn:
+        cn.execute("PRAGMA temp_store=MEMORY")
+        cn.execute("PRAGMA query_only=ON")
         owner,ver,stamp,skipped=cn.execute("SELECT repo_root,revision,refreshed_at,skipped_reparse_points FROM catalog_state").fetchone()
         if os.path.normcase(os.path.abspath(owner))!=os.path.normcase(str(root)):
             raise ValueError("Stock SQLite root does not identify this checkout")

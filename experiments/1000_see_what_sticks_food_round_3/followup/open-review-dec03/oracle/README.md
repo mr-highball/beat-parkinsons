@@ -12,6 +12,22 @@ The 1,095-call primer covered all 37 ingredients and their eligible symptom pair
 
 The [screening queues](routed-baseline/summary.json) map stock hits to a frozen claim, repository source path and Git blob. The queues separate 342 clinical from 102 cultural source–claim leads. The compressed file in that directory retains the routing decision for all 25,430 evaluated pairs, including lower-priority matches and existing exact-claim citations. Locator and title digests permit reconciliation to the cited files.
 
+## Historical ranked search results
+
+A separate read-only SQLite audit used the sealed baseline catalog to recover ranks beyond the stock service's saved windows. The audit reproduced all 566 affected query totals and all 19,320 previously saved rank-to-path positions before reading 68,964 additional ranks. Its query records include the historical source revision, SQLite version and catalog fingerprint. [Historical audit and member hashes](historical-sqlite/summary.json)
+
+The additional ranks included 13,348 distinct Git source paths. Screening the food, symptom, comparator and measurement context yielded 90 previously undispatched claim–source pairs. Reviewers examined 85 in cohort A and five in cohort D and recorded an individual disposition for each. None warranted an additional claim assessment. [Routing counts and tables](historical-sqlite/routed/summary.json) · [Individual screening records](historical-sqlite/routed/historical-human-screen-index.tsv)
+
+The following commands verify all 537 members of the portable archives, reconstruct the registered query windows and replay all 9,996 questions through the stock service. Run the replay on a compiled checkout with a refreshed default catalog and a fixed Git revision. It saves membership and rank changes for each query and checks the native catalog timestamp at both ends.
+
+```powershell
+$revision = git rev-parse HEAD
+$oracle = 'experiments/1000_see_what_sticks_food_round_3/followup/open-review-dec03/oracle'
+$inputs = 'build/round3-oracle-replay-inputs'
+python -B "$oracle/unpack-search-baseline.py" $oracle $inputs
+python -B "$oracle/replay-final-archive.py" --repo . --revision $revision --baseline $inputs --tails "$inputs/membership" --out build/round3-reviewed-fts-replay
+```
+
 ## Scorecard checks
 
 The [scorecard verifier](validate-scorecards.py) launches the repository’s unmodified `experiments/tools/parkinsons-oracle/serve.ps1` over stdio. Draft inputs must contain one decision per submitted ID and the complete family vector for that ID. The verifier preserves the row order and hashes the actual UTF-8 decision and family payloads after LF normalization. The repository’s native validator determines their expected verdicts.
