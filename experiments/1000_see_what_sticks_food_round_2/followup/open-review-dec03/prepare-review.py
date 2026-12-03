@@ -47,7 +47,7 @@ def keyed(items, *fields):
 def save(name, cols, items):
     temp = OUT / (name+".tmp")
     with temp.open("w",encoding="utf-8",newline="") as stream:
-        writer = csv.DictWriter(stream,fieldnames=cols,delimiter="\t",lineterminator="\n",quoting=csv.QUOTE_NONE)
+        writer = csv.DictWriter(stream,fieldnames=cols,delimiter="\t",lineterminator="\n",quoting=csv.QUOTE_NONE,quotechar=None)
         writer.writeheader()
         writer.writerows(items)
     temp.replace(OUT/name)

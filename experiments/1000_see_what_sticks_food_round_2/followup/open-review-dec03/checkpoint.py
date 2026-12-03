@@ -29,7 +29,7 @@ def by(rows,field="id"):
 def saved(path,rows):
     temp=path.with_suffix(".tmp")
     with temp.open("w",encoding="utf-8",newline="") as f:
-        w=csv.DictWriter(f,fieldnames=list(rows[0]),delimiter="\t",lineterminator="\n",quoting=csv.QUOTE_NONE)
+        w=csv.DictWriter(f,fieldnames=list(rows[0]),delimiter="\t",lineterminator="\n",quoting=csv.QUOTE_NONE,quotechar=None)
         w.writeheader()
         w.writerows(rows)
     temp.replace(path)
