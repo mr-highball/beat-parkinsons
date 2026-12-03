@@ -1,0 +1,373 @@
+# Copyright (c) 2026 beat-parkinsons contributors. All rights reserved.
+# DISPOSABLE MAINTAINER VALIDATION BRANCH ONLY. Never merge this workflow/harness into master.
+"name": "Maintainer community review"
+"on":
+  "push":
+    "branches":
+      - "community-review/validation-20261203"
+    "paths":
+      - ".github/workflows/community-review-ci.yml"
+      - ".ci/community-review/**"
+"permissions":
+  "contents": "read"
+"concurrency":
+  "group": "community-review-${{ github.ref }}"
+  "cancel-in-progress": false
+"defaults":
+  "run":
+    "shell": "pwsh"
+"jobs":
+  "recipe-native":
+    "if": "github.repository == 'mr-highball/beat-parkinsons' && github.ref == 'refs/heads/community-review/validation-20261203'"
+    "runs-on": "windows-2025"
+    "timeout-minutes": 45
+    "steps":
+      -
+        "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        "with":
+          "ref": "${{ github.sha }}"
+          "path": "review-control"
+          "persist-credentials": false
+          "fetch-depth": 1
+          "submodules": false
+          "sparse-checkout-cone-mode": false
+          "sparse-checkout": "/.ci/community-review/**"
+          "set-safe-directory": false
+      -
+        "name": "Resolve approved code-only subject, base, fixture and harness pins"
+        "id": "plan"
+        "run": "& ./review-control/.ci/community-review/harness/Read-ReviewPlan.ps1 -Unit 'pr11' -Phase 'Native'"
+      -
+        "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        "with":
+          "ref": "${{ steps.plan.outputs.subject_sha }}"
+          "path": "subject"
+          "persist-credentials": false
+          "fetch-depth": 1
+          "submodules": false
+          "sparse-checkout-cone-mode": false
+          "sparse-checkout": "/experiments/**\n/news/**"
+          "set-safe-directory": false
+      -
+        "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        "with":
+          "ref": "${{ steps.plan.outputs.fixture_sha }}"
+          "path": "trusted-fixtures"
+          "persist-credentials": false
+          "fetch-depth": 1
+          "submodules": false
+          "sparse-checkout-cone-mode": false
+          "sparse-checkout": "/experiments/**\n/news/**"
+          "set-safe-directory": false
+      -
+        "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        "with":
+          "repository": "mr-highball/wfc"
+          "ref": "47fa3d8cb8f0f72bf53943eb5eb79758c8f22ce4"
+          "path": "trusted-fixtures/experiments/tools/vendor/wfc"
+          "persist-credentials": false
+          "fetch-depth": 1
+          "submodules": false
+          "set-safe-directory": false
+      -
+        "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        "with":
+          "repository": "mr-highball/nyx"
+          "ref": "c4e688ecf07011c39b8caea6d943973861209d05"
+          "path": "trusted-fixtures/experiments/tools/vendor/nyx"
+          "persist-credentials": false
+          "fetch-depth": 1
+          "submodules": false
+          "set-safe-directory": false
+      -
+        "name": "Prepare verified hosted-only toolchain"
+        "id": "tools"
+        "run": "& ./review-control/.ci/community-review/harness/Install-ReviewToolchain.ps1 -IncludePas2js"
+      -
+        "name": "Exercise actual owner subject: Native"
+        "run": "& ./review-control/.ci/community-review/pr11/Invoke-Pr11Validation.ps1 -Phase Native -CandidateRoot \"$PWD/subject\" -BaselineRoot \"$PWD/trusted-fixtures\" -Compiler '${{ steps.tools.outputs.compiler }}' -Pas2js '${{ steps.tools.outputs.pas2js }}' -Pas2jsRtl '${{ steps.tools.outputs.pas2js_rtl }}' -Pas2jsUnitRoot '${{ steps.tools.outputs.pas2js_unitroot }}' -OutputRoot '${{ steps.plan.outputs.output_root }}/harness' -ExpectedCandidateSha '${{ steps.plan.outputs.subject_sha }}'"
+      -
+        "uses": "actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f"
+        "if": "always() && steps.plan.outcome == 'success'"
+        "with":
+          "name": "pr11-native-${{ steps.plan.outputs.subject_sha }}"
+          "path": "${{ steps.plan.outputs.output_root }}/public\n${{ steps.plan.outputs.output_root }}/harness/public"
+          "if-no-files-found": "error"
+          "retention-days": 7
+          "include-hidden-files": false
+  "recipe-browser":
+    "if": "github.repository == 'mr-highball/beat-parkinsons' && github.ref == 'refs/heads/community-review/validation-20261203'"
+    "runs-on": "ubuntu-24.04"
+    "timeout-minutes": 45
+    "steps":
+      -
+        "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        "with":
+          "ref": "${{ github.sha }}"
+          "path": "review-control"
+          "persist-credentials": false
+          "fetch-depth": 1
+          "submodules": false
+          "sparse-checkout-cone-mode": false
+          "sparse-checkout": "/.ci/community-review/**"
+          "set-safe-directory": false
+      -
+        "name": "Resolve approved code-only subject, base, fixture and harness pins"
+        "id": "plan"
+        "run": "& ./review-control/.ci/community-review/harness/Read-ReviewPlan.ps1 -Unit 'pr11' -Phase 'Browser'"
+      -
+        "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        "with":
+          "ref": "${{ steps.plan.outputs.subject_sha }}"
+          "path": "subject"
+          "persist-credentials": false
+          "fetch-depth": 1
+          "submodules": false
+          "sparse-checkout-cone-mode": false
+          "sparse-checkout": "/experiments/**\n/news/**"
+          "set-safe-directory": false
+      -
+        "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        "with":
+          "ref": "${{ steps.plan.outputs.fixture_sha }}"
+          "path": "trusted-fixtures"
+          "persist-credentials": false
+          "fetch-depth": 1
+          "submodules": false
+          "sparse-checkout-cone-mode": false
+          "sparse-checkout": "/experiments/**\n/news/**"
+          "set-safe-directory": false
+      -
+        "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        "with":
+          "repository": "mr-highball/wfc"
+          "ref": "47fa3d8cb8f0f72bf53943eb5eb79758c8f22ce4"
+          "path": "trusted-fixtures/experiments/tools/vendor/wfc"
+          "persist-credentials": false
+          "fetch-depth": 1
+          "submodules": false
+          "set-safe-directory": false
+      -
+        "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        "with":
+          "repository": "mr-highball/nyx"
+          "ref": "c4e688ecf07011c39b8caea6d943973861209d05"
+          "path": "trusted-fixtures/experiments/tools/vendor/nyx"
+          "persist-credentials": false
+          "fetch-depth": 1
+          "submodules": false
+          "set-safe-directory": false
+      -
+        "name": "Prepare verified hosted-only toolchain"
+        "id": "tools"
+        "run": "& ./review-control/.ci/community-review/harness/Install-ReviewToolchain.ps1 -IncludePas2js -IncludeBrowserProof"
+      -
+        "name": "Exercise actual owner subject: Browser"
+        "run": "& ./review-control/.ci/community-review/pr11/Invoke-Pr11Validation.ps1 -Phase Browser -CandidateRoot \"$PWD/subject\" -BaselineRoot \"$PWD/trusted-fixtures\" -Compiler '${{ steps.tools.outputs.compiler }}' -Pas2js '${{ steps.tools.outputs.pas2js }}' -Pas2jsRtl '${{ steps.tools.outputs.pas2js_rtl }}' -Pas2jsUnitRoot '${{ steps.tools.outputs.pas2js_unitroot }}' -OutputRoot '${{ steps.plan.outputs.output_root }}/harness' -ExpectedCandidateSha '${{ steps.plan.outputs.subject_sha }}' -Node '${{ steps.tools.outputs.node }}' -Browser '${{ steps.tools.outputs.browser }}' -PdfInfo '${{ steps.tools.outputs.pdfinfo }}' -PdfToPpm '${{ steps.tools.outputs.pdftoppm }}' -PdfToText '${{ steps.tools.outputs.pdftotext }}'"
+      -
+        "uses": "actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f"
+        "if": "always() && steps.plan.outcome == 'success'"
+        "with":
+          "name": "pr11-browser-${{ steps.plan.outputs.subject_sha }}"
+          "path": "${{ steps.plan.outputs.output_root }}/public\n${{ steps.plan.outputs.output_root }}/harness/public"
+          "if-no-files-found": "error"
+          "retention-days": 7
+          "include-hidden-files": false
+  "native":
+    "if": "github.repository == 'mr-highball/beat-parkinsons' && github.ref == 'refs/heads/community-review/validation-20261203'"
+    "strategy":
+      "fail-fast": false
+      "matrix":
+        "include":
+          -
+            "runner": "ubuntu-24.04"
+            "target": "linux-x86_64"
+          -
+            "runner": "windows-2025"
+            "target": "windows-i386"
+    "runs-on": "${{ matrix.runner }}"
+    "timeout-minutes": 40
+    "steps":
+      -
+        "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        "with":
+          "ref": "${{ github.sha }}"
+          "path": "review-control"
+          "persist-credentials": false
+          "fetch-depth": 1
+          "submodules": false
+          "sparse-checkout-cone-mode": false
+          "sparse-checkout": "/.ci/community-review/**"
+          "set-safe-directory": false
+      -
+        "name": "Resolve approved code-only subject, base, fixture and harness pins"
+        "id": "plan"
+        "run": "& ./review-control/.ci/community-review/harness/Read-ReviewPlan.ps1 -Unit 'pr12' -Phase '${{ matrix.target }}'"
+      -
+        "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        "with":
+          "ref": "${{ steps.plan.outputs.subject_sha }}"
+          "path": "subject"
+          "persist-credentials": false
+          "fetch-depth": 1
+          "submodules": false
+          "sparse-checkout-cone-mode": false
+          "sparse-checkout": "/.gitignore\n/experiments/**\n/news/**"
+          "set-safe-directory": false
+      -
+        "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        "with":
+          "ref": "${{ steps.plan.outputs.fixture_sha }}"
+          "path": "trusted-fixtures"
+          "persist-credentials": false
+          "fetch-depth": 1
+          "submodules": false
+          "sparse-checkout-cone-mode": false
+          "sparse-checkout": "/experiments/**\n/news/**"
+          "set-safe-directory": false
+      -
+        "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        "with":
+          "repository": "mr-highball/wfc"
+          "ref": "47fa3d8cb8f0f72bf53943eb5eb79758c8f22ce4"
+          "path": "subject/experiments/tools/vendor/wfc"
+          "persist-credentials": false
+          "fetch-depth": 1
+          "submodules": false
+          "set-safe-directory": false
+      -
+        "name": "Prepare verified hosted-only toolchain"
+        "id": "tools"
+        "run": "& ./review-control/.ci/community-review/harness/Install-ReviewToolchain.ps1"
+      -
+        "name": "Run maintainer ABI, catalog, protocol and export fixtures"
+        "run": "& ./review-control/.ci/community-review/pr12/Invoke-Pr12Validation.ps1 -CandidateRoot \"$PWD/subject\" -BaselineRoot \"$PWD/trusted-fixtures\" -Compiler '${{ steps.tools.outputs.compiler }}' -ExpectedCandidateSha '${{ steps.plan.outputs.subject_sha }}' -ReviewPlanFile '${{ steps.plan.outputs.execution_plan_file }}' -OutputRoot '${{ steps.plan.outputs.output_root }}/harness'"
+      -
+        "uses": "actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f"
+        "if": "always() && steps.plan.outcome == 'success'"
+        "with":
+          "name": "pr12-${{ matrix.target }}"
+          "path": "${{ steps.plan.outputs.output_root }}/public\n${{ steps.plan.outputs.output_root }}/harness/public"
+          "if-no-files-found": "error"
+          "retention-days": 7
+          "include-hidden-files": false
+  "native-parity":
+    "needs": "native"
+    "runs-on": "ubuntu-24.04"
+    "timeout-minutes": 10
+    "steps":
+      -
+        "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        "with":
+          "ref": "${{ github.sha }}"
+          "path": "review-control"
+          "persist-credentials": false
+          "fetch-depth": 1
+          "submodules": false
+          "sparse-checkout-cone-mode": false
+          "sparse-checkout": "/.ci/community-review/**"
+          "set-safe-directory": false
+      -
+        "name": "Revalidate plan and fresh-master gate before parity"
+        "id": "plan"
+        "run": "& ./review-control/.ci/community-review/harness/Read-ReviewPlan.ps1 -Unit pr12 -Phase parity"
+      -
+        "uses": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333"
+        "with":
+          "name": "pr12-linux-x86_64"
+          "path": "evidence/linux"
+      -
+        "uses": "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333"
+        "with":
+          "name": "pr12-windows-i386"
+          "path": "evidence/windows"
+      -
+        "name": "Compare exact documents/postings and semantic receipts across targets"
+        "run": "& ./review-control/.ci/community-review/pr12/Compare-NativeEvidence.ps1 -LinuxEvidence \"$PWD/evidence/linux\" -WindowsEvidence \"$PWD/evidence/windows\" -ReviewPlanFile '${{ steps.plan.outputs.execution_plan_file }}' -OutputRoot \"${{ steps.plan.outputs.output_root }}/harness\""
+      -
+        "uses": "actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f"
+        "if": "always() && steps.plan.outcome == 'success'"
+        "with":
+          "name": "pr12-parity"
+          "path": "${{ steps.plan.outputs.output_root }}/public\n${{ steps.plan.outputs.output_root }}/harness/public"
+          "if-no-files-found": "error"
+          "retention-days": 7
+          "include-hidden-files": false
+  "source-only":
+    "if": "github.repository == 'mr-highball/beat-parkinsons' && github.ref == 'refs/heads/community-review/validation-20261203'"
+    "runs-on": "windows-2025"
+    "timeout-minutes": 35
+    "steps":
+      -
+        "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        "with":
+          "ref": "${{ github.sha }}"
+          "path": "review-control"
+          "persist-credentials": false
+          "fetch-depth": 1
+          "submodules": false
+          "sparse-checkout-cone-mode": false
+          "sparse-checkout": "/.ci/community-review/**"
+          "set-safe-directory": false
+      -
+        "name": "Resolve approved code-only subject, base, fixture and harness pins"
+        "id": "plan"
+        "run": "& ./review-control/.ci/community-review/harness/Read-ReviewPlan.ps1 -Unit 'pr13-pr14' -Phase 'Source'"
+      -
+        "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        "with":
+          "ref": "${{ steps.plan.outputs.subject_sha }}"
+          "path": "subject"
+          "persist-credentials": false
+          "fetch-depth": 1
+          "submodules": false
+          "sparse-checkout-cone-mode": false
+          "sparse-checkout": "/research/**\n/experiments/**\n/news/**"
+          "set-safe-directory": false
+      -
+        "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        "with":
+          "ref": "${{ steps.plan.outputs.fixture_sha }}"
+          "path": "trusted-fixtures"
+          "persist-credentials": false
+          "fetch-depth": 1
+          "submodules": false
+          "sparse-checkout-cone-mode": false
+          "sparse-checkout": "/experiments/tools/parkinsons-oracle/**\n/experiments/1000_see_what_sticks_food/tools/**"
+          "set-safe-directory": false
+      -
+        "name": "Make the immutable adjudicated 849 source baseline available without changing either checkout"
+        "run": "$ErrorActionPreference='Stop'\n$baseline='8496cabfc7cf49d0e1b94750b743ce0c76110f44'\nforeach($repo in @('subject','trusted-fixtures')) {\n  & git -C $repo cat-file -e ($baseline+'^{commit}') 2>$null\n  if($LASTEXITCODE -ne 0) {\n    & git -C $repo fetch --no-tags --depth=1 origin $baseline\n    if($LASTEXITCODE -ne 0) { throw 'Cannot obtain the exact trusted adjudication baseline.' }\n  }\n}"
+      -
+        "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        "with":
+          "repository": "mr-highball/wfc"
+          "ref": "47fa3d8cb8f0f72bf53943eb5eb79758c8f22ce4"
+          "path": "subject/experiments/tools/vendor/wfc"
+          "persist-credentials": false
+          "fetch-depth": 1
+          "submodules": false
+          "set-safe-directory": false
+      -
+        "name": "Prepare verified hosted-only toolchain"
+        "id": "tools"
+        "run": "& ./review-control/.ci/community-review/harness/Install-ReviewToolchain.ps1"
+      -
+        "name": "Verify owner source-only correction and actual full research catalog/MCP retrieval"
+        "run": "& ./review-control/.ci/community-review/medical/Invoke-MedicalCatalogCI.ps1 -CandidateRoot \"$PWD/subject\" -BaselineRoot \"$PWD/trusted-fixtures\" -Compiler '${{ steps.tools.outputs.compiler }}' -ExpectedCandidateSha '${{ steps.plan.outputs.subject_sha }}' -SourceManifest \"$PWD/review-control/.ci/community-review/medical/source-only-proposal/proposal-manifest.json\" -OutputRoot '${{ steps.plan.outputs.output_root }}/harness' -ExpectedBaselineSha '${{ steps.plan.outputs.fixture_sha }}' -ValidationWorkflowSha '${{ github.sha }}' -Python '${{ steps.tools.outputs.python }}'"
+      -
+        "uses": "actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f"
+        "if": "always() && steps.plan.outcome == 'success'"
+        "with":
+          "name": "pr13-pr14-source-only-${{ steps.plan.outputs.subject_sha }}"
+          "path": "${{ steps.plan.outputs.output_root }}/public\n${{ steps.plan.outputs.output_root }}/harness/public"
+          "if-no-files-found": "error"
+          "retention-days": 7
+          "include-hidden-files": false
+"env":
+  "GIT_NO_REPLACE_OBJECTS": "1"
+  "GIT_CONFIG_COUNT": "1"
+  "GIT_CONFIG_KEY_0": "core.autocrlf"
+  "GIT_CONFIG_VALUE_0": "false"
+  "GIT_OPTIONAL_LOCKS": "0"
+  "PYTHONDONTWRITEBYTECODE": "1"

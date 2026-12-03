@@ -1,0 +1,45 @@
+diff --git a/experiments/tools/parkinsons-oracle/parkinsonsoracle.recipes.pas b/experiments/tools/parkinsons-oracle/parkinsonsoracle.recipes.pas
+index 01ac4cfc4..7658fb328 100644
+--- a/experiments/tools/parkinsons-oracle/parkinsonsoracle.recipes.pas
++++ b/experiments/tools/parkinsons-oracle/parkinsonsoracle.recipes.pas
+@@ -1014,6 +1014,7 @@ end;
+ function FormatRecipeAmount(AAmount: Double): String;
+ const
+   CLastCommonFraction = 7;
++  CDoubleEpsilon = 1.0 / 4503599627370496.0;
+   CFracValues: array[0..13] of Double = (
+     0.125, 0.25, 1.0 / 3.0, 0.375, 0.5, 2.0 / 3.0, 0.75, 0.875,
+     1.0 / 32, 1.0 / 16, 1.0 / 6, 3.0 / 16, 7.0 / 16, 5.0 / 8);
+@@ -1026,6 +1027,8 @@ var
+   LIndex: Integer;
+   LNearestIndex: Integer;
+   LDistance: Double;
++  LScaledTenths: Double;
++  LTieTolerance: Double;
+   LTenths: Int64;
+ begin
+   if AAmount <= 0 then
+@@ -1037,11 +1040,21 @@ begin
+     if Abs(LFrac - CFracValues[LIndex]) < Abs(LFrac - CFracValues[LNearestIndex]) then
+       LNearestIndex := LIndex;
+   LDistance := Abs(LFrac - CFracValues[LNearestIndex]);
+-  LTenths := Round(AAmount * 10);
++  LScaledTenths := AAmount * 10;
++  LTenths := Trunc(LScaledTenths);
++  LTieTolerance := Abs(LScaledTenths);
++  if LTieTolerance < 1 then
++    LTieTolerance := 1;
++  // Treat half steps within four Double epsilons as ties after scale arithmetic.
++  // Explicit half-up rounding keeps native FPC and JavaScript displays aligned.
++  LTieTolerance := LTieTolerance * (4 * CDoubleEpsilon);
++  if LScaledTenths - LTenths >= 0.5 - LTieTolerance then
++    Inc(LTenths);
+   // Prefer familiar kitchen fractions within tolerance. Use a finer scaled
+   // fraction when a decimal tenth would lose more precision or round to zero.
++  // Retain fraction preference for equal-error ties within floating precision.
+   if (LDistance <= 0.045) and ((LNearestIndex <= CLastCommonFraction) or
+-    (LDistance <= Abs(AAmount - LTenths / 10)) or (LTenths = 0)) then
++    (LDistance <= Abs(AAmount - LTenths / 10) + LTieTolerance / 10) or (LTenths = 0)) then
+   begin
+     if LWhole > 0 then
+       Exit(IntToStr(LWhole) + ' ' + CFracLabels[LNearestIndex]);
