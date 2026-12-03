@@ -1,0 +1,113 @@
+"""Build a claim-keyed December queue from the baseline joins and reviewers' individual dispositions.
+
+With --final, require dispositions for the entire baseline and compare them to the
+worktree's native verdict and scorecard tables. With --statuses, also stage a new
+research-status table under ignored build/ using per-claim gaps and dated receipts.
+"""
+import argparse
+import csv
+import io
+from pathlib import Path
+import subprocess
+
+HERE=Path(__file__).resolve().parent
+ROUND=HERE.parent.parent
+ROOT=ROUND.parent.parent
+BASE="cfd091baea45e595f08a715b40ddd5591bdb0aac"
+
+def read(data):
+    reader=csv.DictReader(io.StringIO(data.decode("utf-8-sig")),delimiter="\t",quoting=csv.QUOTE_NONE)
+    rows=list(reader)
+    if any(None in r or None in r.values() for r in rows):raise ValueError("Malformed TSV")
+    return rows
+def table(path):
+    return read(path.read_bytes())
+def by(rows,field="id"):
+    result={r[field]:r for r in rows}
+    if len(result)!=len(rows):raise ValueError("Duplicate "+field)
+    return result
+def saved(path,rows):
+    temp=path.with_suffix(".tmp")
+    with temp.open("w",encoding="utf-8",newline="") as f:
+        w=csv.DictWriter(f,fieldnames=list(rows[0]),delimiter="\t",lineterminator="\n",quoting=csv.QUOTE_NONE)
+        w.writeheader()
+        w.writerows(rows)
+    temp.replace(path)
+def first(record,*keys):
+    return next((record[k] for k in keys if record.get(k)), "")
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--final", action="store_true")
+    parser.add_argument("--statuses", action="store_true")
+    args=parser.parse_args()
+    if args.statuses and not args.final:raise ValueError("--statuses requires --final")
+    queue=table(HERE/"baseline.tsv")
+    eligible=by(queue)
+    cards=by(table(ROUND/"followup/scorecards.tsv"))
+    verdicts=by(table(ROUND/"verdicts.tsv"))
+    status_path=ROUND/"followup/research-status.tsv"
+    prior=by(read(subprocess.check_output(["git","show",BASE+":"+status_path.relative_to(ROOT).as_posix()],cwd=ROOT)))
+    details={}
+    statuses={}
+    for cohort,fname in [("a",None),("b","research-status.tsv"),("c","research-status-replace.tsv"),("d",None),("e","research-status-updates.tsv")]:
+        folder=HERE/cohort
+        file=folder/"dispositions.tsv"
+        if not file.exists():continue
+        if fname and (folder/fname).exists():statuses.update(by(table(folder/fname)))
+        e_verdicts = {}
+        if cohort=="e" and (folder/"verdict-updates.tsv").exists():
+            e_verdicts=by(table(folder/"verdict-updates.tsv"))
+        for r in table(file):
+            ident=r["id"]
+            if ident in details or ident not in eligible:raise ValueError("Invalid disposition key "+ident)
+            for field in ["ingredient","preparation","symptom"]:
+                if r[field]!=eligible[ident][field]:raise ValueError((ident,field))
+            frozen_dir=first(r,"direction","frozen_direction","hypothesis_direction")
+            if frozen_dir and frozen_dir!=eligible[ident]["direction"]:raise ValueError(ident+" direction")
+            stage=first(r,"disposition","dec03_disposition")
+            if stage in {"baseline_verified","queued",""} or "pending" in stage.lower():continue
+            reason=first(r,"reason","judgment","new_evidence_or_limit","rationale","dec03_evidence")
+            proposal=first(r,"provisional_verdict","proposed_verdict","final_verdict")
+            if cohort=="e":
+                proposal=e_verdicts.get(ident,{}).get("verdict","Unknown")
+            if not reason or proposal not in {"Maybe True","Maybe False","Unknown","True","False"}:
+                raise ValueError(f"Incomplete {cohort} disposition for {ident}, {proposal!r}")
+            details[ident]=(cohort,reason,proposal,first(r,"remaining_gap") or statuses.get(ident,{}).get("open_gaps","") or eligible[ident]["baseline_gap"])
+    prs={x["ingredient"]:x["key"] for x in table(HERE/"pubmed-queries.tsv")}
+    regs={x["ingredient"]:x["key"] for x in table(HERE/"registry-queries.tsv")}
+    ep_file=HERE/"epmc-queries.tsv"
+    ep={x["eligible_ids"]:x for x in table(ep_file)} if ep_file.exists() else {}
+    summary=[]
+    for base in queue:
+        ident=base["id"]
+        ingr=base["ingredient"]
+        reviewed=ident in details
+        if args.final and not reviewed:raise ValueError("Missing reviewed disposition "+ident)
+        cohort,reason,proposal,gap=details.get(ident,("","","",""))
+        if args.final and proposal!=verdicts[ident]["verdict"]:
+            raise ValueError(f"Submitted decision differs from native ledger {ident}: {proposal}")
+        scope=ep.get(ident,{})
+        summary.append(dict(id=ident,ingredient=ingr,preparation=base["preparation"],symptom=base["symptom"],
+            frozen_direction=base["direction"],baseline_verdict=base["baseline_verdict"],baseline_tier=base["baseline_tier"],
+            baseline_status=base["baseline_status"],december_disposition="reviewed" if reviewed else "pending",
+            proposed_verdict=proposal,canonical_verdict=verdicts[ident]["verdict"],canonical_tier=cards[ident]["tier"],
+            canonical_symptom_effect=cards[ident]["symptom_effect"],disposition_detail=reason,open_gap=gap,
+            per_claim_record=(cohort+"/dispositions.tsv row "+ident) if reviewed else "",
+            oracle_receipt="oracle-baseline.tsv row "+ident,pubmed_query=prs[ingr],registry_query=regs[ingr],
+            europe_pmc_query=scope.get("key","EP-"+ident),europe_pmc_status=scope.get("status","pending")))
+        if args.statuses:
+            status=prior[ident].copy()
+            status["last_checked_utc"]="2026-12-03"
+            # Preserve the historical sweep and identify the dated new evidence for this ID.
+            status["search_basis"] += (" | December 3 review, followup/open-review-dec03/dispositions.tsv row "+ident+
+                "; Oracle claim and scorecard, "+prs[ingr]+", "+regs[ingr]+", "+cohort+"/dispositions.tsv. "+
+                "Supplemental Europe PMC: "+scope.get("status","pending")+".")
+            status["open_gaps"]=gap
+            prior[ident]=status
+    saved(HERE/"dispositions.tsv",summary)
+    if args.statuses:
+        dest=ROOT/"build/round2-merged-dec03"
+        dest.mkdir(exist_ok=True,parents=True)
+        saved(dest/"research-status.tsv",[prior[k] for k in sorted(prior)])
+    print("Baseline",len(queue),"reviewed",len(details),"remaining",len(queue)-len(details))
+if __name__=="__main__":main()
