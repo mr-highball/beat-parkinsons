@@ -1,5 +1,7 @@
 # 2010-2014
 
+The [December 3 Round 2 source review](../../experiments/1000_see_what_sticks_food_round_2/followup/open-review-dec03/source-records.md#2010-2014) links the dated records for this period and the claim-specific limits on their use.
+
 The [November 26 Round 1 source audit](../../experiments/1000_see_what_sticks_food/followup/last-source-recovery-nov26/source-records.md#2010-2014) links 3 dated original-source records for this period.
 
 The [November 26 Round 1 source audit](../../experiments/1000_see_what_sticks_food/followup/pdf-originals-and-fresh-sweeps-nov26/source-records.md#2010-2014) links 1 dated original-source records for this period.

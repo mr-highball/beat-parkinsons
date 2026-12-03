@@ -1,5 +1,7 @@
 # Observations for 1995–1999
 
+The [December 3 Round 2 source review](../../../experiments/1000_see_what_sticks_food_round_2/followup/open-review-dec03/source-records.md#1995-1999) links the dated records for this period and the claim-specific limits on their use.
+
 The [1996 formulation standardization](../Cultural-and-Experiential/Traditional-Practices/1996-PMID22556766-Ksheerabala-Formulation.txt) reports physicochemical properties of a sesame-based mixture. The [later clinical and cultural comparison](../../2025-2029/Observations/2025-Ksheerabala-Clinical-and-Cultural-Scope.md) distinguishes formulation, reported motor symptoms and ingredient-attributable outcomes.
 
 A [1997 counterbalanced caffeine study](../Source-Text/1997-PMID9264092-Lane-Caffeine-Abstinence-and-Fatigue.txt) distinguishes fatigue during short abstinence from psychomotor performance. The later [2025 caffeine-addition experiment](../../2025-2029/Source-Text/2025-PMID39897922-Lesar-Coffee-and-Arousal.txt) measured performance and EEG without a fatigue rating.

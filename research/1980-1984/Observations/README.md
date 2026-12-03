@@ -1,5 +1,7 @@
 # Observations for 1980–1984
 
+The [December 3 Round 2 source review](../../../experiments/1000_see_what_sticks_food_round_2/followup/open-review-dec03/source-records.md#1980-1984) links the dated records for this period and the claim-specific limits on their use.
+
 ## Major observations
 
 - The [human MPTP case series](../Mechanisms-and-Models.md) connected an accidental exposure with rapid-onset parkinsonism. It gave researchers a concrete example of a toxin-associated syndrome while leaving idiopathic disease causation open.

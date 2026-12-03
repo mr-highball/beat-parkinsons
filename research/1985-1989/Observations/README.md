@@ -1,5 +1,7 @@
 # Observations for 1985–1989
 
+The [December 3 Round 2 source review](../../../experiments/1000_see_what_sticks_food_round_2/followup/open-review-dec03/source-records.md#1985-1989) links the dated records for this period and the claim-specific limits on their use.
+
 The [printed tremor study](1989-Printed-Tremor-Measurement.md) distinguishes resting tremor from instrumented tremor after movement.
 
 ## Major observations

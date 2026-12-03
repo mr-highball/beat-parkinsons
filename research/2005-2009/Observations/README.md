@@ -1,5 +1,7 @@
 # Observations for 2005-2009
 
+The [December 3 Round 2 source review](../../../experiments/1000_see_what_sticks_food_round_2/followup/open-review-dec03/source-records.md#2005-2009) links the dated records for this period and the claim-specific limits on their use.
+
 [Banana intake markers and measurements in different tissues](2009-Banana-Blood-Markers-and-Tissue-Measures.md) distinguishes human plasma and rat tissue findings.
 
 - [Olive oil in both registered Crohn comparison arms](2009-Olive-Oil-Carrier-and-Crohn-Registration.md).

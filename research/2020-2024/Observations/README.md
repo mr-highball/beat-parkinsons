@@ -1,5 +1,7 @@
 # Observations for 2020-2024
 
+The [December 3 Round 2 source review](../../../experiments/1000_see_what_sticks_food_round_2/followup/open-review-dec03/source-records.md#2020-2024) links the dated records for this period and the claim-specific limits on their use.
+
 [Coffee illustrations and measured fatigue outcomes](2022-Coffee-and-Fatigue-Outcome-Scope.md) traces the editorial and vegetable-cohort evidence at its measured scope.
 
 [Mangiferin across behavioral models](2022-Mangiferin-Model-Comparisons.md) follows the relevant preparation and measurement distinctions.
