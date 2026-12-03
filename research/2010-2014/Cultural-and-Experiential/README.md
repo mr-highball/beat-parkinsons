@@ -1,5 +1,7 @@
 # Cultural and experiential accounts, 2010-2014
 
+The [December 3 Round 3 follow-up](../../../experiments/1000_see_what_sticks_food_round_3/followup/open-review-dec03/source-records.md#2010-2014) links the dated source records for 2010-2014 and the claims for which reviewers assessed them.
+
 - [Gansong root and rhizome in the Hunan preparation standard](Traditional-Practices/2010-Hunan-Gansong-Root-Monograph.txt) records the traditional preparation, routes and indications.
 
 [Seedless green bean pod infusion in the European traditional-use assessment](Traditional-Practices/2014-EMA-Seedless-Green-Bean-Pod-Urinary-Use.txt), with the preparation and historical urinary indication.

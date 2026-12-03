@@ -1,5 +1,7 @@
 # Cultural and experiential accounts, 2015-2019
 
+The [December 3 Round 3 follow-up](../../../experiments/1000_see_what_sticks_food_round_3/followup/open-review-dec03/source-records.md#2015-2019) links the dated source records for 2015-2019 and the claims for which reviewers assessed them.
+
 - [Pepper and coconut oil in a turmeric routine and an account of limping](Conversations/2019-Reddit-Turmeric-Pepper-Coconut-and-Limping.txt).
 
 - [Beetroot and a guitarist’s one-evening change in hand performance](Conversations/2018-Parkinsons-UK-Beetroot-Guitar-Dexterity.txt).

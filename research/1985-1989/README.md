@@ -1,5 +1,7 @@
 # 1985-1989
 
+The [December 3 Round 3 follow-up](../../experiments/1000_see_what_sticks_food_round_3/followup/open-review-dec03/source-records.md#1985-1989) links the dated source records for 1985-1989 and the claims for which reviewers assessed them.
+
 The [December 3 Round 2 source review](../../experiments/1000_see_what_sticks_food_round_2/followup/open-review-dec03/source-records.md#1985-1989) links the dated records for this period and the claim-specific limits on their use.
 
 The [November 26 Round 1 source audit](../../experiments/1000_see_what_sticks_food/followup/pdf-originals-and-fresh-sweeps-nov26/source-records.md#1985-1989) links 1 dated original-source records for this period.
