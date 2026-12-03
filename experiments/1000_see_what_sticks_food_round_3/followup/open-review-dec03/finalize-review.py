@@ -117,7 +117,7 @@ def review(args):
                 europepmc_status="|".join(responses[k]["status"] for k in keys), open_gaps=row["open_gaps"])
             status = statuses[ident]
             status["last_checked_utc"] = status_date
-            status["search_basis"] += " | December 2026 Round 3 follow-up: native Oracle archive, exact claim and cross-round lookups, independent literature and dated human review; see followup/open-review-dec03/dispositions.tsv ID " + ident + "."
+            status["search_basis"] += " | December 2026 Round 3 follow-up: native Oracle archive, exact claim and cross-round lookups, independent literature and dated primary-source screening; see followup/open-review-dec03/dispositions.tsv ID " + ident + "."
             status["open_gaps"] = row["open_gaps"]
     if set(all_rows) != set(eligible):
         raise ValueError("Unreviewed baseline claim")

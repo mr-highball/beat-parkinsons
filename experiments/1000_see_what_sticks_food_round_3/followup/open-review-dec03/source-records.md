@@ -23,6 +23,7 @@ Each entry links to the original factual note, its dated publication or public r
 
 - [Carrot addiction.](../../../../research/1995-1999/Source-Text/1996-PMID8902181-Kaplan-Carrot-Withdrawal-Case.txt) (added). 0067, 0072, 0079.
 - [Does dietary supplementation of cod liver oil mitigate musculoskeletal pain?](../../../../research/1995-1999/Source-Text/1996-PMID8909937-Eriksen-Cod-Liver-Oil-Musculoskeletal-Pain.txt) (added). 0589.
+- [A parasomnia overlap disorder involving sleepwalking, sleep terrors, and REM sleep behavior disorder in 33 polysomnographically confirmed cases](../../../../research/1995-1999/Source-Text/1997-PMID9456462-Schenck-Coffee-and-Overlapping-Parasomnias.txt) (added). 0607.
 - [Attentional modulation of central odor processing](../../../../research/1995-1999/Source-Text/1998-Krauel-Eugenol-Olfactory-Attention.txt) (amended). 0530.
 
 ## 2000-2004
@@ -65,6 +66,7 @@ Each entry links to the original factual note, its dated publication or public r
 - [A Comparison between Effects of Aroma Massage and Meridian Massage on Constipation and Stress in Women College Students](../../../../research/2010-2014/Source-Text/2011-PMID21515997-Chung-Aromatherapy-Meridian-Massage-Constipation.txt) (added). 0808.
 - [Measured trigonelline content of the decaffeinated coffee intervention in Wedick et al.](../../../../research/2010-2014/Source-Text/2011-PMID21914162-Wedick-Decaf-Coffee-Trigonelline-Measurement.txt) (added). 0602.
 - [Fall prevention using olfactory stimulation with lavender odor in elderly nursing home residents: a randomized controlled trial](../../../../research/2010-2014/Source-Text/2012-PMID22646853-Sakamoto-Lavender-Odor-Falls.txt) (added). 0817.
+- [Environmental risk factors for REM sleep behavior disorder: A multicenter case-control study](../../../../research/2010-2014/Source-Text/2012-PMID22744670-Postuma-Coffee-and-Isolated-RBD-Case-Control.txt) (added). 0607.
 - [Effects of essence of chicken on cognitive brain function: a near-infrared spectroscopy study.](../../../../research/2010-2014/Source-Text/2013-PMID23291775-Konagai-Chicken-Essence-Cognitive-Task-Performance.txt) (added). 0376.
 - [Nutritional status and dietary habits in Parkinson's disease patients in Ghana](../../../../research/2010-2014/Source-Text/2013-PMID23312767-Barichella-Ghana-PD-Diet-and-Symptoms.txt) (added). 0378, 0401.
 - [Effect of Clove Extract on Sleeping Time in Mice](../../../../research/2010-2014/Source-Text/2014-Khanyarat-Clove-Extract-Righting-Reflex.txt) (added). 0538.
@@ -151,6 +153,7 @@ Each entry links to the original factual note, its dated publication or public r
 - [Virgin coconut oil attenuates lipopolysaccharide-induced depression-like behaviors: Integrating network pharmacology analysis and molecular mechanism evaluation.](../../../../research/2020-2024/Source-Text/2023-PMID37327854-Zhang-Virgin-Coconut-Oil-Rat-Behavior.txt) (added). 0552.
 - [Effect of a lavender essential oil and sleep hygiene protocol on insomnia in postmenopausal women: A pilot randomized clinical trial](../../../../research/2020-2024/Source-Text/2023-PMID37495431-Lucena-Lavender-Inhalation-Insomnia-Daytime-Sleepiness.txt) (added). 0810.
 - [Formulation and characterization of 3D printed chickpea protein isolate-mixed cereal dysphagia diet.](../../../../research/2020-2024/Source-Text/2023-PMID37804891-Guo-Chickpea-Isolate-Dysphagia-Texture.txt) (added). 0432.
+- [Olfactory training in normosmic individuals: a randomised controlled trial](../../../../research/2020-2024/Source-Text/2023-PMID37847818-Heian-Lavender-Four-Odor-Training-Normosmia.txt) (added). 0824.
 - [Kale improves bowel movements in constipated women and affects some intestinal microbes and metabolites: a pilot study](../../../../research/2020-2024/Source-Text/2023-PMID38094924-Nishimoto-Kale-Constipation-Crossover-DB-RCT.txt) (amended). 0635.
 - [A preclinical study of Elettaria cardamomum for its antianxiety activity in Wistar albino rats](../../../../research/2020-2024/Source-Text/2023-Shetty-Cardamom-Anxiety-Locomotion.txt) (added). 0049.
 - [Air Perasan Wortel untuk Menurunkan Intensitas Dismenore pada Remaja Putri](../../../../research/2020-2024/Source-Text/2023-Wardani-Carrot-Juice-Menstrual-Pain.txt) (added). 0083.
