@@ -1,6 +1,6 @@
 $keys=@($identifiers.Keys|Sort-Object)
 $idPlan=@(foreach($key in $keys){[pscustomobject]@{identifier=$key;linked_claims=($identifiers[$key] -join '|')}})
-ExportReceipt $idPlan (Join-Path $packet "oracle-$Phase-identifier-plan.tsv")
+ExportReceipt $idPlan (Join-Path $receipts "oracle-$Phase-identifier-plan.tsv")
 $exact=[Collections.Generic.List[psobject]]::new()
 function RecordIdentifier([string]$asked,[string]$normalized,$entries,[string]$fault) {
     $terms=''
@@ -50,6 +50,6 @@ function FindExactGroup([string[]]$group) {
 for($i=0;$i -lt $keys.Count;$i+=80){
     $upper=[Math]::Min($i+79,$keys.Count-1)
     FindExactGroup $keys[$i..$upper]
-    ExportReceipt $exact (Join-Path $packet "oracle-$Phase-exact-ids.tsv")
+    ExportReceipt $exact (Join-Path $receipts "oracle-$Phase-exact-ids.tsv")
 }
-ExportReceipt $exact (Join-Path $packet "oracle-$Phase-exact-ids.tsv")
+ExportReceipt $exact (Join-Path $receipts "oracle-$Phase-exact-ids.tsv")

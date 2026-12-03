@@ -14,11 +14,13 @@ def tokens(text):
     return [value for value in text.split("|") if value]
 
 
-def verify(packet, phase):
+def verify(packet, phase, inputs=None):
+    if inputs is None:
+        inputs=packet
     prefix = "oracle-" + phase + "-"
     plans = rows(packet/(prefix+"source-identifier-plan.tsv"))
     identifiers = {r["identifier"].casefold():r for r in rows(packet/(prefix+"exact-ids.tsv"))}
-    audit = {r["local_reference"]:r for r in rows(packet/"source-provenance-audit.tsv")}
+    audit = {r["local_reference"]:r for r in rows(inputs/"source-provenance-audit.tsv")}
     catalog = json.loads((packet/(prefix+"status.json")).read_text(encoding="utf-8-sig"))
     if len(plans)!=len(audit) or {r["local_reference"] for r in plans}!=set(audit):
         raise ValueError("Source plan differs from the complete provenance audit")
@@ -84,5 +86,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("packet",type=Path)
     p.add_argument("phase",choices=["provenance","refresh"])
+    p.add_argument("--inputs",type=Path)
     a=p.parse_args()
-    verify(a.packet,a.phase)
+    verify(a.packet,a.phase,a.inputs)

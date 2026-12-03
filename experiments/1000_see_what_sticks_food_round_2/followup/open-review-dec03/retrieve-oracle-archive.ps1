@@ -3,7 +3,7 @@
 $status=CallMcp 'oracle_status' @{}
 if($status.claims.revision -ne $PinnedRevision -or -not $status.catalog.ready){throw "Catalog or claims not ready: $($status|ConvertTo-Json -Depth 4 -Compress)"}
 $catalogRevision=$status.catalog.revision
-[IO.File]::WriteAllText((Join-Path $packet "oracle-$Phase-status.json"),(($status|ConvertTo-Json -Depth 9)+$nl),$encoding)
+[IO.File]::WriteAllText((Join-Path $receipts "oracle-$Phase-status.json"),(($status|ConvertTo-Json -Depth 9)+$nl),$encoding)
 $refs=@{}
 $changed=@{}
 $categoryTrials=@{}
@@ -148,11 +148,11 @@ foreach($path in ($refs.Keys|Sort-Object)) {
     $equivalent=if($err -or -not $expectedObject){'unavailable'}elseif($equal){'exact'}elseif($clean -ceq $expectedObject){'CRLF-to-LF'}else{'mismatch'}
     $sourceReads.Add([pscustomobject]@{path=$path;change=$changed[$path];linked_claims=($refs[$path] -join '|');native_cultural_metadata=$isCulture;native_cultural_collection=$cultureCollection;native_evidence_role=$cultureRole;native_cultural_kind=$cultureKind;native_cultural_fields=$cultureFields;pages=$pages;bytes_read=$bytes;returned_text_sha256=$hash;physical_sha256=$physicalHash;matches_physical_bytes=[bool]($hash -and $hash -ceq $physicalHash);expected_git_blob=$expectedObject;returned_git_blob=$computedObject;matches_committed_bytes=[bool]$equal;lf_git_blob=$clean;git_equivalence=$equivalent;error=$err})
     if(($sourceReads.Count % 100) -eq 0){
-        ExportReceipt $sourceReads (Join-Path $packet "oracle-$Phase-source-reads.tsv")
+        ExportReceipt $sourceReads (Join-Path $receipts "oracle-$Phase-source-reads.tsv")
         Write-Host "Read $($sourceReads.Count)/$($refs.Count) archived sources"
     }
 }
-ExportReceipt $sourceReads (Join-Path $packet "oracle-$Phase-source-reads.tsv")
+ExportReceipt $sourceReads (Join-Path $receipts "oracle-$Phase-source-reads.tsv")
 $requests=@((Join-Path $packet 'supplemental-oracle-ids.tsv'))
 foreach($dir in (Get-ChildItem -LiteralPath $packet -Directory)){
     $extra=Join-Path $dir.FullName 'oracle-identifiers.tsv'

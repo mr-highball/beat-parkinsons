@@ -42,4 +42,4 @@ foreach($row in (Import-Csv (Join-Path $packet 'source-provenance-audit.tsv') -D
     $provenancePlan.Add([pscustomobject]@{local_reference=$path;path_change=$row.path_change_at_cfd091bae;primary_identifier=$label;audit_identifiers=($declared -join '|');explicit_local_header_identifiers=($fromHeader -join '|');public_locator=$row.public_locator;claim_ids=($claims -join '|');requested_identifiers=($typed -join '|');native_route=if($typed.Count){'typed accession or documented namespace fallback plus source path and category'}else{'source path, bibliographic locator and category'} })
 }
 if($provenancePlan.Count -ne $sourceMap.Count){throw 'Source audit and claim map disagree'}
-ExportReceipt $provenancePlan (Join-Path $packet "oracle-$Phase-source-identifier-plan.tsv")
+ExportReceipt $provenancePlan (Join-Path $receipts "oracle-$Phase-source-identifier-plan.tsv")

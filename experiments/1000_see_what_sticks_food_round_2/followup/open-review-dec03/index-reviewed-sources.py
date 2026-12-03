@@ -34,7 +34,22 @@ def main():
         path=note["local_reference"]
         companions=set()
         audit_basis="Primary local reference on a claim-study or source-family row"
-        if not relevant[path] and not scored[path]:
+        alternate_path=""
+        same_report=set()
+        if note["primary_identifier"]=="PMID:29056893":
+            # The canonical rows cite the original PMC text. This updated note describes the same SDQ publication.
+            alternate_path="research/2015-2019/Source-Text/PMC5642191.txt"
+            labels={"PMID: 29056893","PMCID: PMC5642191","DOI: 10.1080/16546628.2017.1383818"}
+            for name in (path,alternate_path):
+                header=(PACKET.parents[3]/name).read_text(encoding="utf-8-sig").splitlines()[:35]
+                if not labels<=set(header):raise ValueError("FINS-TEENS publication identity mismatch: "+name)
+            same_report={row["id"] for row in assessments if row["study"]=="PMID:29056893" and alternate_path in references(row["local_reference"])}
+            if same_report!={"0471","0478"} or scored[alternate_path]&statuses!=same_report:
+                raise ValueError("The two SDQ assessment/family references require review")
+            companions={row["id"] for row in assessments if row["study"]=="PMID:28969711" and "SDQ companion" in " ".join(row.values())}
+            if companions!={"0473"}:raise ValueError("The shared-trial attention source requires review")
+            audit_basis="Same SDQ publication as the directly cited PMC full text for anxiety and depression. The separate attention report mentions SDQ as a same-trial companion."
+        elif not relevant[path] and not scored[path]:
             if not path.endswith("2024-PMID38790850-Cardenas-Toro-Annatto-Seed-Tocols.txt"):
                 raise ValueError("New unlinked source requires an individual review: "+path)
             # This composition experiment is cited in the Yong assessment text as a distinct chemical measurement.
@@ -49,7 +64,8 @@ def main():
             "first_public_date":note["first_public_date_or_precision"],"path_change":note["path_change_at_cfd091bae"],
             "eligible_claim_study_ids":joined(relevant[path]&statuses),"eligible_source_family_ids":joined(scored[path]&statuses),
             "eligible_signed_family_ids":joined(signed[path]&statuses),"eligible_companion_only_ids":joined(companions&statuses),
-            "other_round2_claim_ids":joined((relevant[path]|scored[path]|companions)-statuses),"mapping_basis":audit_basis,
+            "eligible_same_publication_ids":joined(same_report&statuses),"alternate_archived_reference":alternate_path,
+            "other_round2_claim_ids":joined((relevant[path]|scored[path]|companions|same_report)-statuses),"mapping_basis":audit_basis,
         })
     if not result or len(result)!=len(notes) or len({r["local_reference"] for r in result})!=len(notes):
         raise ValueError("Provenance record coverage changed")
@@ -58,6 +74,6 @@ def main():
         writer=csv.DictWriter(stream,fieldnames=list(result[0]),delimiter="\t",quoting=csv.QUOTE_NONE,lineterminator="\n")
         writer.writeheader()
         writer.writerows(result)
-    print(f"Mapped {len(result)} source records, including {sum(bool(r['eligible_companion_only_ids']) for r in result)} companion-only records")
+    print(f"Mapped {len(result)} source records, including {sum(bool(r['eligible_companion_only_ids']) for r in result)} records with separately identified companion uses")
 if __name__=="__main__":
     main()

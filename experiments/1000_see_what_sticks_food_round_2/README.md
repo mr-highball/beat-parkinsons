@@ -22,7 +22,7 @@ All 886 baseline Unknown claims now have a December disposition. 10 moved to a d
 | Maybe False | 57 | 63 |
 | False | 0 | 0 |
 
-There are 1,000 v1 scorecards, 3,547 source-family rows and 3,569 claim–study assessments. The overall scorecards record 120 easing, 4 worsening and 876 open judgments.
+There are 1,000 v1 scorecards, 3,569 source-family rows and 3,592 claim–study assessments. The overall scorecards record 120 easing, 4 worsening and 876 open judgments.
 
 [December 3 review and search records](followup/open-review-dec03/README.md)
 

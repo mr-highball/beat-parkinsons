@@ -17,13 +17,13 @@ def tsv(path):
         return list(csv.DictReader(source, delimiter="\t"))
 
 
-def retain_ranked_results(packet, root, git_paths, changed, searches, target_ids):
+def retain_ranked_results(packet, inputs, root, git_paths, changed, searches, target_ids):
     key_fields=("scope","source_kind","route","terms","expected_path")
     key=lambda r: tuple(r[k] for k in key_fields)
     totals={key(r):int(r["total_paths"]) for r in searches}
-    with gzip.open(packet/"git-archive-candidates.tsv.gz","rt",encoding="utf-8",newline="") as stream:
+    with gzip.open(inputs/"git-archive-candidates.tsv.gz","rt",encoding="utf-8",newline="") as stream:
         baseline={(r["id"],r["path"]) for r in csv.DictReader(stream,delimiter="\t")}
-    round_dir=packet.parent.parent
+    round_dir=inputs.parent.parent
     assessed=defaultdict(set)
     for file,column in [("verdicts.tsv","local_references"),("followup/assessments.tsv","local_reference"),
                         ("followup/scorecard-sources.tsv","local_reference")]:
@@ -31,7 +31,10 @@ def retain_ranked_results(packet, root, git_paths, changed, searches, target_ids
             assessed[row["id"]].update(p.partition("#")[0].strip() for p in row[column].split("|"))
     count=Counter()
     leads=defaultdict(set)
-    raw=root/"build"/"round2-open-review"/"refresh-candidate-paths.tsv"
+    scratch=root/"build"/"round2-open-review"
+    if packet != inputs:
+        scratch=scratch/packet.relative_to(inputs)
+    raw=scratch/"refresh-candidate-paths.tsv"
     outpath=packet/"oracle-refresh-candidates.tsv.gz"
     with raw.open(encoding="utf-8-sig",newline="") as src, outpath.open("wb") as storage, \
             gzip.GzipFile(filename="",mode="wb",fileobj=storage,mtime=0) as z:
@@ -66,7 +69,7 @@ def retain_ranked_results(packet, root, git_paths, changed, searches, target_ids
             "ranked_gzip_sha256":hashlib.sha256(outpath.read_bytes()).hexdigest()}
 
 
-def verify_retrieval(packet, status, root, git_paths):
+def verify_retrieval(packet, inputs, status, root, git_paths):
     records=tsv(packet/"oracle-refresh-source-reads.tsv")
     exact=tsv(packet/"oracle-refresh-exact-ids.tsv")
     searches=tsv(packet/"oracle-refresh-searches.tsv")
@@ -76,7 +79,7 @@ def verify_retrieval(packet, status, root, git_paths):
     search_plan_matches=([tuple(r[k] for k in fields) for r in searches]==[tuple(r[k] for k in fields) for r in planned])
     identifiers_match=({(r["identifier"],r["linked_claims"]) for r in exact}==
         {(r["identifier"],r["linked_claims"]) for r in id_plan} and len(exact)==len(id_plan))
-    baseline=tsv(packet/"oracle-baseline.tsv")
+    baseline=tsv(inputs/"oracle-baseline.tsv")
     target_ids={r["id"] for r in baseline}
     foods={r["ingredient"] for r in baseline}
     hits={}
@@ -132,14 +135,14 @@ def verify_retrieval(packet, status, root, git_paths):
             "culinary_cultural_queries":len(culture),"culinary_conversation_queries":len(conversations)}
     source_by_path={r["path"]:r for r in records}
     source_controls=[]
-    for control in tsv(packet/"oracle-final-source-controls.tsv"):
+    for control in tsv(inputs/"oracle-final-source-controls.tsv"):
         check=source_by_path.get(control["path"],{})
         ok=(check.get("expected_git_blob")==control["expected_git_blob"] and check.get("bytes_read")==control["expected_repaired_bytes"]
             and check.get("physical_sha256")==control["expected_repaired_sha256"] and check.get("returned_text_sha256")==control["expected_repaired_sha256"])
         source_controls.append(dict(path=control["path"],expected_git_blob=control["expected_git_blob"],
                                     native_bytes=check.get("bytes_read"),native_sha256=check.get("returned_text_sha256"),verified=ok))
     result["repaired_source_controls"]=source_controls
-    result.update(retain_ranked_results(packet,root,git_paths,{r[0]:r[1] for r in new_sources},searches,target_ids))
+    result.update(retain_ranked_results(packet,inputs,root,git_paths,{r[0]:r[1] for r in new_sources},searches,target_ids))
     result["retrieval_verified"]=(all(r["verified"] for r in source_controls) and not bad_reads and not bad_searches and search_plan_matches and identifiers_match and all_claims==target_ids and alias_claims==target_ids
                                   and culture==foods and conversations==foods and
                                   not result["changed_notes_with_failed_category_or_role"])
@@ -148,7 +151,11 @@ def verify_retrieval(packet, status, root, git_paths):
     return result["retrieval_verified"]
 
 
-def run(root, revision, packet):
+def run(root, revision, packet, inputs=None):
+    if inputs is None:
+        inputs = packet
+    if packet != inputs and packet.parent != inputs:
+        raise ValueError("The receipt directory must be an immediate child of the input packet")
     command = ["git","-C",str(root)]
     head = subprocess.check_output([*command,"rev-parse","HEAD"]).decode().strip()
     if head != revision:
@@ -195,9 +202,10 @@ def run(root, revision, packet):
                                          not cat["skipped_reparse_points"] and value["mcp_status_counts_match"])
     (packet/"oracle-refresh-inventory.json").write_text(json.dumps(value,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(value))
-    retrieval=verify_retrieval(packet,status,root,git_paths)
+    retrieval=verify_retrieval(packet,inputs,status,root,git_paths)
     return value["matches_full_reviewed_tree"] and retrieval
 
 
 if __name__=="__main__":
-    sys.exit(0 if run(Path(sys.argv[1]).resolve(),sys.argv[2],Path(sys.argv[3]).resolve()) else 1)
+    sys.exit(0 if run(Path(sys.argv[1]).resolve(),sys.argv[2],Path(sys.argv[3]).resolve(),
+                      Path(sys.argv[4]).resolve() if len(sys.argv) == 5 else None) else 1)

@@ -5,6 +5,7 @@ param(
     [Parameter(Mandatory)][string]$PinnedRevision,
     [Parameter(Mandatory)][ValidateSet('baseline','draft','committed','controls','archive','refresh','subset','provenance','scoped_pairs','related','smoke')][string]$Phase,
     [string]$Proposals,
+    [ValidatePattern('^[a-z0-9][a-z0-9-]+$')][string]$ReceiptDirectory,
     [switch]$CompleteFamilies,
     [switch]$StockLauncher,
     [ValidatePattern('^[a-z0-9-]+$')][string]$CheckpointName,
@@ -15,7 +16,12 @@ $packet = Join-Path $ReviewRoot 'experiments/1000_see_what_sticks_food_round_2/f
 $round = Join-Path $ReviewRoot 'experiments/1000_see_what_sticks_food_round_2'
 $baseRound = Join-Path $ServerRoot 'experiments/1000_see_what_sticks_food_round_2'
 $scratch = Join-Path $ReviewRoot 'build/round2-open-review'
-$null = New-Item -ItemType Directory -Force $packet,$scratch
+$receipts = $packet
+if ($ReceiptDirectory) {
+    $receipts = Join-Path $packet $ReceiptDirectory
+    $scratch = Join-Path $scratch $ReceiptDirectory
+}
+$null = New-Item -ItemType Directory -Force $receipts,$scratch
 $tsv = [char]9
 $nl = [char]10
 $encoding = [Text.UTF8Encoding]::new($false)
@@ -131,7 +137,7 @@ try {
         $state=CallMcp 'oracle_status' @{}
         if($state.claims.revision -ne $PinnedRevision){throw 'Stock launcher resolved the wrong Git revision'}
         $receipt=[ordered]@{entry='experiments/tools/parkinsons-oracle/serve.ps1';protocol=$init.protocolVersion;server=$init.serverInfo;tools=$names;claims=$state.claims;catalog=$state.catalog;checked_utc=[datetimeoffset]::UtcNow.ToString('u')}
-        [IO.File]::WriteAllText((Join-Path $packet "oracle-$receiptKey-launcher.json"),(($receipt|ConvertTo-Json -Depth 8)+$nl),$encoding)
+        [IO.File]::WriteAllText((Join-Path $receipts "oracle-$receiptKey-launcher.json"),(($receipt|ConvertTo-Json -Depth 8)+$nl),$encoding)
     }
     $rubric=CallMcp 'oracle_evidence_rubric' @{}
     if($Phase -eq 'smoke'){
@@ -277,7 +283,7 @@ try {
                 }elseif($f.ingredient -in $effects.unresolved){$clientView[$f.id]='none'}else{throw "Missing client evidence group for $($f.id)"}
             }
         }
-        [IO.File]::WriteAllText((Join-Path $packet "oracle-$receiptKey-round.json"),(($roundState|ConvertTo-Json)+$nl),$encoding)
+        [IO.File]::WriteAllText((Join-Path $receipts "oracle-$receiptKey-round.json"),(($roundState|ConvertTo-Json)+$nl),$encoding)
     }
     $rows=[Collections.Generic.List[psobject]]::new()
     foreach($target in $targets) {
@@ -329,7 +335,7 @@ try {
         if(($rows.Count % 100) -eq 0){Write-Host "$Phase $($rows.Count)/$($targets.Count)"}
     }
     if($rows.Count -ne $targets.Count){throw 'Target count mismatch'}
-    $final=Join-Path $packet "oracle-$receiptKey.tsv"
+    $final=Join-Path $receipts "oracle-$receiptKey.tsv"
     if($Proposals){$final=Join-Path $Proposals 'oracle-draft-checks.tsv'}
     ExportReceipt $rows $final
     Write-Host "$Phase checked $($rows.Count) targets using $script:n MCP requests"

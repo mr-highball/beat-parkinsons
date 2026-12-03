@@ -26,4 +26,4 @@ foreach($note in $provenancePlan | Where-Object {-not $_.requested_identifiers})
         $untyped.Add([pscustomobject]@{local_reference=$path;primary_identifier=$note.primary_identifier;source_kind=$sourceKind;route=$ask.basis;terms=$ask.terms;catalog_revision=$catalogRevision;ranked_total=$ranked.Count;paths=($ranked -join '|')})
     }
 }
-ExportReceipt $untyped (Join-Path $packet "oracle-$Phase-bibliographic-locators.tsv")
+ExportReceipt $untyped (Join-Path $receipts "oracle-$Phase-bibliographic-locators.tsv")

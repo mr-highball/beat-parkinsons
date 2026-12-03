@@ -83,20 +83,20 @@ foreach($name in $cultureFoods){
         foreach($kind in @('cultural','conversations')){PlanArchive $name $kind $alias '' 'culinary discovery alias'}
     }
 }
-ExportReceipt $plans (Join-Path $packet "oracle-$Phase-query-plan.tsv")
+ExportReceipt $plans (Join-Path $receipts "oracle-$Phase-query-plan.tsv")
 try {
     foreach($plan in $plans){
         SearchArchive $plan.scope $plan.source_kind $plan.terms $plan.expected_path $plan.route
         if(($catalogQueries.Count % 100) -eq 0){
             $allPaths.Flush()
-            ExportReceipt $catalogQueries (Join-Path $packet "oracle-$Phase-searches.tsv")
+            ExportReceipt $catalogQueries (Join-Path $receipts "oracle-$Phase-searches.tsv")
             Write-Host "Completed $($catalogQueries.Count)/$($plans.Count) archive searches"
         }
     }
 }finally{
     $allPaths.Dispose()
-    if($catalogQueries.Count){ExportReceipt $catalogQueries (Join-Path $packet "oracle-$Phase-searches.tsv")}
+    if($catalogQueries.Count){ExportReceipt $catalogQueries (Join-Path $receipts "oracle-$Phase-searches.tsv")}
 }
-ExportReceipt $catalogQueries (Join-Path $packet "oracle-$Phase-searches.tsv")
+ExportReceipt $catalogQueries (Join-Path $receipts "oracle-$Phase-searches.tsv")
 if($Phase -eq 'scoped_pairs'){Write-Host "Completed $($catalogQueries.Count) scoped, claim-specific clinical FTS searches";return}
 Write-Host "Read $($sourceReads.Count) linked archive files ($(@($sourceReads|Where-Object error).Count) access issues), looked up $($exact.Count) identifiers and paged $($catalogQueries.Count) archive searches."

@@ -63,7 +63,7 @@ The authors identify their softgel as avocado oil and report lower pain ratings 
 
 ### 0508 · roasted beetroot and constipation severity
 
-Fresh juice of the same beet root improved defecation and transit in loperamide-treated rats, a weak sign against the frozen worsening claim. A related DSS/loperamide study from the same lab also favored transit. Oven-baked root retained measured betalains; that chemistry cannot equate doses or identify the active component. The human powder trial has no posted results and the raw-beet/chili/fluid account is inseparable. With no isolated roasted-root comparison in Parkinson disease, this supports only minimal_signal toward easing. A leaf-extract rat report from the same laboratory uses a different plant part. The signed fecal comparison includes 30 rats across two juice doses and one loperamide-only control; all three groups are counted once. The companion colitis study contributes no independent vote.
+Fresh juice of the same beet root improved defecation and transit in loperamide-treated rats, a weak sign against the frozen worsening claim. A related DSS/loperamide study from the same lab also favored transit. Oven-baked root retained measured betalains; that chemistry cannot equate doses or identify the active component. The human powder trial has no posted results and the raw-beet/chili/fluid account is inseparable. With no isolated roasted-root comparison in Parkinson disease, this supports only minimal_signal toward easing. A leaf-extract rat report from the same laboratory uses a different plant part. The signed fecal comparison includes 30 rats across two juice doses and one loperamide-only control; all three groups are counted once. The companion colitis study contributes no independent vote. In 17 healthy men, 20 g/day of milled sugarbeet fiber and wheat-bran fiber were compared in 30-day crossover periods with the usual-diet run-in as reference. Transit time was similar among diets, whereas stool wet and dry mass increased on both fibers versus usual diet. This is an observed null for transit, not a test of clinical constipation severity or of roasted table beet in Parkinson's.
 
 [Reviewed statement](../../statements/0508.txt) · [Complete source-family ledger](../scorecard-sources.tsv)
 
@@ -81,7 +81,7 @@ One controlled male-rat preprint (Jagdale et al., Table 2) found that free oral 
 
 ## Claims that remain open
 
-Among the 876 remaining Unknown claims, 495 have only unreported outcomes in their scored source families, or no families. 186 have at least one underlying comparison recorded as null and 119 have at least one recorded as mixed. These are overlapping counts for the underlying studies. Each claim’s disposition describes its exact population, exposure and symptom limits.
+Among the 876 remaining Unknown claims, 494 have only unreported outcomes in their scored source families, or no families. 187 have at least one underlying comparison recorded as null and 123 have at least one recorded as mixed. These are overlapping counts for the underlying studies. Each claim’s disposition describes its exact population, exposure and symptom limits.
 
 The complete queue links the original search results, including failed or empty queries, and the cohort reviews explain why individual studies were included, excluded or retained as context.
 
@@ -93,13 +93,15 @@ Each claim appears once in the table. A recorded null belongs to the tested popu
 
 | Result in the underlying source families | Retained Unknown claims |
 | --- | ---: |
-| Outcome unreported in every scored family | 495 |
-| At least one null comparison and no mixed comparison | 126 |
+| Outcome unreported in every scored family | 494 |
+| At least one null comparison and no mixed comparison | 123 |
 | At least one mixed comparison and no null comparison | 59 |
-| Both a null and a mixed comparison | 60 |
+| Both a null and a mixed comparison | 64 |
 | Only directional or unreported results, with insufficient transfer to the claim | 136 |
 | **Total** | **876** |
 
 Among these claims, 78 have at least one underlying observation of worsening and 42 include both easing and worsening observations. The individual assessments identify whose symptoms changed and what was tested.
 
 The ten newly directional claims draw on nine distinct signed experiments. Two annatto claims use different outcomes from the same rats. Independent second reads retained four Maybe True and six Maybe False decisions, with zero additional provisional candidates in either direction. [Second-read record for all ten](a/ten-minimal-second-read.tsv).
+
+The later sugarbeet-fiber crossover enrolled 17 healthy men. Transit times were similar across diets. Both supplemental fibers increased stool bulk relative to the usual diet. These distinct outcomes supply context for claim 0508. [Independent second read](a/0508-lampe-second-read.tsv) · [Source and citation trail](c/full-native-beetroot-fiber-citation-chain.tsv).
