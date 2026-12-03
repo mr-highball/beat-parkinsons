@@ -1,5 +1,9 @@
 # Cultural and experiential accounts, 2015-2019
 
+- [Pepper and coconut oil in a turmeric routine and an account of limping](Conversations/2019-Reddit-Turmeric-Pepper-Coconut-and-Limping.txt).
+
+- [Beetroot and a guitarist’s one-evening change in hand performance](Conversations/2018-Parkinsons-UK-Beetroot-Guitar-Dexterity.txt).
+
 - [Valencian Spanish-sage preparations for headache and fatigue](Traditional-Practices/2017-PMID28790914-Valencian-Sage-Taxa-Pain-and-Fatigue-Uses.txt).
 
 - [Marquesan turmeric and ginger in cosmetic practice](Traditional-Practices/2016-Jost-Marquesas-Turmeric-and-Ginger-Cosmetic-Uses.txt). The survey documents different ginger species and separates their reported uses.

@@ -1,5 +1,7 @@
 # Observations for 2000–2004
 
+The [December 3 Round 2 source review](../../../experiments/1000_see_what_sticks_food_round_2/followup/open-review-dec03/source-records.md#2000-2004) links the dated records for this period and the claim-specific limits on their use.
+
 - [Common fig food and preparation records in the Cazorla area](2000-Cazorla-Fig-Uses-and-Plant-Parts.md).
 
 The 1998 premotor physiology study measured evoked activity in wrist muscles. The 2000 monitor used repeated tasks to distinguish dyskinesia from other movements. The 2004 follow-up used blinded examination ratings to assess stimulation effects. Their outcomes use distinct methods, and none compares raw fig exposure with a resting-tremor response. [1998 physiology](../../1995-1999/Source-Text/1998-PMID9489525-Raw-Fig-Rest-Tremor-Original-Access.txt) · [2000 monitor](../Source-Text/2000-PMID10644787-Raw-Fig-Rest-Tremor-Original-Access.txt) · [2004 ratings](../Source-Text/2004-PMID15314110-Raw-Fig-Rest-Tremor-Original-Access.txt)

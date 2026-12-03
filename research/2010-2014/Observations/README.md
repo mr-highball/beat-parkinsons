@@ -1,5 +1,7 @@
 # Observations for 2010-2014
 
+The [December 3 Round 2 source review](../../../experiments/1000_see_what_sticks_food_round_2/followup/open-review-dec03/source-records.md#2010-2014) links the dated records for this period and the claim-specific limits on their use.
+
 - [Gansong preparation and the later nardosinone model](2010-Gansong-Preparation-and-Later-Nardosinone.md).
 
 [Spice receptor activation and arthritis endpoint fit](2010-Spice-Receptor-and-Arthritis-Endpoint-Scope.md) separates receptor activity and paw swelling from the mapped human symptoms.

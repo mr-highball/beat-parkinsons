@@ -1,5 +1,7 @@
 # Observations for 1990–1994
 
+The [December 3 Round 2 source review](../../../experiments/1000_see_what_sticks_food_round_2/followup/open-review-dec03/source-records.md#1990-1994) links the dated records for this period and the claim-specific limits on their use.
+
 [Tremor timing in a voluntary movement study](1993-Tremor-and-Voluntary-Movement-Timing.md) compares the 1993 report with the earlier instrumented tremor study.
 
 The [Manyam historical analysis](../Source-Text/1992-PMID1592022-Manyam-Apasmara-Symptom-Descriptions.txt) distinguishes aura, perception and attack signs. The [earlier English edition](../../1945-1949/Cultural-and-Experiential/Traditional-Practices/1949-Caraka-Apasmara-Phalgu-Root-Translation.txt) describes a compound recommendation. The historical questions differ from a modern experiment measuring visual episode frequency.

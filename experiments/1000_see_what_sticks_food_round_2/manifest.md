@@ -11,13 +11,23 @@ Verdicts are tracked for **1,000** frozen statements. Confidence values are revi
 
 | Verdict | Local review | Current verdict |
 | --- | ---: | ---: |
-| Unknown | 1000 | 886 |
-| Maybe True | 0 | 57 |
-| Maybe False | 0 | 57 |
+| Unknown | 1000 | 876 |
+| Maybe True | 0 | 61 |
+| Maybe False | 0 | 63 |
 | True | 0 | 0 |
 | False | 0 | 0 |
 
 ## Findings and limits
+
+### December 3 evidence review
+
+The review began with 886 Unknown claims. All 886 have a December disposition. The published v1 rubric supports 4 new Maybe True and 6 new Maybe False classifications. 876 remain Unknown. The earlier 114 directional claims were outside the reassessment cohort.
+
+144 scorecards have revised evidence or rationale. The study ledger adds 231 claim–study comparisons and updates 13 existing comparisons across 144 claims. The dated bibliography links 122 new source notes and 6 revised notes. The same paper can inform several distinct questions, and repeated reports from a cohort count as a single underlying comparison.
+
+The [individual dispositions](followup/open-review-dec03/dispositions.tsv) give each frozen preparation, symptom, question direction, search receipts and remaining gap. The [directional decisions](followup/open-review-dec03/decisions.md) link to the current statements and explain the limits of each result. The [chronological source index](followup/open-review-dec03/source-records.md) links the records used in the reassessment.
+
+### November benchmark
 
 All 1,000 frozen Round 2 claims (`0001`–`1000`) have been researched using the Oracle-first workflow, Round 1 evidence transfer, 2,000 neutral Europe PMC queries ([queries.tsv](queries.tsv)), live PubMed and ClinicalTrials.gov v2 sweeps, and inclusive cultural/traditional/public forum collection, and every claim carries a validated v1 evidence scorecard ([scorecards.tsv](followup/scorecards.tsv)) and completion audit row ([research-status.tsv](followup/research-status.tsv)).
 
@@ -37,7 +47,7 @@ By v1 scorecard tier and direction:
 - **Symptom breadth:** `114` directional claims across `20` distinct symptoms and `27` ingredients (`9` ingredients remained `100%` `Unknown (Researched)`: `adzuki beans`, `allspice`, `amaranth`, `avocado oil`, `black beans`, `black-eyed peas`, `bok choy`, `canola oil`, `cantaloupe`).
 - **Category breakdown:** `food` (`47` Maybe True, `50` Maybe False, `710` Unknown / `807` total), `spice` (`8` Maybe True, `4` Maybe False, `82` Unknown / `94` total), `herb` (`1` Maybe True, `3` Maybe False, `36` Unknown / `40` total), `oil` (`1` Maybe True, `0` Maybe False, `58` Unknown / `59` total).
 
-### Highlighted checked v1 findings
+#### Highlighted checked v1 findings
 
 - **Cooked beef and Parkinson daily OFF time ([0476](statements/0476.txt), Maybe False, 51 — limited clinical link, worsens):** Direct Parkinson clinical protein-redistribution and levodopa-competition studies demonstrate that large neutral amino acids from daytime meat/protein meals impair levodopa transport and worsen motor fluctuations / OFF time (opposing the frozen `reduces` hypothesis), while protein redistribution improves ON/OFF stability.
 - **Brewed black tea and Parkinson daytime sleepiness ([0618](statements/0618.txt), Maybe False, 51 — limited clinical link, eases):** Randomized double-blind Parkinson caffeine trials (including Postuma et al. 2012 `PMID:22855866`, `n = 61`, bridged via brewed black tea infusion chromatography) show improved daytime somnolence ratings on caffeine versus placebo, opposing the frozen `worsens` hypothesis while leaving brewed-tea matrix transfer provisional.
@@ -50,12 +60,12 @@ By v1 scorecard tier and direction:
 - **Broccoli and Brussels sprouts (`6` minimal-signal easing leans each):** Randomized human sulforaphane/broccoli-sprout trials (`Yanaka 2018` `PMID:29371757`, `Ghazizadeh-Hashemi 2021` `PMID:34033171`, `Nouchi 2022` `PMID:35966784`, BRIO `NCT03878368`) and PD mouse models (`Zhou 2016`, `Morroni 2013`, `Xie 2026`) support minimal easing leans across anxiety, bradykinesia, constipation, depression, pain, and postural instability, while preserving GI flatulence context and keeping bundled broccoli-seed tea reports contextual.
 - **Additional minimal-signal easing leans (`72` claims at `50.005`):** Spanning `apple` (`7`), `almond` (`6`), `black pepper` (`5`), `blueberry` (`5`, with opposing `Velichkov 2024` preserved), `anise seed` (`4`), `asparagus` (`4`, incl. `Misu 2026` `PMID:42571331` EEG sleep RCT), `banana` (`4`), `barley` (`4`), `annatto` (`3`), `artichoke` (`3`), `basil` (`3`), `blackberry` (`3`, incl. `Zhang 2023` NHANES sleep `PMID:38140374`), `beef` (`1` easing), `butternut squash` (`2`), `button mushroom` (`2`, strictly *Agaricus bisporus* only), `almond oil` (`1`), `apricot` (`1`, flesh separated from cyanogenic bitter kernels), `arugula` (`1`), `bay leaf` (`1`, *Laurus nobilis* only), `bell pepper` (`1`, capsaicin-free sweet *Capsicum annuum* only), and `Brazil nut` (`1`).
 
-### Key exclusions, safety boundaries, and open findings
+#### Key exclusions, safety boundaries, and open findings
 
 - **Strict botanical and preparation boundaries:** Excluded toxic cyanogenic bitter apricot kernels (`PMID:25708890`, `PMID:39207944`) from culinary dried apricot flesh; separated sweet bell pepper from pungent capsaicin trials; separated *Phaseolus vulgaris* black beans from *Glycine max* black soybeans and *Vicia faba*; separated *Agaricus bisporus* from lion's mane/cordyceps/pooled mushrooms; separated *Asparagus officinalis* from *A. racemosus*; separated *Laurus nobilis* from *Cinnamomum tamala* and toxic cherry laurel; distinguished food-grade canola oil from 1981 aniline-adulterated Spanish Toxic Oil Syndrome (`PMID:41040954`) and kept canola oil executive function `open` amid conflicting human vs. mouse evidence (`Lauretti & Praticò 2017` vs. `Diekmann 2026`/`Zhang 2021`).
 - **Open findings (`886` claims):** All `886` open claims carry `verdict = Unknown` and `research_status = researched` (displaying as `Unknown (Researched)` in Parkinson's Oracle MCP and the Nyx web UI), with explicit unresolved exposure, endpoint, and Parkinson-population gaps recorded per claim in [research-status.tsv](followup/research-status.tsv).
 
-### Search coverage and limits
+#### Search coverage and limits
 
 - **Oracle-first & transfer baseline:** Audited all 36 Round 2 ingredients against catalog revision `280` (`39,299` indexed files) and transferred applicable Round 1 evidence across the 27 shared exposures before external retrieval. First-pass coverage rates are logged in [experiments/oracle-coverage/](../oracle-coverage/README.md).
 - **External clinical & scientific retrieval:** Completed `2,000 / 2,000` neutral Europe PMC queries ([queries.tsv](queries.tsv), `0` failed queries), full live PubMed XML and ClinicalTrials.gov v2 sweeps across all 36 ingredients, and archived `624` newly extracted primary source texts under chronological `research/YYYY-YYYY/Source-Text/` buckets.
@@ -64,6 +74,7 @@ By v1 scorecard tier and direction:
 
 ## Directional verdicts
 
+- [0048](statements/0048.txt) **Maybe False** (50.005%) Consuming ground allspice worsens pain severity in people with Parkinson's disease.
 - [0054](statements/0054.txt) **Maybe False** (50.005%) Consuming roasted almond worsens anxiety severity in people with Parkinson's disease.
 - [0058](statements/0058.txt) **Maybe False** (50.005%) Consuming raw almond worsens constipation severity in people with Parkinson's disease.
 - [0066](statements/0066.txt) **Maybe True** (50.005%) Consuming raw almond reduces executive function impairment in people with Parkinson's disease.
@@ -77,12 +88,16 @@ By v1 scorecard tier and direction:
 - [0157](statements/0157.txt) **Maybe True** (50.005%) Consuming ground anise seed reduces shortened stride severity in people with Parkinson's disease.
 - [0161](statements/0161.txt) **Maybe True** (50.005%) Consuming ground annatto reduces anxiety severity in people with Parkinson's disease.
 - [0168](statements/0168.txt) **Maybe False** (50.005%) Consuming ground annatto worsens depressive symptom severity in people with Parkinson's disease.
+- [0180](statements/0180.txt) **Maybe False** (50.005%) Consuming ground annatto worsens muscle rigidity severity in people with Parkinson's disease.
 - [0183](statements/0183.txt) **Maybe True** (50.005%) Consuming ground annatto reduces pain severity in people with Parkinson's disease.
+- [0193](statements/0193.txt) **Maybe True** (50.005%) Consuming ground annatto reduces walking slowness in people with Parkinson's disease.
 - [0194](statements/0194.txt) **Maybe False** (50.005%) Consuming baked apple worsens anxiety severity in people with Parkinson's disease.
+- [0195](statements/0195.txt) **Maybe False** (50.005%) Consuming raw apple worsens apathy severity in people with Parkinson's disease.
 - [0197](statements/0197.txt) **Maybe False** (50.005%) Consuming baked apple worsens bradykinesia severity in people with Parkinson's disease.
 - [0198](statements/0198.txt) **Maybe False** (50.005%) Consuming baked apple worsens constipation severity in people with Parkinson's disease.
 - [0201](statements/0201.txt) **Maybe False** (50.005%) Consuming raw apple worsens depressive symptom severity in people with Parkinson's disease.
 - [0207](statements/0207.txt) **Maybe False** (50.005%) Consuming raw apple worsens fatigue severity in people with Parkinson's disease.
+- [0212](statements/0212.txt) **Maybe True** (50.005%) Consuming raw apple reduces muscle rigidity severity in people with Parkinson's disease.
 - [0215](statements/0215.txt) **Maybe False** (50.005%) Consuming raw apple worsens pain severity in people with Parkinson's disease.
 - [0216](statements/0216.txt) **Maybe False** (50.005%) Consuming raw apple worsens postural instability severity in people with Parkinson's disease.
 - [0229](statements/0229.txt) **Maybe False** (50.005%) Consuming dried apricot worsens constipation severity in people with Parkinson's disease.
@@ -94,6 +109,8 @@ By v1 scorecard tier and direction:
 - [0325](statements/0325.txt) **Maybe False** (50.005%) Consuming roasted asparagus worsens depressive symptom severity in people with Parkinson's disease.
 - [0329](statements/0329.txt) **Maybe True** (50.005%) Consuming grilled asparagus reduces executive function impairment in people with Parkinson's disease.
 - [0333](statements/0333.txt) **Maybe False** (50.005%) Consuming roasted asparagus worsens insomnia severity in people with Parkinson's disease.
+- [0338](statements/0338.txt) **Maybe False** (50.005%) Consuming steamed asparagus worsens pain severity in people with Parkinson's disease.
+- [0363](statements/0363.txt) **Maybe True** (50.005%) Consuming cold-pressed avocado oil reduces pain severity in people with Parkinson's disease.
 - [0372](statements/0372.txt) **Maybe True** (50.005%) Consuming raw banana reduces constipation severity in people with Parkinson's disease.
 - [0381](statements/0381.txt) **Maybe True** (50.005%) Consuming raw banana reduces fatigue severity in people with Parkinson's disease.
 - [0384](statements/0384.txt) **Maybe False** (50.005%) Consuming baked banana worsens insomnia severity in people with Parkinson's disease.
@@ -110,6 +127,7 @@ By v1 scorecard tier and direction:
 - [0503](statements/0503.txt) **Maybe True** (50.005%) Consuming cooked beef reduces walking slowness in people with Parkinson's disease.
 - [0506](statements/0506.txt) **Maybe True** (50.005%) Consuming pickled beetroot reduces attention impairment in people with Parkinson's disease.
 - [0507](statements/0507.txt) **Maybe True** (50.005%) Consuming roasted beetroot reduces bradykinesia severity in people with Parkinson's disease.
+- [0508](statements/0508.txt) **Maybe False** (50.005%) Consuming roasted beetroot worsens constipation severity in people with Parkinson's disease.
 - [0516](statements/0516.txt) **Maybe False** (50.005%) Consuming boiled beetroot worsens executive function impairment in people with Parkinson's disease.
 - [0518](statements/0518.txt) **Maybe False** (50.005%) Consuming boiled beetroot worsens fatigue severity in people with Parkinson's disease.
 - [0523](statements/0523.txt) **Maybe False** (50.005%) Consuming pickled beetroot worsens muscle rigidity severity in people with Parkinson's disease.
@@ -144,6 +162,7 @@ By v1 scorecard tier and direction:
 - [0710](statements/0710.txt) **Maybe True** (50.005%) Consuming frozen blueberry reduces depressive symptom severity in people with Parkinson's disease.
 - [0715](statements/0715.txt) **Maybe True** (50.005%) Consuming raw blueberry reduces executive function impairment in people with Parkinson's disease.
 - [0724](statements/0724.txt) **Maybe False** (50.005%) Consuming frozen blueberry worsens pain severity in people with Parkinson's disease.
+- [0755](statements/0755.txt) **Maybe False** (50.005%) Consuming cooked bok choy worsens pain severity in people with Parkinson's disease.
 - [0777](statements/0777.txt) **Maybe True** (50.005%) Consuming roasted Brazil nut reduces executive function impairment in people with Parkinson's disease.
 - [0798](statements/0798.txt) **Maybe True** (50.005%) Consuming raw broccoli reduces anxiety severity in people with Parkinson's disease.
 - [0800](statements/0800.txt) **Maybe True** (50.005%) Consuming raw broccoli reduces bradykinesia severity in people with Parkinson's disease.
@@ -172,6 +191,7 @@ By v1 scorecard tier and direction:
 - [0896](statements/0896.txt) **Maybe False** (50.005%) Consuming cooked buckwheat groats worsens depressive symptom severity in people with Parkinson's disease.
 - [0900](statements/0900.txt) **Maybe True** (50.005%) Consuming toasted buckwheat groats reduces executive function impairment in people with Parkinson's disease.
 - [0902](statements/0902.txt) **Maybe True** (50.005%) Consuming toasted buckwheat groats reduces fatigue severity in people with Parkinson's disease.
+- [0907](statements/0907.txt) **Maybe True** (50.005%) Consuming toasted buckwheat groats reduces muscle rigidity severity in people with Parkinson's disease.
 - [0910](statements/0910.txt) **Maybe False** (50.005%) Consuming toasted buckwheat groats worsens pain severity in people with Parkinson's disease.
 - [0911](statements/0911.txt) **Maybe True** (50.005%) Consuming cooked buckwheat groats reduces postural instability severity in people with Parkinson's disease.
 - [0927](statements/0927.txt) **Maybe False** (50.005%) Consuming baked butternut squash worsens depressive symptom severity in people with Parkinson's disease.

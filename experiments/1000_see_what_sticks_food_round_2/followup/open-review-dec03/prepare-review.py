@@ -100,6 +100,17 @@ def main():
     save("proposed-scorecard-sources.tsv",fam_fields,revised_families)
     save("assessments-baseline.tsv",study_fields,[row for key,row in studies.items() if key not in changed_studies])
     save("assessments-upserts.tsv",study_fields,[row for key,row in sorted(changed_studies.items())])
+    # Round 2 stores role adjectives. The Round 1 native assessmentmerger accepts verbs.
+    # Project only the role column for its validation. Published Round 2 rows retain their vocabulary.
+    role_aliases={"supporting":"supports","opposing":"opposes","contextual":"related"}
+    allowed={"supports","opposes","inconclusive","related","pending"}
+    def native_role(row):
+        role=role_aliases.get(row["role"],row["role"])
+        if role not in allowed:raise ValueError("Unrecognized assessment role "+row["role"])
+        return dict(row,role=role)
+    for stem in ("assessments-baseline","assessments-upserts"):
+        _, values=rows((OUT/(stem+".tsv")).read_bytes())
+        save(stem+"-native.tsv",study_fields,[native_role(row) for row in values])
     fields = ["id","operation","key","reference_or_new_key"]
     save("merge-audit.tsv",fields,[dict(zip(fields,r)) for r in sorted(audit)])
     print(f"Decisions {len(drafts)}, complete family rows {len(revised_families)}, assessment upserts {len(changed_studies)}")

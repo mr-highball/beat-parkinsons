@@ -1,5 +1,7 @@
 # Observations for 2015-2019
 
+The [December 3 Round 2 source review](../../../experiments/1000_see_what_sticks_food_round_2/followup/open-review-dec03/source-records.md#2015-2019) links the dated records for this period and the claim-specific limits on their use.
+
 [Food preparation and symptom specificity in the 2017–2019 abstracts](2017-2019-Conference-Food-and-Symptom-Scope.md) compares the new conference reports with caffeine evidence from the preceding period.
 
 [Mangiferin and sucrose consumption](2017-Mangiferin-and-Sucrose-Direction.md) follows the relevant preparation and measurement distinctions.

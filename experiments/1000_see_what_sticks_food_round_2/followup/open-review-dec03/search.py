@@ -20,7 +20,10 @@ from baseline import PACKET, table
 
 ROOT = PACKET.parents[3]
 CACHE = ROOT / "build" / "round2-dec03-search"
-CUTOFF = dt.datetime(2026, 12, 3, 20, 45, tzinfo=dt.timezone.utc)
+SESSION_CUTOFF = dt.datetime(2026, 12, 3, 20, 45, tzinfo=dt.timezone.utc)
+# The agreed stop applies to processes launched for this review session.
+_launched = dt.datetime.now(dt.timezone.utc)
+CUTOFF = SESSION_CUTOFF if _launched.date() == SESSION_CUTOFF.date() else dt.datetime.max.replace(tzinfo=dt.timezone.utc)
 NCBI = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 REGISTRY = "https://clinicaltrials.gov/api/v2/studies"
 EUROPE = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"

@@ -1,5 +1,7 @@
 # 1980-1984
 
+The [December 3 Round 2 source review](../../experiments/1000_see_what_sticks_food_round_2/followup/open-review-dec03/source-records.md#1980-1984) links the dated records for this period and the claim-specific limits on their use.
+
 The [Round 1 PMC follow-through](../2025-2029/Food-Experiment-Round-1-PMC-Followthrough-Nov24.md) lists the dated study notes and original access updates for this period.
 
 - [Chum salmon pituitary peptide isolation](Source-Text/1983-PMID6621686-Chum-Salmon-Pituitary-Peptide.txt). The source gives biochemical provenance for the later receptor literature.

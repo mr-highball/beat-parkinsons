@@ -1,5 +1,7 @@
 # Cultural and experiential accounts, 2020-2024
 
+- [Difficulty cutting steak while eating out](Personal-Reports/2023-Parkinsons-UK-Steak-Cutting-and-Eating-Out.txt).
+
 - [Reported Iranian black caraway and black pepper calming practice](Traditional-Practices/2021-Bunium-Black-Pepper-Calming-Use-Persian-Medicine.txt).
 - [Clinician summary of patient-perceived benefit from diet options in FXTAS](Personal-Reports/2021-FXTAS-Patient-Reports-Antioxidant-Diet-Turmeric.txt).
 
