@@ -1,0 +1,7 @@
+# Round 3 evidence review, December 3, 2026
+
+This review starts from public revision `b5f30272582763c91365d45b4f356f9f53dd67b2`. The frozen Round 3 contains 1,000 ingredient–symptom claims. Joining the frozen statements, current verdicts, research status and version 1 scorecards yields **906 baseline Unknown (Researched)** claims across 37 ingredients. The remaining 94 are directional controls, 53 Maybe True and 41 Maybe False. The eligible claims include 443 frozen easing hypotheses and 463 worsening hypotheses. The previous review had already recorded 3,184 assessments and 3,385 source-family rows for these 906 claims.
+
+The [eligibility queue](baseline.tsv) retains each frozen preparation, symptom, assigned direction, prior searches and open evidence gap. The [controls](directional-controls.tsv) retain their baseline classifications. Run [prepare-cohort.py](prepare-cohort.py) from the repository root to reconstruct these tables from the pinned Git objects.
+
+The [search plan](europepmc-plan.tsv) contains one Parkinson-specific search and one comparative-study search per eligible ID. The [exposure terms](exposure-terms.tsv) distinguish named food terms from terms used to find related preparations or constituents. Inclusion of a search term supplies no evidence for transferring an effect. [discover.py](discover.py) retrieves all reported Europe PMC pages, caches individual query results and exports identifiers and bibliographic metadata. Eligibility and search-plan coverage do not count as completed claim adjudications.
