@@ -36,11 +36,13 @@ The links lead to original factual notes written for this review. The source not
 
 ## 2010-2014
 
+- [Eicosapentaenoic acid as an add-on to antidepressant medication for co-morbid major depression in patients with diabetes mellitus: a randomized, double-blind placebo-controlled study](../../../../research/2010-2014/Source-Text/2010-PMID20466431-Bot-Diabetes-Depression-Comparator.txt)
 - [Erickson-Levendoski E, Sivasankar M. Journal of Voice. Online June 25, 2011, September 2011 issue. PMID 21704493; DOI 10.1016/j.jvoice.2011.02.009. https://pubmed.ncbi.nlm.nih.gov/21704493/](../../../../research/2010-2014/Source-Text/2011-2013-Caffeine-Controlled-Voice-Experiments.txt)
 - [Effects of butternut squash extract on dentate gyrus cell proliferation and spatial learning in male adult rats](../../../../research/2010-2014/Source-Text/2011-Marzban-Butternut-Spatial-Learning-Rats.txt)
 - [Activation of the nuclear factor E2-related factor 2/antioxidant response element pathway is neuroprotective after spinal cord injury](../../../../research/2010-2014/Source-Text/2011-PMID21806470-Sulforaphane-Spinal-Injury-Stride.txt)
 - [The bioavailability of ergothioneine from mushrooms (Agaricus bisporus) and the acute effects on antioxidant capacity and biomarkers of inflammation](../../../../research/2010-2014/Source-Text/2011-PMID22230474-Button-Mushroom-Ergothioneine-Uptake.txt)
 - [Improvement of joint range of motion (ROM) and reduction of chronic pain after consumption of an ergothioneine-containing nutritional supplement](../../../../research/2010-2014/Source-Text/2012-PMID22342951-Ergothioneine-Blend-Pain.txt)
+- [Biological effects of add-on eicosapentaenoic acid supplementation in diabetes mellitus and co-morbid depression: a randomized controlled trial](../../../../research/2010-2014/Source-Text/2012-PMID23209576-Mocking-Rapeseed-MCT-Companion.txt)
 - [First case report of anaphylaxis caused by Rajgira seed flour (Amaranthus paniculatus) from India: a clinico-immunologic evaluation](../../../../research/2010-2014/Source-Text/2013-PMID23517398-Kasera-Rajgira-Flour-Anaphylaxis.txt)
 - [Vigna angularis inhibits IL-6-induced cellular signalling and ameliorates collagen-induced arthritis](../../../../research/2010-2014/Source-Text/2013-PMID24097134-Oh-Adzuki-Extract-Arthritis.txt)
 - [A randomised placebo-controlled trial to differentiate the acute cognitive and mood effects of chlorogenic acid from decaffeinated coffee](../../../../research/2010-2014/Source-Text/2013-PMID24349389-Camfield-Chlorogenic-Acids-Attention.txt)
@@ -74,6 +76,7 @@ The links lead to original factual notes written for this review. The source not
 - [W. Aduema. Psychology and Behavioral Science International Journal 8(1), article 555729, January 3, 2018. DOI 10.19080/PBSIJ.2018.08.555729. https://juniperpublishers.com/pbsij/PBSIJ.MS.ID.555729.php](../../../../research/2015-2019/Source-Text/2018-Aduema-Dietary-Cowpea-Beam-Balance-Audit.txt)
 - [Ingestible roasted barley for contrast-enhanced photoacoustic imaging in animal and human subjects](../../../../research/2015-2019/Source-Text/2018-PMID29803105-Roasted-Barley-Tea-Swallow-Imaging.txt)
 - [Predictive values of alpha-gal IgE levels and alpha-gal IgE: Total IgE ratio and oral food challenge-proven meat allergy in a population with a high prevalence of reported red meat allergy](../../../../research/2015-2019/Source-Text/2018-PMID30144162-Mabelane-Beef-Sausage-Alpha-Gal-Challenge.txt)
+- [Impact of Agaricus bisporus Mushroom Consumption on Gut Health Markers in Healthy Adults.](../../../../research/2015-2019/Source-Text/2018-PMID30279332-Hess-2018-Agaricus-Bisporus-Gut-Health-Laxation-Crossover.txt)
 - [Supplementation with Beef Extract Improves Exercise Performance and Reduces Post-Exercise Fatigue Independent of Gut Microbiota](../../../../research/2015-2019/Source-Text/2018-PMID30424538-Beef-Extract-Exercise-Fatigue-Mice.txt)
 - [Beneficial role of Avocado oil orally used in Osteoarthritis: experience in a tertiary care hospital of Bihar, India](../../../../research/2015-2019/Source-Text/2019-Chandra-Avocado-Oil-Knee-Pain.txt)
 - [Dataset title: The Effects of Extra Virgin Olive Oil and Canola Oil on Inflammatory Markers and Gastrointestinal Symptoms in Patients with Ulcerative Colitis](../../../../research/2015-2019/Source-Text/2019-Morvaridi-Ulcerative-Colitis-Oils-Constipation-Data-Review.txt)
@@ -155,3 +158,7 @@ The links lead to original factual notes written for this review. The source not
 ## Additional material checked in previously archived papers
 
 The [existing-source addenda](b/source-addenda.tsv) identify the tables, formulation details and individual outcomes newly checked in five archived publications. Those additions remain attached to the original studies.
+
+The Hess crossover entry in the 2015-2019 section corrects the twice-daily mushroom and beef portions in the previously archived report. The beef and mushroom assessments use the same participants.
+
+The Bot depression trial and Mocking formulation report in the 2010-2014 section describe the same randomized cohort, ISRCTN30877831. The companion supplies comparator composition without adding another clinical outcome group.

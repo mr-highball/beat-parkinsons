@@ -5,6 +5,7 @@ worktree's native verdict and scorecard tables. With --statuses, also stage a ne
 research-status table under ignored build/ using per-claim gaps and dated receipts.
 """
 import argparse
+from collections import Counter
 import csv
 import io
 from pathlib import Path
@@ -77,6 +78,16 @@ def main():
     regs={x["ingredient"]:x["key"] for x in table(HERE/"registry-queries.tsv")}
     ep_file=HERE/"epmc-queries.tsv"
     ep={x["eligible_ids"]:x for x in table(ep_file)} if ep_file.exists() else {}
+    if args.statuses and set(ep)!=set(eligible):
+        raise ValueError("Final research-status staging needs an attempted supplemental search for each eligible ID")
+    retry_file=HERE/"epmc-retries.tsv"
+    retries={x["eligible_ids"]:x for x in table(retry_file)} if retry_file.exists() else {}
+    cultural_file=HERE/"native-cultural-screen-index.tsv"
+    cultural=Counter(r["ingredient"].casefold() for r in table(cultural_file)) if cultural_file.is_file() else Counter()
+    clinical_file=HERE/"oracle-scoped_pairs-searches.tsv"
+    clinical=Counter(r["scope"] for r in table(clinical_file)) if clinical_file.is_file() else Counter()
+    if args.final and (set(clinical)!=set(eligible) or not cultural_file.is_file()):
+        raise ValueError("Final queue requires a screened native cultural index and completed clinical search for every claim")
     summary=[]
     for base in queue:
         ident=base["id"]
@@ -87,6 +98,9 @@ def main():
         if args.final and proposal!=verdicts[ident]["verdict"]:
             raise ValueError(f"Submitted decision differs from native ledger {ident}: {proposal}")
         scope=ep.get(ident,{})
+        first_status=scope.get("status","pending")
+        retry_status=retries.get(ident,{}).get("status","")
+        final_status=("retrieved after retry" if first_status!="retrieved" and retry_status=="retrieved" else first_status)
         summary.append(dict(id=ident,ingredient=ingr,preparation=base["preparation"],symptom=base["symptom"],
             frozen_direction=base["direction"],baseline_verdict=base["baseline_verdict"],baseline_tier=base["baseline_tier"],
             baseline_status=base["baseline_status"],december_disposition="reviewed" if reviewed else "pending",
@@ -94,14 +108,20 @@ def main():
             canonical_symptom_effect=cards[ident]["symptom_effect"],disposition_detail=reason,open_gap=gap,
             per_claim_record=(cohort+"/dispositions.tsv row "+ident) if reviewed else "",
             oracle_receipt="oracle-baseline.tsv row "+ident,pubmed_query=prs[ingr],registry_query=regs[ingr],
-            europe_pmc_query=scope.get("key","EP-"+ident),europe_pmc_status=scope.get("status","pending")))
+            scoped_clinical_receipt="oracle-scoped_pairs-searches.tsv scope "+ident if clinical[ident] else "",
+            scoped_clinical_queries=clinical[ident],
+            scoped_cultural_receipt="oracle-subset-searches.tsv scope "+ingr if cultural_file.is_file() else "",
+            cultural_pair_screen="native-cultural-screen-index.tsv ingredient "+ingr if cultural_file.is_file() else "",
+            screened_cultural_paths=cultural[ingr.casefold()],
+            europe_pmc_query=scope.get("key","EP-"+ident),europe_pmc_initial_status=first_status,europe_pmc_retry_status=retry_status,europe_pmc_status=final_status))
         if args.statuses:
             status=prior[ident].copy()
             status["last_checked_utc"]="2026-12-03"
             # Preserve the historical sweep and identify the dated new evidence for this ID.
             status["search_basis"] += (" | December 3 review, followup/open-review-dec03/dispositions.tsv row "+ident+
                 "; Oracle claim and scorecard, "+prs[ingr]+", "+regs[ingr]+", "+cohort+"/dispositions.tsv. "+
-                "Supplemental Europe PMC: "+scope.get("status","pending")+".")
+                "Supplemental Europe PMC "+final_status+". Scoped native clinical searches "+str(clinical[ident])+
+                ", cultural food/source pairs screened "+str(cultural[ingr.casefold()])+".")
             status["open_gaps"]=gap
             prior[ident]=status
     saved(HERE/"dispositions.tsv",summary)
