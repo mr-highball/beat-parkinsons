@@ -1,0 +1,103 @@
+# One-purpose owner operation; this workflow stays off master.
+name: Close replaced PR12
+on:
+  push:
+    branches: [owner/close-pr12-native-20261204]
+    paths: ['.github/workflows/close-pr12-replacement.yml']
+permissions: {}
+jobs:
+  close:
+    if: github.repository == 'mr-highball/beat-parkinsons'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+      pull-requests: write
+    steps:
+      - name: Verify live owner replacement and close only PR12
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import html.parser, json, os, sys, urllib.error, urllib.request
+          REPO = 'mr-highball/beat-parkinsons'
+          RELEASE = '5c17573910a58c102b6132b610472519099854e3'
+          NATIVE_RUN = 47268121259
+          DEPLOYMENT = 8277252824
+          SOURCE_HEAD = '815482058f3e2de2c533af7a425d64ef4ebf089e'
+          PREFIX = '/repos/' + REPO
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, request, fp, code, message, headers, newurl):
+                  return None
+          opener = urllib.request.build_opener(NoRedirect)
+          def api(path, method='GET', body=None):
+              assert path.startswith(PREFIX + '/'), 'Unexpected API target'
+              payload = None if body is None else json.dumps(body).encode('utf-8')
+              request = urllib.request.Request('https://api.github.com' + path,
+                  data=payload, method=method, headers={
+                  'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                  'Accept': 'application/vnd.github+json',
+                  'Content-Type': 'application/json',
+                  'X-GitHub-Api-Version': '2026-03-10',
+                  'User-Agent': 'owner-pr12-replacement-closure'})
+              try:
+                  with opener.open(request, timeout=30) as response:
+                      data = response.read(4000001)
+                  assert len(data) <= 4000000, 'API response exceeded bound'
+                  return json.loads(data)
+              except urllib.error.HTTPError as error:
+                  detail = error.read(2048).decode('utf-8', errors='replace')
+                  try:
+                      detail = json.loads(detail).get('message', 'request denied')
+                  except ValueError:
+                      detail = 'request denied'
+                  raise RuntimeError('GitHub ' + method + ' ' + path + ' HTTP '
+                                     + str(error.code) + ': ' + str(detail)[:300]) from None
+          class Revision(html.parser.HTMLParser):
+              value = None
+              def handle_starttag(self, tag, attributes):
+                  values = dict(attributes)
+                  if tag == 'meta' and values.get('name') == 'oracle-revision':
+                      self.value = values.get('content')
+          def main():
+              assert os.environ.get('GITHUB_REPOSITORY') == REPO, 'Wrong repository'
+              assert os.environ.get('GITHUB_REF') == 'refs/heads/owner/close-pr12-native-20261204', 'Wrong branch'
+              assert os.environ.get('GITHUB_EVENT_NAME') == 'push', 'Wrong event'
+              controller = api(PREFIX + '/commits/' + os.environ['GITHUB_SHA'])
+              assert [parent['sha'] for parent in controller['parents']] == [RELEASE], 'Controller base changed'
+              assert [(item['filename'], item['status']) for item in controller['files']] == [
+                  ('.github/workflows/close-pr12-replacement.yml', 'added')], 'Controller scope changed'
+              assert api(PREFIX + '/git/ref/heads/master')['object']['sha'] == RELEASE, 'Published master changed'
+              run = api(PREFIX + '/actions/runs/' + str(NATIVE_RUN))
+              assert run['head_sha'] == RELEASE and run['status'] == 'completed' and run['conclusion'] == 'success', 'Native validation not proven'
+              deployment = api(PREFIX + '/deployments/' + str(DEPLOYMENT))
+              assert deployment['sha'] == RELEASE and deployment['environment'] == 'github-pages', 'Wrong deployment'
+              statuses = api(PREFIX + '/deployments/' + str(DEPLOYMENT) + '/statuses')
+              assert any(item['state'] == 'success' and item['environment_url'] == 'https://parkinsonscookbook.com/'
+                         for item in statuses), 'Successful publication not proven'
+              with urllib.request.urlopen('https://parkinsonscookbook.com/', timeout=30) as response:
+                  assert response.geturl() == 'https://parkinsonscookbook.com/', 'Public URL redirected'
+                  page = response.read(2000001)
+              assert len(page) <= 2000000, 'Public page exceeded bound'
+              revision = Revision(); revision.feed(page.decode('utf-8'))
+              assert revision.value == RELEASE, 'Public revision differs from replacement'
+              pull = api(PREFIX + '/pulls/12')
+              assert pull['number'] == 12 and pull['head']['sha'] == SOURCE_HEAD and not pull['merged'], 'PR12 scope changed'
+              if pull['state'] != 'closed':
+                  assert pull['state'] == 'open', 'Unexpected PR12 state'
+                  api(PREFIX + '/pulls/12', 'PATCH', {'state': 'closed'})
+              final = api(PREFIX + '/pulls/12')
+              assert final['state'] == 'closed' and not final['merged'] and final['head']['sha'] == SOURCE_HEAD, 'Closure not confirmed'
+              print(json.dumps({'pr': 12, 'state': final['state'], 'merged': final['merged'],
+                                'closed_at': final['closed_at'], 'replacement': RELEASE, 'url': final['html_url']}))
+              print('::notice title=PR12 replacement complete::PR12 closed without merging after verified owner publication ' + RELEASE)
+          try:
+              main()
+          except Exception as error:
+              message = str(error).replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+              print('::error title=PR12 closure blocked::' + message)
+              sys.exit(1)
+          PY
