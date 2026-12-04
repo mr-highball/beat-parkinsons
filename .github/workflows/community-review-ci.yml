@@ -85,7 +85,11 @@
         "run": "& ./review-control/.ci/community-review/harness/Install-ReviewToolchain.ps1 -IncludePas2js"
       -
         "name": "Exercise actual owner subject: Native"
-        "run": "& ./review-control/.ci/community-review/pr11/Invoke-Pr11Validation.ps1 -Phase Native -CandidateRoot \"$PWD/subject\" -BaselineRoot \"$PWD/trusted-fixtures\" -Compiler '${{ steps.tools.outputs.compiler }}' -Pas2js '${{ steps.tools.outputs.pas2js }}' -Pas2jsRtl '${{ steps.tools.outputs.pas2js_rtl }}' -Pas2jsUnitRoot '${{ steps.tools.outputs.pas2js_unitroot }}' -OutputRoot '${{ steps.plan.outputs.output_root }}/harness' -ExpectedCandidateSha '${{ steps.plan.outputs.subject_sha }}'"
+        "run": "& ./review-control/.ci/community-review/pr11/Invoke-Pr11Validation.ps1 -Phase Native -CandidateRoot \"$PWD/subject\" -BaselineRoot \"$PWD/trusted-fixtures\" -Compiler '${{ steps.tools.outputs.compiler }}' -Pas2js '${{ steps.tools.outputs.pas2js }}' -Pas2jsRtl '${{ steps.tools.outputs.pas2js_rtl }}' -Pas2jsUnitRoot '${{ steps.tools.outputs.pas2js_unitroot }}' -OutputRoot '${{ steps.plan.outputs.output_root }}/harness' -ExpectedCandidateSha '${{ steps.plan.outputs.subject_sha }}' -Node '${{ steps.tools.outputs.node }}'"
+      -
+        "name": "Publish bounded owner review evidence"
+        "if": "always() && steps.plan.outcome == 'success'"
+        "run": "& ./review-control/.ci/community-review/harness/Publish-ReviewEvidence.ps1 -OutputRoot '${{ steps.plan.outputs.output_root }}' -Unit 'pr11' -Phase 'Native'"
       -
         "uses": "actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f"
         "if": "always() && steps.plan.outcome == 'success'"
@@ -165,6 +169,10 @@
         "name": "Exercise actual owner subject: Browser"
         "run": "& ./review-control/.ci/community-review/pr11/Invoke-Pr11Validation.ps1 -Phase Browser -CandidateRoot \"$PWD/subject\" -BaselineRoot \"$PWD/trusted-fixtures\" -Compiler '${{ steps.tools.outputs.compiler }}' -Pas2js '${{ steps.tools.outputs.pas2js }}' -Pas2jsRtl '${{ steps.tools.outputs.pas2js_rtl }}' -Pas2jsUnitRoot '${{ steps.tools.outputs.pas2js_unitroot }}' -OutputRoot '${{ steps.plan.outputs.output_root }}/harness' -ExpectedCandidateSha '${{ steps.plan.outputs.subject_sha }}' -Node '${{ steps.tools.outputs.node }}' -Browser '${{ steps.tools.outputs.browser }}' -PdfInfo '${{ steps.tools.outputs.pdfinfo }}' -PdfToPpm '${{ steps.tools.outputs.pdftoppm }}' -PdfToText '${{ steps.tools.outputs.pdftotext }}'"
       -
+        "name": "Publish bounded owner review evidence"
+        "if": "always() && steps.plan.outcome == 'success'"
+        "run": "& ./review-control/.ci/community-review/harness/Publish-ReviewEvidence.ps1 -OutputRoot '${{ steps.plan.outputs.output_root }}' -Unit 'pr11' -Phase 'Browser'"
+      -
         "uses": "actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f"
         "if": "always() && steps.plan.outcome == 'success'"
         "with":
@@ -243,6 +251,10 @@
         "name": "Run maintainer ABI, catalog, protocol and export fixtures"
         "run": "& ./review-control/.ci/community-review/pr12/Invoke-Pr12Validation.ps1 -CandidateRoot \"$PWD/subject\" -BaselineRoot \"$PWD/trusted-fixtures\" -Compiler '${{ steps.tools.outputs.compiler }}' -ExpectedCandidateSha '${{ steps.plan.outputs.subject_sha }}' -ReviewPlanFile '${{ steps.plan.outputs.execution_plan_file }}' -OutputRoot '${{ steps.plan.outputs.output_root }}/harness'"
       -
+        "name": "Publish bounded owner review evidence"
+        "if": "always() && steps.plan.outcome == 'success'"
+        "run": "& ./review-control/.ci/community-review/harness/Publish-ReviewEvidence.ps1 -OutputRoot '${{ steps.plan.outputs.output_root }}' -Unit 'pr12' -Phase '${{ matrix.target }}'"
+      -
         "uses": "actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f"
         "if": "always() && steps.plan.outcome == 'success'"
         "with":
@@ -284,6 +296,10 @@
       -
         "name": "Compare exact documents/postings and semantic receipts across targets"
         "run": "& ./review-control/.ci/community-review/pr12/Compare-NativeEvidence.ps1 -LinuxEvidence \"$PWD/evidence/linux\" -WindowsEvidence \"$PWD/evidence/windows\" -ReviewPlanFile '${{ steps.plan.outputs.execution_plan_file }}' -OutputRoot \"${{ steps.plan.outputs.output_root }}/harness\""
+      -
+        "name": "Publish bounded owner review evidence"
+        "if": "always() && steps.plan.outcome == 'success'"
+        "run": "& ./review-control/.ci/community-review/harness/Publish-ReviewEvidence.ps1 -OutputRoot '${{ steps.plan.outputs.output_root }}' -Unit 'pr12' -Phase 'parity'"
       -
         "uses": "actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f"
         "if": "always() && steps.plan.outcome == 'success'"
@@ -355,6 +371,10 @@
       -
         "name": "Verify owner source-only correction and actual full research catalog/MCP retrieval"
         "run": "& ./review-control/.ci/community-review/medical/Invoke-MedicalCatalogCI.ps1 -CandidateRoot \"$PWD/subject\" -BaselineRoot \"$PWD/trusted-fixtures\" -Compiler '${{ steps.tools.outputs.compiler }}' -ExpectedCandidateSha '${{ steps.plan.outputs.subject_sha }}' -SourceManifest \"$PWD/review-control/.ci/community-review/medical/source-only-proposal/proposal-manifest.json\" -OutputRoot '${{ steps.plan.outputs.output_root }}/harness' -ExpectedBaselineSha '${{ steps.plan.outputs.fixture_sha }}' -ValidationWorkflowSha '${{ github.sha }}' -Python '${{ steps.tools.outputs.python }}'"
+      -
+        "name": "Publish bounded owner review evidence"
+        "if": "always() && steps.plan.outcome == 'success'"
+        "run": "& ./review-control/.ci/community-review/harness/Publish-ReviewEvidence.ps1 -OutputRoot '${{ steps.plan.outputs.output_root }}' -Unit 'pr13-pr14' -Phase 'Source'"
       -
         "uses": "actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f"
         "if": "always() && steps.plan.outcome == 'success'"

@@ -25,3 +25,7 @@ The medical job checks the complete current research corpus, all sixteen exact s
 Only bounded public receipts, screenshots, PDFs and hashes are uploaded. Checkouts, databases, source bodies, profiles and credentials stay out of artifacts. Tool archives/packages remain pinned; missing tool or platform capabilities fail closed.
 
 Passing this controller is evidence for the recorded owner subject SHA, not a synthetic check on an original PR head. No master merge is authorized in this task. The dedicated community review must inspect hosted results and validate any later combined integration tree against fresh master; the controller itself must never be merged.
+
+## Controller-only diagnostic follow-up
+
+The first run at controller `db69ed35e96edf13325daf473bb8d83a560aee62` remains preserved separately. Its source-only job returned success; protected artifact contents were not inspected, so that job alone is not a source-merge approval. Code jobs failed and native parity was skipped. The follow-up keeps every subject SHA unchanged, corrects Node/browser provenance wiring and JSON timestamp handling, and publishes only bounded metadata through public annotations. It never retrieves protected log/archive data or publishes raw exceptions, environment data or source bodies. All original validation failures remain failures; a medical `review_required` receipt is exposed as pending review.

@@ -6,7 +6,9 @@ function Assert-Condition([bool]$Condition, [string]$Message) {
     if (-not $Condition) { throw $Message }
 }
 function Read-ReviewJson([string]$Path) {
-    $Parsed = [IO.File]::ReadAllText($Path, [Text.Encoding]::UTF8) | ConvertFrom-Json -AsHashtable -Depth 100 -NoEnumerate
+    $JsonArgs=@{InputObject=[IO.File]::ReadAllText($Path,[Text.Encoding]::UTF8);AsHashtable=$true;Depth=100;NoEnumerate=$true}
+    if((Get-Command ConvertFrom-Json).Parameters.ContainsKey('DateKind')){$JsonArgs.DateKind='String'}
+    $Parsed=ConvertFrom-Json @JsonArgs
     return ,$Parsed
 }
 function Write-ReviewJson([string]$Path, $Value) {

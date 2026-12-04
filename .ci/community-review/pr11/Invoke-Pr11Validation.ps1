@@ -18,6 +18,23 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
+. (Join-Path $PSScriptRoot '../harness/PublicDiagnostics.ps1')
+function Save-ReviewInvocationFailure([Management.Automation.ErrorRecord]$Failure,[string]$Stage) {
+  try {
+    $OwnerRoot=Assert-ReviewDiagnosticsRoot $env:COMMUNITY_REVIEW_OUTPUT
+    $Diagnostic=Join-Path $OwnerRoot 'harness/public/invocation-failure.json'
+    if(-not (Test-Path -LiteralPath $Diagnostic)) {
+      Write-ReviewPublicFailure -OwnerRoot $OwnerRoot -RelativePath 'harness/public/invocation-failure.json' -FailureStage $Stage -ErrorRecord $Failure
+    }
+  } catch {
+    Write-Output '::error title=Community review invocation::Bounded owner invocation diagnostic could not be written.'
+  }
+}
+try {
+  $OwnerRoot=Assert-ReviewDiagnosticsRoot $env:COMMUNITY_REVIEW_OUTPUT
+  $OwnedHarness=[IO.Path]::GetFullPath((Join-Path $OwnerRoot 'harness'))
+  $Comparison=if($IsWindows){[StringComparison]::OrdinalIgnoreCase}else{[StringComparison]::Ordinal}
+  if(-not [string]::Equals([IO.Path]::GetFullPath($OutputRoot),$OwnedHarness,$Comparison)) { throw 'Owner harness output differs from the exact planned root.' }
 $TrustedBaseline = '87d6f6924c255061a8bb91014b75855a53535b95'
 $ExpectedFormatter = '7658fb3288d0d83c19cb50d45dd27ebf11fe113e'
 $OriginalPrHead = '7bd581cf8f11d377f91b4a327bb9bc076f82c6f3'
@@ -374,6 +391,7 @@ try {
   $Receipt.complete_validation = $Receipt.native_pass -and $Receipt.browser_pass
   $Receipt.finished_utc = [DateTime]::UtcNow.ToString('o')
 } catch {
+  Save-ReviewInvocationFailure $_ 'owner-pr11-validation'
   $detail=$_.ToString()
   if($detail.Length -gt 16384){$detail=$detail.Substring($detail.Length-16384)}
   [IO.File]::WriteAllText((Join-Path $Logs 'validation-exception.log'),$detail,$Utf8)
@@ -384,3 +402,8 @@ try {
   $Receipt | ConvertTo-Json -Depth 7 | Set-Content -LiteralPath (Join-Path $Public 'result.json') -Encoding utf8
 }
 $Receipt | ConvertTo-Json -Depth 7
+
+} catch {
+  Save-ReviewInvocationFailure $_ 'owner-invocation'
+  throw 'Owner review harness invocation failed; bounded public metadata only.'
+}

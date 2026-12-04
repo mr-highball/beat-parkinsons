@@ -10,6 +10,23 @@ param(
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot '../harness/PublicDiagnostics.ps1')
+function Save-ReviewInvocationFailure([Management.Automation.ErrorRecord]$Failure,[string]$Stage) {
+  try {
+    $OwnerRoot=Assert-ReviewDiagnosticsRoot $env:COMMUNITY_REVIEW_OUTPUT
+    $Diagnostic=Join-Path $OwnerRoot 'harness/public/invocation-failure.json'
+    if(-not (Test-Path -LiteralPath $Diagnostic)) {
+      Write-ReviewPublicFailure -OwnerRoot $OwnerRoot -RelativePath 'harness/public/invocation-failure.json' -FailureStage $Stage -ErrorRecord $Failure
+    }
+  } catch {
+    Write-Output '::error title=Community review invocation::Bounded owner invocation diagnostic could not be written.'
+  }
+}
+try {
+  $OwnerRoot=Assert-ReviewDiagnosticsRoot $env:COMMUNITY_REVIEW_OUTPUT
+  $OwnedHarness=[IO.Path]::GetFullPath((Join-Path $OwnerRoot 'harness'))
+  $Comparison=if($IsWindows){[StringComparison]::OrdinalIgnoreCase}else{[StringComparison]::Ordinal}
+  if(-not [string]::Equals([IO.Path]::GetFullPath($OutputRoot),$OwnedHarness,$Comparison)) { throw 'Owner harness output differs from the exact planned root.' }
 if ($env:GITHUB_ACTIONS -cne 'true' -or $env:RUNNER_ENVIRONMENT -cne 'github-hosted' -or
     $env:GITHUB_REPOSITORY -cne 'mr-highball/beat-parkinsons' -or
     $env:GITHUB_EVENT_NAME -notin @('push','workflow_dispatch') -or
@@ -382,10 +399,16 @@ try {
     $Receipt.validated_utc=[DateTime]::UtcNow.ToString('o')
     Write-ReviewJson (Join-Path $PublicRoot 'receipt.json') $Receipt
 } catch {
+    Save-ReviewInvocationFailure $_ $script:CurrentGate
     $Receipt.passed=$false
     $Receipt.failed_gate=$script:CurrentGate
     $Receipt.error='A required native gate failed; no production-readiness claim is made.'
     Write-ReviewJson (Join-Path $PublicRoot 'receipt.json') $Receipt
     [IO.File]::WriteAllText((Join-Path $script:LogRoot 'failure.txt'),($_ | Out-String),[Text.UTF8Encoding]::new($false))
     throw "Required native validation failed at $script:CurrentGate."
+}
+
+} catch {
+  Save-ReviewInvocationFailure $_ 'owner-invocation'
+  throw 'Owner review harness invocation failed; bounded public metadata only.'
 }

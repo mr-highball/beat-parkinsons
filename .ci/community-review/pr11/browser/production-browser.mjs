@@ -9,7 +9,7 @@ import {pathToFileURL,fileURLToPath} from 'node:url';
 import {parseArgs} from 'node:util';
 
 export const SOURCE_HASH='7658fb3288d0d83c19cb50d45dd27ebf11fe113e';
-export const TRUSTED_MASTER='cfd091baea45e595f08a715b40ddd5591bdb0aac';
+export const TRUSTED_MASTER='87d6f6924c255061a8bb91014b75855a53535b95';
 export const ORIGINAL_PR_HEAD='7bd581cf8f11d377f91b4a327bb9bc076f82c6f3';
 export const ASSETS=['app.js','rtl.js','index.html','oracle.css','recipes.json'];
 export const RECIPES=[
