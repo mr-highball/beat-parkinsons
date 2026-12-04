@@ -1,0 +1,111 @@
+# Copyright (c) 2026 beat-parkinsons contributors. All rights reserved.
+name: Native MCP on Linux
+on:
+  push:
+    branches: [master, 'owner/linux-native-mcp-*']
+    paths:
+      - '.github/workflows/native-mcp.yml'
+      - 'scripts/**'
+      - 'experiments/tools/parkinsons-oracle/**'
+      - 'experiments/tools/vendor/wfc'
+      - 'experiments/1000_see_what_sticks_food*/**'
+      - 'news/**'
+permissions:
+  contents: read
+concurrency:
+  group: native-mcp-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  linux:
+    name: Clean Linux build and real MCP stdio
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out exact owner revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Verify revision and pinned WFC library
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git submodule update --init -- experiments/tools/vendor/wfc
+          test "$(git -C experiments/tools/vendor/wfc rev-parse HEAD)" = 47fa3d8cb8f0f72bf53943eb5eb79758c8f22ce4
+      - name: Install reviewed FPC 3.2.2 packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            fp-compiler-3.2.2=3.2.2+dfsg-32 \
+            fp-units-fcl-3.2.2=3.2.2+dfsg-32 \
+            fp-units-db-3.2.2=3.2.2+dfsg-32
+          test "$(fpc -iV)" = 3.2.2
+          dpkg-query -W fp-compiler-3.2.2 fp-units-fcl-3.2.2 fp-units-db-3.2.2
+          gcc --version | head -n 1
+      - name: Build checksum-verified SQLite 3.54.1 with FTS5
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, io, pathlib, urllib.request, zipfile
+          url = 'https://www.sqlite.org/2026/sqlite-amalgamation-3540100.zip'
+          # Published: https://www.sqlite.org/download.html and /releaselog/3_54_1.html
+          archive_hash = '92281c86e2957f9b9305890f9ac04204caa7b677cc868dc326d942689df28e30'
+          source_hash = 'e2b869d3003b33c942b7dd7063604fbc53553e1b66609570df39b9b7b558ee81'
+          with urllib.request.urlopen(url, timeout=60) as response:
+              archive = response.read(3000001)
+          assert len(archive) == 2990966, 'Unexpected SQLite archive length'
+          assert hashlib.sha3_256(archive).hexdigest() == archive_hash, 'SQLite archive checksum mismatch'
+          with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
+              member = bundle.getinfo('sqlite-amalgamation-3540100/sqlite3.c')
+              assert member.file_size < 15000000, 'Unexpected SQLite source size'
+              source = bundle.read(member)
+          assert hashlib.sha3_256(source).hexdigest() == source_hash, 'SQLite source checksum mismatch'
+          output = pathlib.Path('build/linux-native-ci/sqlite')
+          output.mkdir(parents=True, exist_ok=True)
+          (output / 'sqlite3.c').write_bytes(source)
+          print('Official SQLite archive and sqlite3.c SHA3-256 verified')
+          PY
+          gcc -O2 -fPIC -shared -DSQLITE_ENABLE_FTS5 -DSQLITE_THREADSAFE=1 \
+            -Wl,-soname,libsqlite3.so.0 build/linux-native-ci/sqlite/sqlite3.c \
+            -o build/linux-native-ci/sqlite/libsqlite3.so.0 -pthread -ldl -lm
+          echo "LD_LIBRARY_PATH=$GITHUB_WORKSPACE/build/linux-native-ci/sqlite" >> "$GITHUB_ENV"
+      - name: Clean native build and all existing strict portability tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/linux-native-ci
+          if bash scripts/bootstrap.sh --skip-submodules --skip-pas2js --skip-web \
+              --build-root "$PWD/build/linux-native-ci" --run-tests 2>&1 | tee build/linux-native-ci/build.log; then
+            echo 'Native build and portability tests passed'
+          else
+            python3 - <<'PY'
+          from pathlib import Path
+          for line in Path('build/linux-native-ci/build.log').read_text(errors='replace').splitlines()[-25:]:
+              safe = line.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+              print('::error title=Native build or portability test::' + safe)
+          PY
+            exit 1
+          fi
+      - name: Native source-kind and refresh regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/linux-native-ci/catalog-units build/linux-native-ci/catalog-bin
+          fpc -B -Mdelphi -Sa -Cr -Co -Ci -gl \
+            -Fuexperiments/tools/parkinsons-oracle \
+            -Fuexperiments/1000_see_what_sticks_food/tools \
+            -FUbuild/linux-native-ci/catalog-units -FEbuild/linux-native-ci/catalog-bin \
+            experiments/tools/parkinsons-oracle/catalog.sourcekinds.tests.lpr
+          build/linux-native-ci/catalog-bin/catalog.sourcekinds.tests \
+            "$PWD/build/linux-native-ci/catalog-sourcekinds-fixture"
+      - name: Real persistent MCP stdio, search, identifiers and source reads
+        shell: bash
+        run: |
+          python3 -I -B scripts/check-native-mcp.py \
+            --binary "$PWD/build/linux-native-ci/bin/parkinsons-oracle" \
+            --build-root "$PWD/build/linux-native-ci/stdio" \
+            --sqlite-library "$PWD/build/linux-native-ci/sqlite/libsqlite3.so.0"

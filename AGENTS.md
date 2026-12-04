@@ -44,11 +44,11 @@ Bootstrap the toolchain from the repository root before building, running tests,
   ```bash
   ./scripts/bootstrap.sh --run-tests
   ```
-  Builds the pinned `pas2js 3.3.1` toolchain, runs all 7 strict portability unit tests, and builds the Nyx web bundle. (The local SQLite FTS5 / MCP server executable currently links Windows `winsqlite3.dll`.)
+  On Linux, also builds the native MCP server. Catalog hosting requires SQLite 3.43+ with FTS5 contentless deletion. The pinned `pas2js 3.3.1` toolchain, all eight strict portability suites, and the Nyx web bundle remain part of bootstrap. macOS supports the portable tests and browser build; native catalog hosting is supported on Windows and Linux.
 
 Before committing code or recipe changes:
 
-1. Compile and run all portability unit tests with strict Free Pascal checks (`-Mdelphi -Sa -Cr -Co -Ci -gl`): `compat.tests.lpr`, `graph.tests.lpr`, `presentation.tests.lpr`, `selection.tests.lpr`, `rubric.tests.lpr`, `ingredients.tests.lpr`, and `recipes.tests.lpr`.
+1. Compile and run all portability unit tests with strict Free Pascal checks (`-Mdelphi -Sa -Cr -Co -Ci -gl`): `compat.tests.lpr`, `graph.tests.lpr`, `presentation.tests.lpr`, `selection.tests.lpr`, `rubric.tests.lpr`, `ingredients.tests.lpr`, `recipes.tests.lpr`, and `news.tests.lpr`.
 2. Rebuild the web bundle (`experiments/tools/parkinsons-oracle/build.ps1` on Windows or `./scripts/bootstrap.sh` on Linux/macOS) and verify zero compiler/console errors.
 3. Keep all temporary downloads, compiled binaries, SQLite indexes, and scratch artifacts inside ignored `build/` directories.
 

@@ -140,6 +140,26 @@ git submodule update --init -- experiments/tools/vendor/wfc
 
 The Windows build uses native Free Pascal and system SQLite with FTS5 contentless deletion support (SQLite 3.43 or later). Set `FPC` or install it on PATH to omit the compiler argument. Results, compiler output and the SQLite database live under `build/parkinsons-oracle/`, which Git ignores. The WFC submodule pins the solver version.
 
+On Linux x86_64, install Free Pascal 3.2.2+ including FCL and database units, plus SQLite 3.43+ with FTS5. From the repository root:
+
+```bash
+git submodule update --init -- experiments/tools/vendor/wfc
+./scripts/build-native.sh --refresh-catalog
+./build/parkinsons-oracle/bin/parkinsons-oracle serve "$PWD"
+```
+
+Linux loads `libsqlite3.so.0`; `LD_LIBRARY_PATH` can select a separate SQLite installation. Older SQLite libraries are rejected. The launcher rebuilds native units with `-Mdelphi -Sa -Cr -Co -Ci -gl`. `./scripts/bootstrap.sh --run-tests` includes this Linux build plus the existing portability suites and browser build. macOS native catalog hosting is not covered.
+
+Test the real binary without indexing the working archive:
+
+```bash
+python3 -I -B scripts/check-native-mcp.py \
+  --binary "$PWD/build/parkinsons-oracle/bin/parkinsons-oracle" \
+  --build-root "$PWD/build/native-mcp-check"
+```
+
+The check keeps a small fresh fixture under the supplied build directory. It verifies MCP initialization, tools/list, catalog search, exact identifiers, UTF-8 source paging, persistence and rejected changed or linked paths. The same check accepts the Windows `.exe`; unsupported link creation is reported as a capability skip.
+
 The repository includes project MCP configuration for a trusted Codex workspace. For a machine-level registration, use the built program and the absolute repository path:
 
 ```powershell

@@ -57,7 +57,12 @@ type
 implementation
 
 uses
-  BufStream, Classes, Generics.Collections, JwaNative, JwaWinternl, Math, StrUtils, Windows,
+  BufStream, Classes, Generics.Collections, Math, StrUtils,
+  {$IFDEF WINDOWS}
+  JwaNative, JwaWinternl, Windows,
+  {$ELSE}
+  BaseUnix, parkinsonsoracle.posix,
+  {$ENDIF}
   foodexperiment.archiveidentity, parkinsonsoracle.compat, parkinsonsoracle.presentation,
   parkinsonsoracle.culture;
 
@@ -81,24 +86,24 @@ type
 
   // The system winsqlite3 DLL uses stdcall on Win32. The FPC SQLite unit
   // loads its exports, whose addresses require the Windows ABI at call sites.
-  TWinSqliteVersion = function: Integer; stdcall;
-  TWinSqliteOpen = function(AName: PAnsiChar; ADatabase: Pointer; AFlags: Integer;
-    AVfs: PAnsiChar): Integer; stdcall;
-  TWinSqliteDbCode = function(ADatabase: PSQLite3): Integer; stdcall;
-  TWinSqliteBusy = function(ADatabase: PSQLite3; ABusyMs: Integer): Integer; stdcall;
-  TWinSqliteError = function(ADatabase: PSQLite3): PAnsiChar; stdcall;
-  TWinSqliteExec = function(ADatabase: PSQLite3; ASql: PAnsiChar;
-    ACallback, AContext, AError: Pointer): Integer; stdcall;
-  TWinSqlitePrepare = function(ADatabase: PSQLite3; ASql: PAnsiChar; ABytes: Integer;
-    AStatement, ATail: Pointer): Integer; stdcall;
-  TWinSqliteStmtCode = function(AStatement: PSQLite3_Stmt): Integer; stdcall;
-  TWinSqliteBindText = function(AStatement: PSQLite3_Stmt; AIndex: Integer; AText: PAnsiChar;
-    ABytes: Integer; ADestructor: Pointer): Integer; stdcall;
-  TWinSqliteBindInt64 = function(AStatement: PSQLite3_Stmt; AIndex: Integer;
-    AValue: Int64): Integer; stdcall;
-  TWinSqliteColInt = function(AStatement: PSQLite3_Stmt; AIndex: Integer): Integer; stdcall;
-  TWinSqliteColInt64 = function(AStatement: PSQLite3_Stmt; AIndex: Integer): Int64; stdcall;
-  TWinSqliteColText = function(AStatement: PSQLite3_Stmt; AIndex: Integer): PAnsiChar; stdcall;
+  TNativeSqliteVersion = function: Integer; {$IFDEF WINDOWS}stdcall{$ELSE}cdecl{$ENDIF};
+  TNativeSqliteOpen = function(AName: PAnsiChar; ADatabase: Pointer; AFlags: Integer;
+    AVfs: PAnsiChar): Integer; {$IFDEF WINDOWS}stdcall{$ELSE}cdecl{$ENDIF};
+  TNativeSqliteDbCode = function(ADatabase: PSQLite3): Integer; {$IFDEF WINDOWS}stdcall{$ELSE}cdecl{$ENDIF};
+  TNativeSqliteBusy = function(ADatabase: PSQLite3; ABusyMs: Integer): Integer; {$IFDEF WINDOWS}stdcall{$ELSE}cdecl{$ENDIF};
+  TNativeSqliteError = function(ADatabase: PSQLite3): PAnsiChar; {$IFDEF WINDOWS}stdcall{$ELSE}cdecl{$ENDIF};
+  TNativeSqliteExec = function(ADatabase: PSQLite3; ASql: PAnsiChar;
+    ACallback, AContext, AError: Pointer): Integer; {$IFDEF WINDOWS}stdcall{$ELSE}cdecl{$ENDIF};
+  TNativeSqlitePrepare = function(ADatabase: PSQLite3; ASql: PAnsiChar; ABytes: Integer;
+    AStatement, ATail: Pointer): Integer; {$IFDEF WINDOWS}stdcall{$ELSE}cdecl{$ENDIF};
+  TNativeSqliteStmtCode = function(AStatement: PSQLite3_Stmt): Integer; {$IFDEF WINDOWS}stdcall{$ELSE}cdecl{$ENDIF};
+  TNativeSqliteBindText = function(AStatement: PSQLite3_Stmt; AIndex: Integer; AText: PAnsiChar;
+    ABytes: Integer; ADestructor: Pointer): Integer; {$IFDEF WINDOWS}stdcall{$ELSE}cdecl{$ENDIF};
+  TNativeSqliteBindInt64 = function(AStatement: PSQLite3_Stmt; AIndex: Integer;
+    AValue: Int64): Integer; {$IFDEF WINDOWS}stdcall{$ELSE}cdecl{$ENDIF};
+  TNativeSqliteColInt = function(AStatement: PSQLite3_Stmt; AIndex: Integer): Integer; {$IFDEF WINDOWS}stdcall{$ELSE}cdecl{$ENDIF};
+  TNativeSqliteColInt64 = function(AStatement: PSQLite3_Stmt; AIndex: Integer): Int64; {$IFDEF WINDOWS}stdcall{$ELSE}cdecl{$ENDIF};
+  TNativeSqliteColText = function(AStatement: PSQLite3_Stmt; AIndex: Integer): PAnsiChar; {$IFDEF WINDOWS}stdcall{$ELSE}cdecl{$ENDIF};
 
   TSqlStatement = class
   private
@@ -125,13 +130,13 @@ begin
       raise Exception.CreateFmt('SQLite error %d', [AResult]);
     end;
     raise Exception.CreateFmt('SQLite error %d: %s',
-      [AResult, String(UTF8String(TWinSqliteError(Pointer(@sqlite3_errmsg))(ADatabase)))]);
+      [AResult, String(UTF8String(TNativeSqliteError(Pointer(@sqlite3_errmsg))(ADatabase)))]);
   end;
 end;
 
 procedure ExecuteSql(ADatabase: PSQLite3; const ASql: AnsiString);
 begin
-  CheckSqlite(ADatabase, TWinSqliteExec(Pointer(@sqlite3_exec))(ADatabase, PAnsiChar(ASql), nil, nil, nil));
+  CheckSqlite(ADatabase, TNativeSqliteExec(Pointer(@sqlite3_exec))(ADatabase, PAnsiChar(ASql), nil, nil, nil));
 end;
 
 constructor TSqlStatement.Create(ADatabase: PSQLite3; const ASql: AnsiString);
@@ -139,22 +144,22 @@ begin
   inherited Create;
   FDatabase := ADatabase;
   CheckSqlite(FDatabase,
-    TWinSqlitePrepare(Pointer(@sqlite3_prepare_v2))(FDatabase, PAnsiChar(ASql), Length(ASql), @FStatement, nil));
+    TNativeSqlitePrepare(Pointer(@sqlite3_prepare_v2))(FDatabase, PAnsiChar(ASql), Length(ASql), @FStatement, nil));
 end;
 
 destructor TSqlStatement.Destroy;
 begin
   if FStatement <> nil then
   begin
-    TWinSqliteStmtCode(Pointer(@sqlite3_finalize))(FStatement);
+    TNativeSqliteStmtCode(Pointer(@sqlite3_finalize))(FStatement);
   end;
   inherited Destroy;
 end;
 
 procedure TSqlStatement.Reset;
 begin
-  CheckSqlite(FDatabase, TWinSqliteStmtCode(Pointer(@sqlite3_reset))(FStatement));
-  CheckSqlite(FDatabase, TWinSqliteStmtCode(Pointer(@sqlite3_clear_bindings))(FStatement));
+  CheckSqlite(FDatabase, TNativeSqliteStmtCode(Pointer(@sqlite3_reset))(FStatement));
+  CheckSqlite(FDatabase, TNativeSqliteStmtCode(Pointer(@sqlite3_clear_bindings))(FStatement));
 end;
 
 procedure TSqlStatement.BindText(AIndex: Integer; const AText: UTF8String);
@@ -168,20 +173,20 @@ begin
   begin
     LText := @CEmpty;
   end;
-  CheckSqlite(FDatabase, TWinSqliteBindText(Pointer(@sqlite3_bind_text))(FStatement, AIndex, LText,
+  CheckSqlite(FDatabase, TNativeSqliteBindText(Pointer(@sqlite3_bind_text))(FStatement, AIndex, LText,
     Length(AText), SQLITE_TRANSIENT));
 end;
 
 procedure TSqlStatement.BindNumber(AIndex: Integer; AValue: Int64);
 begin
-  CheckSqlite(FDatabase, TWinSqliteBindInt64(Pointer(@sqlite3_bind_int64))(FStatement, AIndex, AValue));
+  CheckSqlite(FDatabase, TNativeSqliteBindInt64(Pointer(@sqlite3_bind_int64))(FStatement, AIndex, AValue));
 end;
 
 function TSqlStatement.Next: Boolean;
 var
   LCode: Integer;
 begin
-  LCode := TWinSqliteStmtCode(Pointer(@sqlite3_step))(FStatement);
+  LCode := TNativeSqliteStmtCode(Pointer(@sqlite3_step))(FStatement);
   case LCode of
     SQLITE_ROW:
       Result := True;
@@ -205,13 +210,13 @@ function TSqlStatement.Text(AIndex: Integer): UTF8String;
 var
   LText: PAnsiChar;
 begin
-  LText := TWinSqliteColText(Pointer(@sqlite3_column_text))(FStatement, AIndex);
-  SetString(Result, LText, TWinSqliteColInt(Pointer(@sqlite3_column_bytes))(FStatement, AIndex));
+  LText := TNativeSqliteColText(Pointer(@sqlite3_column_text))(FStatement, AIndex);
+  SetString(Result, LText, TNativeSqliteColInt(Pointer(@sqlite3_column_bytes))(FStatement, AIndex));
 end;
 
 function TSqlStatement.Number(AIndex: Integer): Int64;
 begin
-  Result := TWinSqliteColInt64(Pointer(@sqlite3_column_int64))(FStatement, AIndex);
+  Result := TNativeSqliteColInt64(Pointer(@sqlite3_column_int64))(FStatement, AIndex);
 end;
 
 function Scalar(ADatabase: PSQLite3; const ASql: AnsiString): Int64;
@@ -254,6 +259,16 @@ begin
   end;
 end;
 
+function SameCatalogPath(const ALeft, ARight: UnicodeString): Boolean;
+begin
+  {$IFDEF WINDOWS}
+  Result := UnicodeSameText(ALeft, ARight);
+  {$ELSE}
+  Result := ALeft = ARight;
+  {$ENDIF}
+end;
+
+{$IFDEF WINDOWS}
 function FileSystemPath(const APath: UnicodeString): UnicodeString;
 begin
   if Copy(APath, 1, 4) = '\\?\' then
@@ -298,6 +313,27 @@ begin
   Result := IncludeTrailingPathDelimiter(Result) + 'winsqlite3.dll';
 end;
 
+{$ELSE}
+type
+  TByHandleFileInformation = TCatalogFileInfo;
+
+function CatalogStampMatches(const AInfo: TByHandleFileInformation;
+  ABytes, AMTime: Int64): Boolean;
+begin
+  Result := FileInfoMatches(AInfo, ABytes, AMTime);
+end;
+
+function SystemSqlite: UnicodeString;
+begin
+  Result := 'libsqlite3.so.0';
+end;
+
+procedure CloseHandle(AHandle: THandle);
+begin
+  ClosePosixHandle(AHandle);
+end;
+{$ENDIF}
+
 constructor TResearchCatalog.Create(const ARepoRoot, ADatabasePath: String);
 var
   LDatabasePath: UnicodeString;
@@ -315,8 +351,8 @@ begin
   FRepoRoot := IncludeTrailingPathDelimiter(ExpandFileName(UnicodeString(ARepoRoot)));
   FResearchRoot := FRepoRoot + 'research';
   LDatabasePath := ExpandFileName(UnicodeString(ADatabasePath));
-  if UnicodeSameText(Copy(LDatabasePath, 1, Length(FResearchRoot) + 1),
-    FResearchRoot + '\') then
+  if SameCatalogPath(Copy(LDatabasePath, 1, Length(FResearchRoot) + 1),
+    FResearchRoot + PathDelim) then
   begin
     raise Exception.Create('Store the catalog database outside research');
   end;
@@ -326,14 +362,14 @@ begin
   end;
   InitializeSQLite(SystemSqlite);
   FSQLiteLoaded := True;
-  if TWinSqliteVersion(Pointer(@sqlite3_libversion_number))() < 3043000 then
+  if TNativeSqliteVersion(Pointer(@sqlite3_libversion_number))() < 3043000 then
   begin
     raise Exception.Create('Catalog indexing requires SQLite 3.43+ with FTS5');
   end;
   LDatabaseUtf8 := UTF8Encode(LDatabasePath);
-  CheckSqlite(FDatabase, TWinSqliteOpen(Pointer(@sqlite3_open_v2))(PAnsiChar(LDatabaseUtf8), @FDatabase,
+  CheckSqlite(FDatabase, TNativeSqliteOpen(Pointer(@sqlite3_open_v2))(PAnsiChar(LDatabaseUtf8), @FDatabase,
     SQLITE_OPEN_READWRITE or SQLITE_OPEN_CREATE, nil));
-  CheckSqlite(FDatabase, TWinSqliteBusy(Pointer(@sqlite3_busy_timeout))(FDatabase, 10000));
+  CheckSqlite(FDatabase, TNativeSqliteBusy(Pointer(@sqlite3_busy_timeout))(FDatabase, 10000));
 
   // Existing catalogs only need a read lock while checking their identity.
   if Scalar(FDatabase, 'PRAGMA application_id') = 0 then
@@ -379,7 +415,7 @@ begin
         raise Exception.Create('Missing repository identity in the catalog');
       end;
       LRootUtf8 := LRootRow.Text(0);
-      if not UnicodeSameText(UTF8Decode(LRootUtf8), FRepoRoot) or LRootRow.Next then
+      if not SameCatalogPath(UTF8Decode(LRootUtf8), FRepoRoot) or LRootRow.Next then
       begin
         raise Exception.Create('Catalog is bound to a different repository or has invalid state');
       end;
@@ -388,7 +424,7 @@ begin
     end;
     ExecuteSql(FDatabase, 'COMMIT');
   except
-    TWinSqliteExec(Pointer(@sqlite3_exec))(FDatabase, 'ROLLBACK', nil, nil, nil);
+    TNativeSqliteExec(Pointer(@sqlite3_exec))(FDatabase, 'ROLLBACK', nil, nil, nil);
     raise;
   end;
 end;
@@ -397,7 +433,7 @@ destructor TResearchCatalog.Destroy;
 begin
   if FDatabase <> nil then
   begin
-    TWinSqliteDbCode(Pointer(@sqlite3_close))(FDatabase);
+    TNativeSqliteDbCode(Pointer(@sqlite3_close))(FDatabase);
   end;
   if FSQLiteLoaded then
   begin
@@ -406,6 +442,7 @@ begin
   inherited Destroy;
 end;
 
+{$IFDEF WINDOWS}
 function CheckedBody(const APath: UnicodeString; ABytes, AMTime: Int64;
   APrefixBytes: Integer = 0): UTF8String;
 var
@@ -480,6 +517,14 @@ function ResolveWindowsHandlePath(AHandle: THandle; APath: PWideChar;
   ACapacity, AFlags: DWORD): DWORD; stdcall; external 'kernel32.dll'
   name 'GetFinalPathNameByHandleW';
 
+{$ELSE}
+function CheckedBody(const APath: UnicodeString; ABytes, AMTime: Int64;
+  APrefixBytes: Integer = 0): UTF8String;
+begin
+  Result := CheckedPosixBody(APath, ABytes, AMTime, APrefixBytes);
+end;
+{$ENDIF}
+
 function SourcePathIsExact(const APath: UTF8String): Boolean;
 var
   LChar: AnsiChar;
@@ -517,6 +562,7 @@ begin
   Result := (LExtension = '.md') or (LExtension = '.txt') or (LExtension = '.tsv');
 end;
 
+{$IFDEF WINDOWS}
 function FinalSourceHandlePath(AHandle: THandle): UnicodeString;
 var
   LLength: DWORD;
@@ -668,6 +714,31 @@ begin
   end;
 end;
 
+{$ELSE}
+function OpenVerifiedSource(const ARoot, ASuffix: UnicodeString): THandle;
+begin
+  try
+    Result := OpenPosixSource(ARoot, ASuffix);
+  except
+    on E: EReadError do
+      raise ESourceReadError.Create(E.Message);
+  end;
+end;
+
+procedure SourceHandleInfo(AHandle: THandle; ADirectory: Boolean;
+  out AInfo: TByHandleFileInformation);
+begin
+  if ADirectory then
+    raise ESourceReadError.Create('Expected an indexed regular source file.');
+  try
+    AInfo := PosixSourceInfo(AHandle);
+  except
+    on E: EReadError do
+      raise ESourceReadError.Create(E.Message);
+  end;
+end;
+{$ENDIF}
+
 function Utf8Continuation(AByte: AnsiChar): Boolean;
 begin
   Result := (Ord(AByte) and $C0) = $80;
@@ -811,7 +882,11 @@ var
   LRefreshTctr: Boolean;
   LChanged: Boolean;
   LReparseCount: Int64;
+  {$IFDEF WINDOWS}
   LRootAttributes: DWORD;
+  {$ELSE}
+  LRootInfo: Stat;
+  {$ENDIF}
   LLegacyRegistryState: string;
 
   procedure StoreIdentifier(ADocumentId: Int64; const AIdentifier: String);
@@ -1013,6 +1088,7 @@ var
     end;
   end;
 
+  {$IFDEF WINDOWS}
   procedure Walk(const ADirectory: UnicodeString; const ARelative, APeriod: UTF8String);
   var
     LData: TWin32FindDataW;
@@ -1081,6 +1157,55 @@ var
       Windows.FindClose(LHandle);
     end;
   end;
+  {$ELSE}
+  procedure Walk(const ADirectory: UnicodeString; const ARelative, APeriod: UTF8String);
+  var
+    LSearch: TSearchRec;
+    LInfo: Stat;
+    LCode: Integer;
+    LPath: UTF8String;
+    LRelative, LPeriod: UTF8String;
+    LExtension: String;
+  begin
+    LCode := FindFirst(String(UTF8Encode(ADirectory)) + '/*', faAnyFile, LSearch);
+    try
+      while LCode = 0 do
+      begin
+        if (LSearch.Name <> '.') and (LSearch.Name <> '..') then
+        begin
+          LPath := UTF8Encode(ADirectory) + '/' + UTF8String(LSearch.Name);
+          LRelative := ARelative + '/' + UTF8String(LSearch.Name);
+          if fpLStat(PAnsiChar(LPath), LInfo) <> 0 then
+            RaiseLastOSError;
+          LExtension := LowerCase(ExtractFileExt(LSearch.Name));
+          if FPS_ISLNK(LInfo.st_mode) then
+            Inc(LReparseCount)
+          else if FPS_ISDIR(LInfo.st_mode) then
+          begin
+            LPeriod := APeriod;
+            if ARelative = 'research' then
+              LPeriod := UTF8String(LSearch.Name);
+            Walk(UTF8Decode(LPath), LRelative, LPeriod);
+          end
+          else if FPS_ISREG(LInfo.st_mode) and
+            ((LExtension = '.md') or (LExtension = '.txt') or (LExtension = '.tsv')) then
+          begin
+            if LInfo.st_nlink <> 1 then
+              Inc(LReparseCount)
+            else
+              InventoryFile(UTF8Decode(LPath), LRelative, APeriod,
+                LInfo.st_size, CatalogFileStamp(LInfo));
+          end;
+        end;
+        LCode := FindNext(LSearch);
+      end;
+      if LCode <> -1 then
+        raise Exception.CreateFmt('Cannot inventory %s (error %d)', [ARelative, LCode]);
+    finally
+      FindClose(LSearch);
+    end;
+  end;
+  {$ENDIF}
 
 begin
   LSeen := nil;
@@ -1095,6 +1220,7 @@ begin
   LReparseCount := 0;
   try
     try
+      {$IFDEF WINDOWS}
       LRootAttributes := GetFileAttributesW(PWideChar(FileSystemPath(FResearchRoot)));
       if (LRootAttributes = INVALID_FILE_ATTRIBUTES) or
         ((LRootAttributes and (FILE_ATTRIBUTE_DIRECTORY or FILE_ATTRIBUTE_REPARSE_POINT)) <>
@@ -1102,6 +1228,11 @@ begin
       begin
         raise Exception.Create('Cannot inventory a missing, inaccessible or linked research root');
       end;
+      {$ELSE}
+      if (fpLStat(PAnsiChar(UTF8Encode(FResearchRoot)), LRootInfo) <> 0) or
+        not FPS_ISDIR(LRootInfo.st_mode) then
+        raise Exception.Create('Cannot inventory a missing, inaccessible or linked research root');
+      {$ENDIF}
       ExecuteSql(FDatabase, 'BEGIN IMMEDIATE');
       ExecuteSql(FDatabase, 'CREATE INDEX IF NOT EXISTS documents_read_errors' +
         ' ON documents(path) WHERE read_error<>''''');
@@ -1181,7 +1312,7 @@ begin
       ExecuteSql(FDatabase, 'DELETE FROM source_identifiers WHERE document_id IN (' +
         ' SELECT id FROM documents WHERE path NOT IN (SELECT path FROM seen))');
       ExecuteSql(FDatabase, 'DELETE FROM documents WHERE path NOT IN (SELECT path FROM seen)');
-      LChanged := LChanged or (TWinSqliteDbCode(Pointer(@sqlite3_changes))(FDatabase) > 0);
+      LChanged := LChanged or (TNativeSqliteDbCode(Pointer(@sqlite3_changes))(FDatabase) > 0);
 
       LFinish := TSqlStatement.Create(FDatabase,
         'UPDATE catalog_state SET revision=revision+CASE' +
@@ -1213,7 +1344,7 @@ begin
     except
       on LException: Exception do
       begin
-        TWinSqliteExec(Pointer(@sqlite3_exec))(FDatabase, 'ROLLBACK', nil, nil, nil);
+        TNativeSqliteExec(Pointer(@sqlite3_exec))(FDatabase, 'ROLLBACK', nil, nil, nil);
         FLastRefreshError := LException.Message;
         raise;
       end;
@@ -1472,7 +1603,7 @@ begin
       end;
       FSearchWindows[0] := LWindow;
     except
-      TWinSqliteExec(Pointer(@sqlite3_exec))(FDatabase, 'ROLLBACK', nil, nil, nil);
+      TNativeSqliteExec(Pointer(@sqlite3_exec))(FDatabase, 'ROLLBACK', nil, nil, nil);
       raise;
     end;
     Result := LResult;
@@ -1569,7 +1700,7 @@ begin
       end;
       ExecuteSql(FDatabase, 'COMMIT');
     except
-      TWinSqliteExec(Pointer(@sqlite3_exec))(FDatabase, 'ROLLBACK', nil, nil, nil);
+      TNativeSqliteExec(Pointer(@sqlite3_exec))(FDatabase, 'ROLLBACK', nil, nil, nil);
       raise;
     end;
     Result := LResult;
@@ -1651,7 +1782,7 @@ begin
       raise;
     end;
   except
-    TWinSqliteExec(Pointer(@sqlite3_exec))(FDatabase, 'ROLLBACK', nil, nil, nil);
+    TNativeSqliteExec(Pointer(@sqlite3_exec))(FDatabase, 'ROLLBACK', nil, nil, nil);
     raise;
   end;
 end;
@@ -1782,8 +1913,8 @@ begin
     raise EArgumentException.Create('An explicit export directory is required.');
   end;
   LDirectory := IncludeTrailingPathDelimiter(ExpandFileName(AOutputDirectory));
-  if UnicodeSameText(Copy(UnicodeString(LDirectory), 1, Length(FResearchRoot) + 1),
-    FResearchRoot + '\') then
+  if SameCatalogPath(Copy(UnicodeString(LDirectory), 1, Length(FResearchRoot) + 1),
+    FResearchRoot + PathDelim) then
   begin
     raise EArgumentException.Create('Store the catalog export outside research.');
   end;
@@ -1866,7 +1997,7 @@ begin
     except
       FreeAndNil(LTermRows);
       FreeAndNil(LDocumentRows);
-      TWinSqliteExec(Pointer(@sqlite3_exec))(FDatabase, 'ROLLBACK', nil, nil, nil);
+      TNativeSqliteExec(Pointer(@sqlite3_exec))(FDatabase, 'ROLLBACK', nil, nil, nil);
       raise;
     end;
 

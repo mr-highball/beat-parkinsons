@@ -85,7 +85,7 @@ See [experiments/tools/parkinsons-oracle/README.md](experiments/tools/parkinsons
 
 ### Connecting the MCP Server
 
-After bootstrapping on Windows (see below):
+After bootstrapping on Windows or Linux (see below):
 
 **Codex CLI**:
 ```powershell
@@ -113,7 +113,7 @@ codex mcp add parkinsons-oracle -- $OracleBinary serve (Get-Location).Path
 
 - **Git** (with submodule support)
 - **Free Pascal (`fpc`) 3.2.2+** (Windows bootstrap can optionally install verified FPC 3.2.2 locally into `build/` via `-InstallFpc`)
-- **Windows SQLite (`winsqlite3.dll`, SQLite 3.43+ FTS5)** — built into modern Windows, required for the local MCP/SQLite server binary
+- **SQLite 3.43+ with FTS5 contentless deletion** for native catalog hosting: Windows uses system `winsqlite3.dll`; Linux loads `libsqlite3.so.0`.
 - **Python 3.8+** *(optional)* — only needed if running `research/collect_*.py` archive refresh scripts
 
 ### 1. Clone the repository (including submodules)
@@ -155,11 +155,19 @@ Start the local web workbench (http://127.0.0.1:8795/):
 #   macOS:         brew install fpc
 
 # Initialize submodules, build pinned SHA-256-verified pas2js 3.3.1,
-# build the Nyx web bundle & embed assets, and run all 7 strict unit test suites:
+# build the native Linux MCP server, Nyx web bundle, and all strict portability suites:
 ./scripts/bootstrap.sh --run-tests
 ```
 
-> **Platform note:** All 7 strict portability unit tests, the pinned `pas2js 3.3.1` compiler, the WFC/recipe/graph generators, the complete Nyx web bundle, and the Python literature collectors run natively on **Windows, Linux, and macOS**. The local SQLite FTS5 / MCP stdio server executable (`parkinsons-oracle.exe`) currently links Windows `winsqlite3.dll` and Win32 directory APIs; cross-platform SQLite/POSIX support is a welcome contribution area.
+Linux x86_64 native catalog hosting is also available independently of the browser toolchain:
+
+```bash
+git submodule update --init -- experiments/tools/vendor/wfc
+./scripts/build-native.sh --refresh-catalog
+codex mcp add parkinsons-oracle -- "$PWD/build/parkinsons-oracle/bin/parkinsons-oracle" serve "$PWD"
+```
+
+Windows continues to use `bootstrap.ps1` and `parkinsons-oracle.exe`. macOS supports the portable suites and browser bundle; native catalog hosting is supported on Windows and Linux. The [native Linux CI](.github/workflows/native-mcp.yml) uses pinned FPC and checksum-verified SQLite, retains the existing strict portability suites, and tests real MCP stdio requests against a small catalog fixture.
 
 ### 3. Quick Start for Coding Agents
 

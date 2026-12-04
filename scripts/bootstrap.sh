@@ -6,10 +6,10 @@
 # - Verifies Free Pascal (fpc)
 # - Builds the pinned SHA-256-verified pas2js 3.3.1 browser compiler under build/
 # - Builds the Nyx web bundle (app.js, oracle.css, recipes.json, graph.json, thumbnails)
-# - Optionally compiles and runs all 7 strict portability unit tests
+# - Builds the native Linux MCP server and optionally runs strict portability tests
 #
-# Note: The local SQLite FTS5 / MCP stdio server binary (parkinsons-oracle.exe)
-# currently targets Windows winsqlite3.dll; see README.md for details.
+# Native catalog hosting supports Windows and Linux (SQLite 3.43+ with FTS5).
+# macOS retains the portable tests and browser build.
 
 set -euo pipefail
 
@@ -26,6 +26,8 @@ SKIP_SUBMODULES=0
 SKIP_PAS2JS=0
 SKIP_WEB=0
 RUN_TESTS=0
+SKIP_NATIVE=0
+REFRESH_CATALOG=0
 
 usage() {
   cat <<'EOF'
@@ -37,7 +39,9 @@ Options:
   --skip-submodules   Skip git submodule initialization
   --skip-pas2js       Skip building the pinned pas2js 3.3.1 compiler
   --skip-web          Skip building the Nyx web bundle and embed assets
-  --run-tests         Compile and run all 7 strict portability unit tests
+  --skip-native       Skip the Linux native MCP build
+  --refresh-catalog   Refresh the local catalog after the Linux native build
+  --run-tests         Run all portability unit tests, including news
   -h, --help          Show this help message
 EOF
 }
@@ -62,6 +66,14 @@ while [[ $# -gt 0 ]]; do
       ;;
     --skip-web)
       SKIP_WEB=1
+      shift
+      ;;
+    --skip-native)
+      SKIP_NATIVE=1
+      shift
+      ;;
+    --refresh-catalog)
+      REFRESH_CATALOG=1
       shift
       ;;
     --run-tests)
@@ -145,6 +157,18 @@ EOF
 fi
 FPC_VER="$("${FPC_BIN}" -iV | tr -d '\r\n')"
 echo "==> Using Free Pascal: ${FPC_BIN} (version ${FPC_VER})"
+
+# Build the real Linux MCP entry point before optional browser work.
+if [[ "$(uname -s)" == Linux && "${SKIP_NATIVE}" -eq 0 ]]; then
+  native_args=(--fpc "${FPC_BIN}" --build-root "${BUILD_ROOT}")
+  if [[ "${REFRESH_CATALOG}" -eq 1 ]]; then
+    native_args+=(--refresh-catalog)
+  fi
+  bash "${SCRIPT_DIR}/build-native.sh" "${native_args[@]}"
+elif [[ "${REFRESH_CATALOG}" -eq 1 ]]; then
+  echo '--refresh-catalog requires the Linux native build; use bootstrap.ps1 on Windows.' >&2
+  exit 1
+fi
 
 # 3. Build or reuse pinned pas2js 3.3.1
 DEFAULT_TOOLCHAIN_ROOT="${REPO_ROOT}/build/parkinsons-oracle"
@@ -313,9 +337,9 @@ Bootstrap complete.
   Web bundle:    ${BUILD_ROOT}/web
 
 Notes:
-  - All 7 portability unit tests, WFC/recipe/graph generators, Nyx web builds,
+  - All portability unit tests, WFC/recipe/graph generators, Nyx web builds,
     and Python archive collectors run natively on Linux and macOS.
-  - The local SQLite FTS5 / MCP stdio server binary (parkinsons-oracle.exe)
-    currently links Windows winsqlite3.dll; run scripts/bootstrap.ps1 on Windows
-    to host the local MCP server or local HTTP workbench.
+  - Linux native MCP: ${BUILD_ROOT}/bin/parkinsons-oracle serve ${REPO_ROOT}
+    SQLite 3.43+ with FTS5 is required at runtime. Windows uses bootstrap.ps1.
+    macOS native catalog hosting is not supported by this launcher.
 EOF
