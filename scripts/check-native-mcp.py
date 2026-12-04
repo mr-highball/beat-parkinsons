@@ -53,8 +53,9 @@ class NativeProcess:
     MAX_STDOUT = 2 * 1024 * 1024
     MAX_STDERR = 64 * 1024
 
-    def __init__(self, command, fixture, environment, timeout):
+    def __init__(self, command, fixture, environment, timeout, expected_exit=0):
         self.timeout = timeout
+        self.expected_exit = expected_exit
         self.lines = queue.Queue(maxsize=64)
         self.failure = None
         self.stderr = bytearray()
@@ -149,8 +150,10 @@ class NativeProcess:
             reader.join(timeout=2)
             require(not reader.is_alive(), "Native pipe reader did not finish")
         self.check_io()
-        require(self.process.returncode == 0,
-                "Native process failed with exit " + str(self.process.returncode)
+        succeeded = (self.process.returncode != 0 if self.expected_exit is None
+                     else self.process.returncode == self.expected_exit)
+        require(succeeded,
+                "Unexpected native exit " + str(self.process.returncode)
                 + ": " + self.stderr.decode("utf-8", errors="replace")[:500])
         while True:
             try:
@@ -349,6 +352,8 @@ def run_checks(binary, build_root, timeout, sqlite_library):
     }
     for relative, body in regular.items():
         write_fixture(fixture, relative, body)
+    # Empty is valid; a directory that cannot be inventoried is not empty.
+    (fixture / prefix / "empty-directory").mkdir()
     outside = fixture / "outside"
     outside.mkdir()
     secret = outside / "secret.txt"
@@ -361,11 +366,29 @@ def run_checks(binary, build_root, timeout, sqlite_library):
         str(outside), str(fixture / (prefix + "unindexed-directory")),
         target_is_directory=True), skipped)
 
+    if sys.platform.startswith("linux"):
+        require(file_symlink and directory_symlink, "Linux link rejection fixtures were unavailable")
+
     with NativeProcess([str(binary), "index", str(fixture)], fixture, environment, timeout) as child:
         child.process.stdin.close()
         status = child.receive()
         require(isinstance(status, dict) and status.get("ready") is True,
                 "Real index entry point did not report a ready catalog")
+    permission_failure_checked = False
+    if sys.platform.startswith("linux"):
+        require(os.geteuid() != 0, "Linux permission regression requires a nonroot runner")
+        directory = fixture / prefix / "linked-parent"
+        previous_mode = directory.stat().st_mode & 0o7777
+        directory.chmod(0)
+        try:
+            with NativeProcess([str(binary), "index", str(fixture)], fixture,
+                               environment, timeout, expected_exit=None) as denied:
+                denied.process.stdin.close()
+            require("Cannot inventory" in denied.stderr.decode("utf-8", errors="replace"),
+                    "Unreadable directory failed for an unexpected reason")
+            permission_failure_checked = True
+        finally:
+            directory.chmod(previous_mode)
     expected_paths = set(regular)
     calls = 0
     with NativeProcess([str(binary), "serve", str(fixture)], fixture, environment, timeout) as child:
@@ -373,6 +396,11 @@ def run_checks(binary, build_root, timeout, sqlite_library):
         client.initialize()
         data, paths = search_paths(client)
         verify_sqlite_mapping(child, sqlite_library)
+        require(not permission_failure_checked or (
+                    type(status.get("revision")) is int
+                    and type(data.get("revision")) is int
+                    and data["revision"] == status["revision"]),
+                "Failed directory inventory committed a partial catalog refresh")
         require(data.get("total") == len(expected_paths)
                 and len(paths) == len(set(paths)) and set(paths) == expected_paths,
                 "Real catalog search inventory differs from the fresh fixture")
@@ -432,6 +460,8 @@ def run_checks(binary, build_root, timeout, sqlite_library):
             client.call("oracle_read_source", {"path": prefix + "linked-parent/inside.txt"}, expect_error=True)
         hardlink = link_if_supported("hardlink", lambda: os.link(
             str(fixture / (prefix + "hardlink-file.txt")), str(outside / "hardlink-copy.txt")), skipped)
+        if sys.platform.startswith("linux"):
+            require(hardlink, "Linux hardlink rejection fixture was unavailable")
         if hardlink:
             client.call("oracle_read_source", {"path": prefix + "hardlink-file.txt"}, expect_error=True)
         # The same still-open connection must remain usable after every rejection.
@@ -447,6 +477,7 @@ def run_checks(binary, build_root, timeout, sqlite_library):
         calls += client.calls
     return {"status": "passed", "tool_calls": calls, "fixture": str(fixture),
             "persistent_sessions": 2, "filesystem_checks_skipped": skipped,
+            "unreadable_directory_rollback_verified": permission_failure_checked,
             "sqlite_library_verified": sqlite_library is not None}
 
 

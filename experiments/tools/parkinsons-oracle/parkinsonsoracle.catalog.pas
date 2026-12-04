@@ -1167,7 +1167,10 @@ var
     LRelative, LPeriod: UTF8String;
     LExtension: String;
   begin
-    LCode := FindFirst(String(UTF8Encode(ADirectory)) + '/*', faAnyFile, LSearch);
+    LCode := FindFirst(String(UTF8Encode(ADirectory)) + '/*',
+      faAnyFile or faSymLink, LSearch);
+    if LCode <> 0 then
+      raise Exception.CreateFmt('Cannot inventory %s (error %d)', [ARelative, LCode]);
     try
       while LCode = 0 do
       begin
@@ -1197,10 +1200,12 @@ var
                 LInfo.st_size, CatalogFileStamp(LInfo));
           end;
         end;
+        fpSetErrNo(0);
         LCode := FindNext(LSearch);
+        if (LCode <> 0) and (fpGetErrNo <> 0) then
+          raise Exception.CreateFmt('Cannot inventory %s (Unix error %d)',
+            [ARelative, fpGetErrNo]);
       end;
-      if LCode <> -1 then
-        raise Exception.CreateFmt('Cannot inventory %s (error %d)', [ARelative, LCode]);
     finally
       FindClose(LSearch);
     end;
