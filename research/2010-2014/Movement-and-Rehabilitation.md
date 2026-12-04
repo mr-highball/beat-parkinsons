@@ -12,3 +12,7 @@ A randomized study found different functional benefits across lower-intensity tr
 
 A randomized trial found better self-rated performance on personally important daily activities after individualized home occupational therapy than usual care. The endpoint captures perceived function over short-term follow-up. [Primary source](https://pubmed.ncbi.nlm.nih.gov/24726066/)
 
+
+### 2014 — Exercise, falls and baseline motor severity
+
+A six-month trial randomized 231 people with Parkinson's to minimally supervised balance and leg-strength exercise or usual care. The overall fall-rate ratio was 0.73 (95% CI 0.45-1.17), while prespecified estimates differed by baseline motor severity. Some functional measures improved. The article first appeared online in December 2014 and in the January 2015 issue. [Primary paper](https://doi.org/10.1212/WNL.0000000000001155) · [Fall counts, interaction tests and limits](Source-Text/2014-PMID25552576-Canning-Exercise-and-Falls.txt)
