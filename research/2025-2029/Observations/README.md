@@ -738,3 +738,15 @@ The tarragon chapter records plant use for specific pain contexts, with leaf con
 - [November 27 original outcome and scope review](2026-CIRCUS-Carrot-Blood-Lipids-and-Planned-Cognition-Nov27.md).
 
 - [Sulforaphane-Trial-Identity-and-Attention-Nov27](Sulforaphane-Trial-Identity-and-Attention-Nov27.md)
+
+One participant reported several months without constipation on a combined fruit, fermented-dairy and vegetable routine. A different reply proposed an oatmeal mixture and gave no measured response to it. [Fruit, Greek yogurt and kefir in a constipation discussion](../Cultural-and-Experiential/Conversations/2025-Reddit-Fruit-Greek-Yogurt-Kefir-and-Constipation.txt).
+
+Within one previously indexed study, a participant associated prunes with less constipation, and another described resuming walking soon after taking coffee with medication. The participants also described mixed experiences and difficulty assigning effects to food. [Patient focus groups on prunes, coffee with medication, and uncertain effects](../Cultural-and-Experiential/Personal-Reports/2025-Thexton-Focus-Groups-Prunes-Coffee-Oatmeal-and-Mixed-Experiences.txt).
+
+A field survey recorded abdominal pain and toothache among uses for huajiao. The row combines fruit and seed, and lists both oral and topical routes without linking either route to a particular complaint. [Huajiao decoction and pain reports from Kunyu Mountain](../Cultural-and-Experiential/Traditional-Practices/2025-Wang-Kunyu-Huajiao-Decoction-Abdominal-Pain-and-Toothache.txt).
+
+A writer reported a small overall improvement during a week of bedtime chamomile tea, with difficult nights as well as restful ones. They attributed part of the change to a quieter evening routine. [Seven evenings of chamomile tea and variable sleep](../Cultural-and-Experiential/Personal-Reports/2025-Verywell-Mind-Chamomile-Tea-and-Seven-Nights-of-Variable-Sleep.txt).
+
+A respondent linked nightly pickle juice with an end to painful calf cramps. A second participant was considering it but had not reported trying it. The brine’s ingredients and the first respondent’s diagnosis were unspecified. [Pickle juice and nighttime calf cramps in a Parkinson’s community discussion](../Cultural-and-Experiential/Conversations/Capture-2026-Mayo-Connect-Pickle-Juice-and-Night-Calf-Cramps.txt).
+
+One person taking a commercial fava-derived powder with applesauce alongside usual Parkinson’s therapy described easier buttoning and fewer walking blocks. An earlier independent forum also contains a caregiver’s contrary report on the product. [Commercially published fava supplement interview on hand dexterity and freezing](../Cultural-and-Experiential/Personal-Reports/2025-AtremoPlus-Commercial-Interview-Fava-Powder-and-Hand-Dexterity.txt).

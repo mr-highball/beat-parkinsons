@@ -327,3 +327,9 @@ The Goel review explicitly identifies turmeric in discussing curcumin. Its use a
 The AGE poster on Concord grape juice and the matching Nutrition paper report the same two concentrations and the same split between cognitive and motor results in aging rats. The likely shared study family supplies no clinical rigidity measurement. [Proceedings](../Source-Text/PMC2464721-Round1-Original-Scope.txt) · [Journal report](../Source-Text/PMID16412610-Round1-Aging-Grape-Juice.txt)
 
 The grapeseed oil subsection discusses a topical carrier. The separate raisin preparation provides the arthritis example. [Grape seed oil as a salve carrier in The Earthwise Herbal](../Cultural-and-Experiential/Traditional-Practices/2008-Wood-Grapeseed-Oil-as-Salve-Carrier.txt)
+
+The six-village survey specifies oral curry leaf paste with buttermilk for stomach pain. Its separate stem and external sprain entries concern different uses. [Gandala leaf paste and buttermilk for stomach pain in Kangra](../Cultural-and-Experiential/Traditional-Practices/2006-Kanwar-Kangra-Gandala-Curry-Leaf-and-Buttermilk.txt).
+
+London interviewees described lettuce as calming and lemon balm as an antidepressant. The recipe for lettuce infusion for insomnia appears in the paper’s comparison literature. It was not an individual London sleep observation. [Lettuce and lemon balm uses reported by Colombians in London](../Cultural-and-Experiential/Traditional-Practices/2008-Ceuterick-London-Colombian-Lettuce-Lemon-Balm-and-Calming-Uses.txt).
+
+Interviewees named arthritis and general weakness among several uses of nigella seed. The row distinguishes powdered seeds with honey, oral seed oil with juice and an external preparation, without assigning arthritis to any one route. [Nigella seed preparations and arthritis in the Mujib region](../Cultural-and-Experiential/Traditional-Practices/2008-Hudaib-Mujib-Nigella-Seed-Preparations-and-Arthritis.txt).

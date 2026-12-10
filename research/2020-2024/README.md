@@ -6766,3 +6766,27 @@ The [ESOC meeting book](Source-Text/2023-PMC11391898-ESOC-Ingredient-and-MRI-Sco
 - [PMID:34909647 | Perspective insights of repurposing the pleiotropic efficacy of statins in neurodegenerative disorders: An expository appraisal](Source-Text/2020-PMC8663947-Round1-Original-Scope.txt)
 - [PMID:35783336 | Effects of meditation and mind-body exercise on brain-derived neurotrophic factor: A literature review of human experimental studies](Source-Text/2020-PMC9219319-Round1-Original-Scope.txt)
 - [PMID:37614404 | Transfemoral Socket Fabrication Method Using Direct Casting: Outcomes Regarding Patient Satisfaction with Device and Services](Source-Text/2020-PMC10443499-Round1-Original-Scope.txt)
+
+- [Homemade kefir, oatmeal and differing constipation experiences](Cultural-and-Experiential/Conversations/2023-Reddit-Kefir-Oatmeal-Yogurt-and-Constipation.txt).
+
+- [Milled flaxseed, reported constipation relief and stomach pain](Cultural-and-Experiential/Conversations/2021-Parkinsons-UK-Milled-Flaxseed-Constipation-and-Stomach-Pain.txt).
+
+- [Pumpkin seed oil with saw palmetto and nighttime urination](Cultural-and-Experiential/Conversations/2023-Parkinsons-News-Today-Pumpkin-Seed-Oil-Saw-Palmetto-and-Nocturia.txt).
+
+- [Dinner sweet potato and constipation in an account of parkinsonism](Cultural-and-Experiential/Conversations/2020-Parkinsons-News-Today-Sweet-Potato-Constipation-and-Parkinsonism.txt).
+
+- [Star anise and fennel teas and chewed clove in Tepalcingo](Cultural-and-Experiential/Traditional-Practices/2021-Arjona-Garcia-Tepalcingo-Star-Anise-Fennel-and-Clove-Pain-Uses.txt).
+
+- [Buckwheat for body pain and caraway seed for headache in Champadevi](Cultural-and-Experiential/Traditional-Practices/2023-Karki-Champadevi-Buckwheat-Body-Pain-and-Caraway-Headache.txt).
+
+- [Oat seed preparations for constipation in a Daur field survey](Cultural-and-Experiential/Traditional-Practices/2024-Bi-Daur-Oat-Seed-Preparations-and-Constipation.txt).
+
+- [Chamomile infusion and decoction for opposite bowel complaints in Lithuania](Cultural-and-Experiential/Traditional-Practices/2022-Karpaviciene-Lithuanian-Chamomile-Bilberry-and-Bowel-Practices.txt).
+
+- [Roasted perilla seed and fenugreek leaf juice in Uttarakhand](Cultural-and-Experiential/Traditional-Practices/2022-Ojha-Uttarakhand-Perilla-Seed-and-Fenugreek-Leaf-Pain-Practices.txt).
+
+- [Fenugreek seeds for body pains and basil leaf tea for headache in Bajwat](Cultural-and-Experiential/Traditional-Practices/2021-Shah-Bajwat-Fenugreek-Seeds-and-Basil-Leaf-Tea-for-Pain.txt).
+
+- [Plain yogurt, kefir, mixed fruit and differing prune experiences in a Parkinson’s forum](Cultural-and-Experiential/Conversations/2023-Parkinsons-News-Today-Plain-Yogurt-Kefir-Mixed-Fruit-and-Constipation.txt).
+
+- [Different sleep experiences after the same tart cherry and magnesium drink](Cultural-and-Experiential/Personal-Reports/2024-Broadsheet-Tart-Cherry-Magnesium-and-Divergent-Sleep-Reports.txt).

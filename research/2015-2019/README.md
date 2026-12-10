@@ -3181,3 +3181,25 @@ The [dark chocolate trial](Source-Text/2019-PMID31146395-Dark-Chocolate-Cortisol
 - [PMID:34316616 | A post hoc comparison of levodopa-carbidopa intestinal gel daytime monotherapy vs polytherapy safety and efficacy in patients with advanced Parkinson's disease: Results from 6 phase 3/3b open-label studies](Source-Text/2019-PMC8302193-Round1-Original-Scope.txt)
 - [PMID:34692088 | Neurosurgical treatment for addiction: lessons from an untold story in China and a path forward](Source-Text/2019-PMC8288968-Round1-Original-Scope.txt)
 - [PMID:35541133 | Mad honey: uses, intoxicating/poisoning effects, diagnosis, and treatment](Source-Text/2018-PMC9080652-Round1-Original-Scope.txt)
+
+- [Two caregiver accounts of hospital recovery and medication timing](Cultural-and-Experiential/Conversations/2019-Parkinsons-UK-Hospital-Recovery-Black-Coffee-and-Medication-Timing.txt).
+
+- [Sesame and pain-related uses in the Thar Desert survey](Cultural-and-Experiential/Traditional-Practices/2015-Yaseen-Thar-Sesame-Joint-Pain-and-Massage-Uses.txt).
+
+- [Vanilla leaves and reported headache care in the northern Maya Lowlands](Cultural-and-Experiential/Traditional-Practices/2019-Rodriguez-Lopez-Maya-Lowlands-Vanilla-Headache-and-Colic.txt).
+
+- [Sesame oil in Siddha practitioners’ oral and external pain preparations](Cultural-and-Experiential/Traditional-Practices/2019-Esakkimuthu-Siddha-Sesame-Oil-and-Pain-Formulations.txt).
+
+- [A columnist and readers on meat meals and OFF periods](Cultural-and-Experiential/Personal-Reports/2019-Parkinsons-News-Today-Meat-Meals-and-Reported-Off-Periods.txt).
+
+- [Hulled hemp, chia and black sesame in a neuropathy discussion](Cultural-and-Experiential/Conversations/2017-Mayo-Clinic-Connect-Hulled-Hemp-Chia-and-Black-Sesame-Constipation.txt).
+
+- [Cashews, nut butter and differing migraine experiences](Cultural-and-Experiential/Conversations/2018-Patient-Communities-Cashew-Nut-Butter-and-Mixed-Migraine-Reports.txt).
+
+- [A papaya and mixed-fruit shake alongside persistent constipation reports](Cultural-and-Experiential/Conversations/2019-Mayo-Clinic-Connect-Papaya-Fruit-Shake-and-Persistent-Constipation.txt).
+
+- [Roasted barley tea during coffee reduction and afternoon fatigue](Cultural-and-Experiential/Personal-Reports/2017-Bon-Appetit-Roasted-Barley-Tea-Coffee-and-Afternoon-Fatigue.txt).
+
+- [Daily rye bread and differing responses to seeds in an MS forum](Cultural-and-Experiential/Conversations/2019-MS-Society-Rye-Bread-Seeds-and-Constipation.txt).
+
+- [Cranberry as a perceived bladder flare trigger in the MAPP questionnaire](Cultural-and-Experiential/Personal-Reports/2019-Lai-MAPP-Cranberry-and-Patient-Reported-Bladder-Flares.txt).

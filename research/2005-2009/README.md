@@ -823,3 +823,9 @@ The [2005 neuroscience proceedings](Source-Text/2005-PMC2565472-Round1-Proceedin
 ## November 27 later sample authenticated originals
 
 - [PMID:20396458 | Neuroprotective Therapy in Parkinson's Disease: Current Status and New Directions from Experimental and Genetic Clues](Source-Text/2005-PMC2854916-Round1-Original-Scope.txt)
+
+- [Gandala leaf paste and buttermilk for stomach pain in Kangra](Cultural-and-Experiential/Traditional-Practices/2006-Kanwar-Kangra-Gandala-Curry-Leaf-and-Buttermilk.txt).
+
+- [Lettuce and lemon balm uses reported by Colombians in London](Cultural-and-Experiential/Traditional-Practices/2008-Ceuterick-London-Colombian-Lettuce-Lemon-Balm-and-Calming-Uses.txt).
+
+- [Nigella seed preparations and arthritis in the Mujib region](Cultural-and-Experiential/Traditional-Practices/2008-Hudaib-Mujib-Nigella-Seed-Preparations-and-Arthritis.txt).

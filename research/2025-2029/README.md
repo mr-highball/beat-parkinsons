@@ -2556,3 +2556,15 @@ Full original checks distinguish culinary exposures from publication dates, figu
 
 - [Withdrawn Azhar trial citation](Source-Text/2025-PMID41461240-Azhar-Omega-3-Corn-Oil-Retracted.txt)
 - [Separate publisher retraction notice](Source-Text/2026-PMID42469048-Azhar-Corn-Oil-Study-Retraction.txt)
+
+- [Fruit, Greek yogurt and kefir in a constipation discussion](Cultural-and-Experiential/Conversations/2025-Reddit-Fruit-Greek-Yogurt-Kefir-and-Constipation.txt).
+
+- [Patient focus groups on prunes, coffee with medication, and uncertain effects](Cultural-and-Experiential/Personal-Reports/2025-Thexton-Focus-Groups-Prunes-Coffee-Oatmeal-and-Mixed-Experiences.txt).
+
+- [Huajiao decoction and pain reports from Kunyu Mountain](Cultural-and-Experiential/Traditional-Practices/2025-Wang-Kunyu-Huajiao-Decoction-Abdominal-Pain-and-Toothache.txt).
+
+- [Seven evenings of chamomile tea and variable sleep](Cultural-and-Experiential/Personal-Reports/2025-Verywell-Mind-Chamomile-Tea-and-Seven-Nights-of-Variable-Sleep.txt).
+
+- [Pickle juice and nighttime calf cramps in a Parkinson’s community discussion](Cultural-and-Experiential/Conversations/Capture-2026-Mayo-Connect-Pickle-Juice-and-Night-Calf-Cramps.txt).
+
+- [Commercially published fava supplement interview on hand dexterity and freezing](Cultural-and-Experiential/Personal-Reports/2025-AtremoPlus-Commercial-Interview-Fava-Powder-and-Hand-Dexterity.txt).

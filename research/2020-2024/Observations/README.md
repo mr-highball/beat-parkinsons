@@ -817,3 +817,27 @@ Newly indexed topical grapeseed oil contexts use formulations or comparator appl
 - [Green-bean and HADS outcome availability](Green-Bean-Fatigue-Population-and-HADS-Outcome-Nov27.md)
 
 - [Tarragon pain attribution and preparation](2021-Tarragon-Pain-Attribution-and-Preparation.md)
+
+A caregiver reported improvement during a routine that included homemade kefir and oatmeal. A separate participant found that diet and hydration alone had failed. [Homemade kefir, oatmeal and differing constipation experiences](../Cultural-and-Experiential/Conversations/2023-Reddit-Kefir-Oatmeal-Yogurt-and-Constipation.txt).
+
+A caregiver found milled flaxseed with cereal helpful. The person who started the thread later reported stomach pain after a short trial and gave no clear bowel outcome. [Milled flaxseed, reported constipation relief and stomach pain](../Cultural-and-Experiential/Conversations/2021-Parkinsons-UK-Milled-Flaxseed-Constipation-and-Stomach-Pain.txt).
+
+A participant with a self-reported Parkinson’s diagnosis described fewer nighttime trips to urinate after taking pumpkin seed oil together with saw palmetto. Two overlapping replies recount this experience and give differing counts. [Pumpkin seed oil with saw palmetto and nighttime urination](../Cultural-and-Experiential/Conversations/2023-Parkinsons-News-Today-Pumpkin-Seed-Oil-Saw-Palmetto-and-Nocturia.txt).
+
+A respondent who distinguished their parkinsonism from Parkinson’s disease associated eating sweet potato at dinner with less constipation. A separate participant asked about chamomile tea without reporting a sleep outcome. [Dinner sweet potato and constipation in an account of parkinsonism](../Cultural-and-Experiential/Conversations/2020-Parkinsons-News-Today-Sweet-Potato-Constipation-and-Parkinsonism.txt).
+
+Interviewees named star anise and fennel teas for stomachache and chewed clove for toothache. The Tepalcingo counts are mentions of each plant, and the study gives no individual pain outcomes. [Star anise and fennel teas and chewed clove in Tepalcingo](../Cultural-and-Experiential/Traditional-Practices/2021-Arjona-Garcia-Tepalcingo-Star-Anise-Fennel-and-Clove-Pain-Uses.txt).
+
+In Champadevi, respondents named eating buckwheat seed or leaves for body pain. The single row groups the parts. A separate row specifies raw caraway seed for headache and fever. [Buckwheat for body pain and caraway seed for headache in Champadevi](../Cultural-and-Experiential/Traditional-Practices/2023-Karki-Champadevi-Buckwheat-Body-Pain-and-Caraway-Headache.txt).
+
+The Daur field table names constipation and loss of appetite for oat seeds simmered in water or used in a grain mixture. It reports knowledge of uses, with no clinical outcomes for either preparation. [Oat seed preparations for constipation in a Daur field survey](../Cultural-and-Experiential/Traditional-Practices/2024-Bi-Daur-Oat-Seed-Preparations-and-Constipation.txt).
+
+Village interviews distinguished chamomile flower-head infusion for constipation from decoction for diarrhea or bellyache. A separate bilberry row lists dried fruit or decoction for diarrhea and an unspecified trembling-hand complaint. [Chamomile infusion and decoction for opposite bowel complaints in Lithuania](../Cultural-and-Experiential/Traditional-Practices/2022-Karpaviciene-Lithuanian-Chamomile-Bilberry-and-Bowel-Practices.txt).
+
+A field survey lists roasted perilla seeds in chutneys under cough and joint pain. In the separate fenugreek row, joint pain is linked to leaf juice, while the soaked-seed liquid is linked to other complaints. [Roasted perilla seed and fenugreek leaf juice in Uttarakhand](../Cultural-and-Experiential/Traditional-Practices/2022-Ojha-Uttarakhand-Perilla-Seed-and-Fenugreek-Leaf-Pain-Practices.txt).
+
+Bajwat residents described taking fenugreek seeds for body pains and using basil leaf tea for headaches. The field table names joint pain more broadly without linking it specifically to ground seeds. [Fenugreek seeds for body pains and basil leaf tea for headache in Bajwat](../Cultural-and-Experiential/Traditional-Practices/2021-Shah-Bajwat-Fenugreek-Seeds-and-Basil-Leaf-Tea-for-Pain.txt).
+
+A participant tracked stool form while eating plain yogurt, drinking kefir, attending to fluid intake and using a laxative as needed. Other contributors reported on a mixed-fruit routine or prunes, with different experiences of how long prunes helped. [Plain yogurt, kefir, mixed fruit and differing prune experiences in a Parkinson’s forum](../Cultural-and-Experiential/Conversations/2023-Parkinsons-News-Today-Plain-Yogurt-Kefir-Mixed-Fruit-and-Constipation.txt).
+
+A writer reported repeated waking after a tart cherry, magnesium and sparkling-water drink. Their partner described deeper sleep the same night. Both accounts concern a mixture and a single night. [Different sleep experiences after the same tart cherry and magnesium drink](../Cultural-and-Experiential/Personal-Reports/2024-Broadsheet-Tart-Cherry-Magnesium-and-Divergent-Sleep-Reports.txt).

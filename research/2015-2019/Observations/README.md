@@ -695,3 +695,25 @@ The Zanthoxylum review links fatigue to a whole traditional formula, and the mat
 - [November 27 original scope review](2017-2019-Fennel-and-Cardamom-Outcome-Scope-Nov27.md).
 
 - [Proceedings food contexts and cassia outcomes](ANA-Culinary-Context-and-Cassia-Endpoints-Nov27.md)
+
+The report of freezing and the account of a routine involving black coffee concern two different people. The second caregiver saw movement and speech improve during recovery with several concurrent changes. [Two caregiver accounts of hospital recovery and medication timing](../Cultural-and-Experiential/Conversations/2019-Parkinsons-UK-Hospital-Recovery-Black-Coffee-and-Medication-Timing.txt).
+
+The voucher-linked sesame row records joint pain and massage for body pain. It pools three parts and three preparation types, so the plant-level reports leave toasted seed consumption and the material used for massage unresolved. [Sesame and pain-related uses in the Thar Desert survey](../Cultural-and-Experiential/Traditional-Practices/2015-Yaseen-Thar-Sesame-Joint-Pain-and-Massage-Uses.txt).
+
+Midwives reported an external vanilla-leaf preparation for headache. The colic row names flowers and pods in one column but leaves in another. Neither row describes consuming ground vanilla. [Vanilla leaves and reported headache care in the northern Maya Lowlands](../Cultural-and-Experiential/Traditional-Practices/2019-Rodriguez-Lopez-Maya-Lowlands-Vanilla-Headache-and-Colic.txt).
+
+A Virudhunagar practitioner survey distinguishes a multi-ingredient sesame oil preparation taken with milk for joint and lower-back pain from oils applied externally. Its pounded sesame-seed combination was recorded for a different condition. [Sesame oil in Siddha practitioners’ oral and external pain preparations](../Cultural-and-Experiential/Traditional-Practices/2019-Esakkimuthu-Siddha-Sesame-Oil-and-Pain-Formulations.txt).
+
+A columnist associated large meat meals near levodopa with prolonged OFF periods. A reader recalled shorter, less severe OFF periods after reducing meat. Neither separated a specific meat or measured walking speed. [A columnist and readers on meat meals and OFF periods](../Cultural-and-Experiential/Personal-Reports/2019-Parkinsons-News-Today-Meat-Meals-and-Reported-Off-Periods.txt).
+
+One person attributed improved bowel regularity to three seeds mixed with cereal. A different participant reported avoiding the seeds because food and fluid remained in the stomach. The discussion concerned neuropathy. [Hulled hemp, chia and black sesame in a neuropathy discussion](../Cultural-and-Experiential/Conversations/2017-Mayo-Clinic-Connect-Hulled-Hemp-Chia-and-Black-Sesame-Constipation.txt).
+
+One participant associated a mixed diet that included cashews or homemade cashew butter with improvement in migraine. Another saw no benefit from avoiding coffee and chocolate. Painful and painless episodes were both discussed. [Cashews, nut butter and differing migraine experiences](../Cultural-and-Experiential/Conversations/2018-Patient-Communities-Cashew-Nut-Butter-and-Mixed-Migraine-Reports.txt).
+
+In a Parkinson’s discussion, the opener reported little relief from fiber, water and walking. Another participant associated a daily papaya and mixed-fruit shake with better bowel function while also reporting exercise and a separate toileting practice. [A papaya and mixed-fruit shake alongside persistent constipation reports](../Cultural-and-Experiential/Conversations/2019-Mayo-Clinic-Connect-Papaya-Fruit-Shake-and-Persistent-Constipation.txt).
+
+A writer who replaced much of their usual coffee with roasted barley tea described less afternoon fatigue and fewer headaches. Their diet, hydration and other habits changed at the same time. [Roasted barley tea during coffee reduction and afternoon fatigue](../Cultural-and-Experiential/Personal-Reports/2017-Bon-Appetit-Roasted-Barley-Tea-Coffee-and-Afternoon-Fatigue.txt).
+
+One MS forum participant associated daily rye bread with daily bowel movements. Others described only slight improvement with linseed or chia, benefit during a combined regimen, or persistent constipation despite dietary changes. [Daily rye bread and differing responses to seeds in an MS forum](../Cultural-and-Experiential/Conversations/2019-MS-Society-Rye-Bread-Seeds-and-Constipation.txt).
+
+One third of 51 respondents with a history of bladder symptom flares identified cranberry as a perceived trigger. The questionnaire grouped fruit and juice and asked about flares as a whole. [Cranberry as a perceived bladder flare trigger in the MAPP questionnaire](../Cultural-and-Experiential/Personal-Reports/2019-Lai-MAPP-Cranberry-and-Patient-Reported-Bladder-Flares.txt).

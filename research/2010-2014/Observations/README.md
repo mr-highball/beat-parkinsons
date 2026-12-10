@@ -515,3 +515,21 @@ The original Ndeup section documents millet among several externally applied mat
 - [November 27 original source and outcome scope](2014-Coffee-Fatigue-Outcome-Nov27.md).
 
 - [Corn-Oil-Overall-and-Epworth-Analysis-Nov27](Corn-Oil-Overall-and-Epworth-Analysis-Nov27.md)
+
+The appendix lists stomach pain and toothache for allspice. Its plant-part column includes fruits and leaves, and gives no part-specific preparation for toothache. [Allspice and pain-related uses in the Nacajuca survey](../Cultural-and-Experiential/Traditional-Practices/2010-Magana-Nacajuca-Allspice-and-Reported-Pain-Uses.txt).
+
+The market table gives a digestive indication for summer savory. It ties stomachache to anise fruit and menstrual pain to chamomile flower. The table codes distinguish plant-sample identity and origin, leaving the preparation unspecified. [Summer savory, anise and chamomile in Mashhad market interviews](../Cultural-and-Experiential/Traditional-Practices/2013-Amiri-Mashhad-Savory-Anise-and-Chamomile-Market-Uses.txt).
+
+One respondent initially noticed little change, then recalled less rigidity after twice resuming broad beans. A second person reported only an unspecified partial benefit. The opening post recounts someone else’s experience. [Frozen broad beans and perceived changes in muscle rigidity](../Cultural-and-Experiential/Conversations/2011-Parkinsons-UK-Frozen-Broad-Beans-and-Muscle-Rigidity.txt).
+
+A respondent described a perceived change after black coffee when medication seemed to wear off. Exercise, meal timing and multiple medicines were part of the routine. The opening participant’s earlier freezing was a separate experience. [Black coffee at perceived wearing off during a medication routine](../Cultural-and-Experiential/Conversations/2013-Parkinsons-UK-Black-Coffee-at-Perceived-Wearing-Off.txt).
+
+A reply about morning kiwi followed by black coffee addressed a participant with difficult bowel movements. The person who opened the thread had diarrhea. The perceived benefit belongs only to the respondent describing the paired routine. [Morning kiwi fruit and black coffee in a discussion of bowel symptoms](../Cultural-and-Experiential/Conversations/2011-Parkinsons-UK-Kiwi-and-Black-Coffee-Bowel-Routine.txt).
+
+Practitioners described applying annatto leaf to a site of injury. Their oral preparation for stomach or body pain contained ginger rhizome and cinnamon bark with several other ingredients. The two numbered entries document different routes and complaints. [Annatto leaf for injury pain and a separate oral ginger mixture in Porabari](../Cultural-and-Experiential/Traditional-Practices/2012-Seraj-Porabari-Annatto-Leaf-and-Bundled-Ginger-Pain-Practices.txt).
+
+A respondent found dried apricots helpful and associated bran with worse constipation when fluid was limited. Another described increased water intake while using bran and medicines, followed by easier passage and urgency. [Dried apricots, water and differing experiences of bran in an MS forum](../Cultural-and-Experiential/Conversations/2012-MS-Society-Dried-Apricots-Bran-and-Constipation.txt).
+
+Magar interviewees described an overnight spearmint leaf infusion for insomnia. Their back-pain practice involved powdered dill and garden cress seeds cooked with rice and other plants. [Spearmint leaf infusion for insomnia and a dill seed meal for back pain in Salija](../Cultural-and-Experiential/Traditional-Practices/2012-Thapa-Salija-Spearmint-Leaf-Infusion-and-Dill-Seed-Meal.txt).
+
+A Kashmir Himalaya survey distinguished warmed walnut kernel oil applied for rheumatism from oil massaged into sore limbs for muscular pain. Oral walnut preparations for memory used kernels boiled in milk. [Walnut kernel oil for painful limbs in a Kashmir Himalaya field study](../Cultural-and-Experiential/Traditional-Practices/2013-Ganie-Kashmir-Walnut-Kernel-Oil-and-Painful-Limbs.txt).

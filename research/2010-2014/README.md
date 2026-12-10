@@ -1669,3 +1669,21 @@ The [green tea crossover text](Source-Text/2013-Watanabe-Brewed-Green-Tea-and-Ta
 - [PMID:22684232 | Evaluation of the Role of LRRK2 Gene in Parkinson’s Disease in an East Indian Cohort](Source-Text/2012-PMC3826742-Round1-Original-Scope.txt)
 - [PMID:24894118 | Multiple system atrophy as emerging template for accelerated drug discovery in α-synucleinopathies](Source-Text/2014-PMC4141743-Round1-Original-Scope.txt)
 - [PMID:25339986 | Quality parameters for a multimodal EEG/EMG/kinematic brain-computer interface (BCI) aiming to suppress neurological tremor in upper limbs](Source-Text/2013-PMC4193395-Round1-Original-Scope.txt)
+
+- [Allspice and pain-related uses in the Nacajuca survey](Cultural-and-Experiential/Traditional-Practices/2010-Magana-Nacajuca-Allspice-and-Reported-Pain-Uses.txt).
+
+- [Summer savory, anise and chamomile in Mashhad market interviews](Cultural-and-Experiential/Traditional-Practices/2013-Amiri-Mashhad-Savory-Anise-and-Chamomile-Market-Uses.txt).
+
+- [Frozen broad beans and perceived changes in muscle rigidity](Cultural-and-Experiential/Conversations/2011-Parkinsons-UK-Frozen-Broad-Beans-and-Muscle-Rigidity.txt).
+
+- [Black coffee at perceived wearing off during a medication routine](Cultural-and-Experiential/Conversations/2013-Parkinsons-UK-Black-Coffee-at-Perceived-Wearing-Off.txt).
+
+- [Morning kiwi fruit and black coffee in a discussion of bowel symptoms](Cultural-and-Experiential/Conversations/2011-Parkinsons-UK-Kiwi-and-Black-Coffee-Bowel-Routine.txt).
+
+- [Annatto leaf for injury pain and a separate oral ginger mixture in Porabari](Cultural-and-Experiential/Traditional-Practices/2012-Seraj-Porabari-Annatto-Leaf-and-Bundled-Ginger-Pain-Practices.txt).
+
+- [Dried apricots, water and differing experiences of bran in an MS forum](Cultural-and-Experiential/Conversations/2012-MS-Society-Dried-Apricots-Bran-and-Constipation.txt).
+
+- [Spearmint leaf infusion for insomnia and a dill seed meal for back pain in Salija](Cultural-and-Experiential/Traditional-Practices/2012-Thapa-Salija-Spearmint-Leaf-Infusion-and-Dill-Seed-Meal.txt).
+
+- [Walnut kernel oil for painful limbs in a Kashmir Himalaya field study](Cultural-and-Experiential/Traditional-Practices/2013-Ganie-Kashmir-Walnut-Kernel-Oil-and-Painful-Limbs.txt).
