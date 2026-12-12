@@ -2568,3 +2568,31 @@ Full original checks distinguish culinary exposures from publication dates, figu
 - [Pickle juice and nighttime calf cramps in a Parkinson’s community discussion](Cultural-and-Experiential/Conversations/Capture-2026-Mayo-Connect-Pickle-Juice-and-Night-Calf-Cramps.txt).
 
 - [Commercially published fava supplement interview on hand dexterity and freezing](Cultural-and-Experiential/Personal-Reports/2025-AtremoPlus-Commercial-Interview-Fava-Powder-and-Hand-Dexterity.txt).
+
+- [Brief alertness and a later crash after trying coffee and an energy drink](Cultural-and-Experiential/Conversations/2026-Reddit-Coffee-Energy-Drink-and-Returning-Daytime-Sleepiness.txt).
+
+- [Chamomile tea with melatonin in a young Parkinson’s community sleep discussion](Cultural-and-Experiential/Conversations/2026-Reddit-Young-Parkinson-Community-Chamomile-Tea-and-Melatonin.txt).
+
+- [Clove buds for stomach pain and separate joint pain practices in Daulat Nagar](Cultural-and-Experiential/Traditional-Practices/2026-Hussain-Daulat-Nagar-Clove-Buds-and-Pain-Practices.txt).
+
+- [Chamomile tea and drowsiness without falling asleep in an Argentine forum](Cultural-and-Experiential/Conversations/2025-AskArgentina-Chamomile-Drowsiness-Without-Sleep-Onset.txt).
+
+- [Evening pumpkin seeds and perceived sleep quality in a perimenopause discussion](Cultural-and-Experiential/Conversations/2025-Reddit-Evening-Pumpkin-Seeds-and-Perceived-Sleep-Quality.txt).
+
+- [Longer sleep with daytime exhaustion and headache after saffron in tea](Cultural-and-Experiential/Conversations/2026-Reddit-Saffron-Strands-in-Tea-Sleep-and-Daytime-Exhaustion.txt).
+
+- [Kiwifruit with and without chocolate on two nights of sleep tracking](Cultural-and-Experiential/Personal-Reports/2026-Toms-Guide-Kiwifruit-Chocolate-and-Two-Nights-of-Tracker-Scores.txt).
+
+- [Chamomile tea in interviews about anxiety and depression in southern Brazil](Cultural-and-Experiential/Personal-Reports/2026-Gallina-Rio-Grande-do-Sul-Chamomile-Tea-and-Mood-Symptom-Interviews.txt).
+
+- [Two accounts of kiwifruit and constipation in a Parkinson’s forum](Cultural-and-Experiential/Conversations/2026-Parkinsons-News-Today-Morning-Kiwifruit-and-Mixed-Breakfast-Routines.txt).
+
+- [Water-soaked chia, easier bowel movements and a contrasting pain report](Cultural-and-Experiential/Conversations/2025-Reddit-Water-Soaked-Chia-Constipation-Trapped-Gas-and-Pain.txt).
+
+- [A week of perceived regularity with soaked chia and adverse bowel reports](Cultural-and-Experiential/Conversations/2026-Reddit-Brief-Water-Soak-Chia-Weeklong-Update-and-Adverse-Bowel-Reports.txt).
+
+- [Lavender and chamomile infusions for sleep and anxiety across generations in Valle Imagna](Cultural-and-Experiential/Traditional-Practices/2025-Milani-Valle-Imagna-Lavender-and-Chamomile-Infusions-for-Sleep-and-Anxiety.txt).
+
+- [Chewed lemon balm stems and seed preparations for abdominal pain in the Yem Zone](Cultural-and-Experiential/Traditional-Practices/2025-Lulesa-Yem-Lemon-Balm-Stems-Coriander-and-Nigella-for-Abdominal-Pain.txt).
+
+The [December 12 Round 3 evidence review](../../experiments/1000_see_what_sticks_food_round_3/followup/open-review-dec12/README.md#2025-2029) links the dated primary records and explains their relevance to the frozen claims.

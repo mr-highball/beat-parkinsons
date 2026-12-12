@@ -3203,3 +3203,27 @@ The [dark chocolate trial](Source-Text/2019-PMID31146395-Dark-Chocolate-Cortisol
 - [Daily rye bread and differing responses to seeds in an MS forum](Cultural-and-Experiential/Conversations/2019-MS-Society-Rye-Bread-Seeds-and-Constipation.txt).
 
 - [Cranberry as a perceived bladder flare trigger in the MAPP questionnaire](Cultural-and-Experiential/Personal-Reports/2019-Lai-MAPP-Cranberry-and-Patient-Reported-Bladder-Flares.txt).
+
+- [Papaya ripeness and digestive uses in the Garo Hills of Durgapur](Cultural-and-Experiential/Traditional-Practices/2015-Khan-Durgapur-Papaya-Ripeness-and-Constipation.txt).
+
+- [Soaked chia seed and constipation in a Bambamarca market survey](Cultural-and-Experiential/Traditional-Practices/2018-Cruzado-Bambamarca-Soaked-Chia-Seed-and-Constipation.txt).
+
+- [A caregiver’s account of variable alertness after coffee following Sinemet](Cultural-and-Experiential/Conversations/2019-Reddit-Coffee-After-Sinemet-and-Variable-Daytime-Sleepiness.txt).
+
+- [Ground fennel in a mixed powder for abdominal pain in Dera Ismail Khan](Cultural-and-Experiential/Traditional-Practices/2015-Tariq-Dera-Ismail-Khan-Ground-Fennel-Mixture-and-Abdominal-Pain.txt).
+
+- [Fennel seed decoction for stomachache in an Azad Kashmir herbal drink survey](Cultural-and-Experiential/Traditional-Practices/2018-Rashid-Azad-Kashmir-Fennel-Seed-Decoction-and-Stomachache.txt).
+
+- [Fennel fruit eaten directly or powdered in Lower Kurram accounts of stomach pain](Cultural-and-Experiential/Traditional-Practices/2018-Hussain-Lower-Kurram-Fennel-Fruit-Powder-and-Stomach-Pain.txt).
+
+- [Ground flaxseed with different foods on nights of difficulty sleeping](Cultural-and-Experiential/Personal-Reports/2015-Earth-Clinic-Ground-Flaxseed-and-Sleep-on-Difficult-Nights.txt).
+
+- [Brown rice and longer stretches of sleep in a discussion of nocturia](Cultural-and-Experiential/Conversations/2015-Earth-Clinic-Brown-Rice-Nocturia-and-Uninterrupted-Sleep.txt).
+
+- [A writer’s observations on turmeric milk, sleep, leg pain and anxiety](Cultural-and-Experiential/Personal-Reports/2017-Plaid-Zebra-Turmeric-Milk-Sleep-Leg-Pain-and-Anxiety.txt).
+
+- [Bedtime kiwifruit, sleepiness and worse next-day energy](Cultural-and-Experiential/Conversations/2019-Low-Toxin-Forum-Kiwifruit-Sleepiness-and-Next-Day-Energy.txt).
+
+- [Eating figs for constipation and apricots as a laxative at Toli Peer](Cultural-and-Experiential/Traditional-Practices/2017-Amjad-Toli-Peer-Fig-Fruit-and-Apricot-Uses.txt).
+
+The [December 12 Round 3 evidence review](../../experiments/1000_see_what_sticks_food_round_3/followup/open-review-dec12/README.md#2015-2019) links the dated primary records and explains their relevance to the frozen claims.

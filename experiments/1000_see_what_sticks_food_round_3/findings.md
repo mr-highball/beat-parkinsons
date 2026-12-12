@@ -1,5 +1,9 @@
 ## Findings and limits
 
+### December 12 follow-up
+
+Round 3 claims 0726, 0741, 0931, 0920, 0730 remained Unknown (Researched) after a [targeted review](followup/open-review-dec12/README.md). The strongest falls findings disagree across populations, and the randomized menu comparison did not separate milk intake. Bladder research measured overactive bladder onset, leakage or voids. None isolated a change in urgency episodes. The dark chocolate trial had mixed numerical sleep component results, with depression as its primary endpoint. Several surveys associated milk with fewer sleep problems. A published adult subgroup estimate remained imprecise.
+
 ### December 3 follow-up
 
 The December 3 follow-up reviewed all 906 baseline Unknown claims. 11 moved to Maybe True, 9 moved to Maybe False and 886 retained Unknown (Researched). The new leans comprise 19 toward easing and 1 toward worsening.

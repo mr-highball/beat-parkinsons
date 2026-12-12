@@ -1687,3 +1687,15 @@ The [green tea crossover text](Source-Text/2013-Watanabe-Brewed-Green-Tea-and-Ta
 - [Spearmint leaf infusion for insomnia and a dill seed meal for back pain in Salija](Cultural-and-Experiential/Traditional-Practices/2012-Thapa-Salija-Spearmint-Leaf-Infusion-and-Dill-Seed-Meal.txt).
 
 - [Walnut kernel oil for painful limbs in a Kashmir Himalaya field study](Cultural-and-Experiential/Traditional-Practices/2013-Ganie-Kashmir-Walnut-Kernel-Oil-and-Painful-Limbs.txt).
+
+- [Coffee for alertness and a concern about tremor in a Parkinson’s UK fatigue discussion](Cultural-and-Experiential/Conversations/2014-Parkinsons-UK-Coffee-Sleepiness-and-Tremor-Tradeoff.txt).
+
+- [Unprocessed papaya fruit for constipation in rural Oeiras, Brazil](Cultural-and-Experiential/Traditional-Practices/2010-Oliveira-Oeiras-Papaya-Fruit-and-Constipation.txt).
+
+- [Lemon balm, peppermint and chamomile infusions in the Pantanal and nearby markets](Cultural-and-Experiential/Traditional-Practices/2011-Oliveira-Pantanal-Lemon-Balm-Peppermint-and-Chamomile-Infusions.txt).
+
+- [Less shaking after fava beans and a different experience with bean cookies](Cultural-and-Experiential/Personal-Reports/2012-Parkinsons-Recovery-Fava-Beans-Cookies-and-Shaking.txt).
+
+- [A family report of increased hand shaking with homegrown broad beans](Cultural-and-Experiential/Conversations/2013-Kadinlar-Kulubu-Broad-Beans-and-Increased-Hand-Shaking.txt).
+
+The [December 12 Round 3 evidence review](../../experiments/1000_see_what_sticks_food_round_3/followup/open-review-dec12/README.md#2010-2014) links the dated primary records and explains their relevance to the frozen claims.

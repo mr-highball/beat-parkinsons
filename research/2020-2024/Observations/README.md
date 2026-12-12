@@ -841,3 +841,49 @@ Bajwat residents described taking fenugreek seeds for body pains and using basil
 A participant tracked stool form while eating plain yogurt, drinking kefir, attending to fluid intake and using a laxative as needed. Other contributors reported on a mixed-fruit routine or prunes, with different experiences of how long prunes helped. [Plain yogurt, kefir, mixed fruit and differing prune experiences in a Parkinson’s forum](../Cultural-and-Experiential/Conversations/2023-Parkinsons-News-Today-Plain-Yogurt-Kefir-Mixed-Fruit-and-Constipation.txt).
 
 A writer reported repeated waking after a tart cherry, magnesium and sparkling-water drink. Their partner described deeper sleep the same night. Both accounts concern a mixture and a single night. [Different sleep experiences after the same tart cherry and magnesium drink](../Cultural-and-Experiential/Personal-Reports/2024-Broadsheet-Tart-Cherry-Magnesium-and-Divergent-Sleep-Reports.txt).
+
+Dinajpur interviewees described both raw and cooked papaya for constipation. The survey separates those uses from boiled fruit for gastric pain and gives no outcome comparison. [Raw and cooked papaya for constipation in Dinajpur, Bangladesh](../Cultural-and-Experiential/Traditional-Practices/2023-Rifat-Dinajpur-Raw-and-Cooked-Papaya-for-Constipation.txt).
+
+Fitness tracker users reported good sleep after skin-on kiwifruit or no discernible change. Recent exertion varied and the device estimates do not establish relief of insomnia. [Skin-on kiwifruit and contrasting sleep reports in a fitness tracker community](../Cultural-and-Experiential/Conversations/2020-Reddit-Skin-On-Kiwifruit-and-Contrasting-Sleep-Reports.txt).
+
+One writer associated bedtime walnuts with more consistent rest. Another experienced insomnia months into a mixed evening snack routine. Neither specified how the nuts were prepared. [Walnuts at bedtime and differing sleep experiences in an insomnia forum](../Cultural-and-Experiential/Conversations/2024-Reddit-Walnuts-and-Uneven-Sleep-Experiences.txt).
+
+A tea drinker fell asleep sooner but woke repeatedly to urinate. Other participants described waking without a clear reason or sleeping through most nights with an earlier tea routine. [Faster sleep onset and later waking after chamomile tea](../Cultural-and-Experiential/Conversations/2022-Reddit-Chamomile-Tea-Sleep-Onset-and-Night-Waking.txt).
+
+A Hidalgo cultural inventory documents ground clove in a mixed mouth rinse for toothache. The route differs from chewing a clove or eating it in food. [Ground clove in a toothache rinse described in Hernandeztla, Hidalgo](../Cultural-and-Experiential/Traditional-Practices/2022-Huautla-Hernandeztla-Ground-Clove-Rinse-and-Toothache.txt).
+
+A contributor stopped trying to balance fresh broad beans with medication after reporting worse symptoms, nausea and dizziness. They also recalled occasional perceived help away from their medication, without a timed OFF measure. [Fresh broad beans alongside medication and an abandoned attempt to balance the two](../Cultural-and-Experiential/Conversations/2023-Reddit-Fresh-Broad-Beans-Medication-Overlap-and-Adverse-Effects.txt).
+
+A respondent attributed better sleep to an evening routine combining camomile tea, milk and banana. The beneficiary and the contribution of either food are unclear. [Camomile tea with milk and a later banana in a discussion of early waking](../Cultural-and-Experiential/Conversations/2020-Parkinsons-UK-Camomile-Milk-Banana-and-Early-Waking.txt).
+
+The Croatian field table ties a clove bud infusion to stomachache. The chamomile and lemon balm rows group several preparations and uses, so their citation frequencies cannot be read as sleep or mood outcomes. [Chamomile for sleep, lemon balm for mood and clove infusion for stomachache in Croatia](../Cultural-and-Experiential/Traditional-Practices/2024-Krstin-Croatia-Chamomile-Lemon-Balm-and-Clove-Uses.txt).
+
+A writer stopped drinking a cos lettuce infusion because of queasiness. Slight drowsiness came with reflux, leaving the effect on time to sleep unresolved. [Drowsiness, queasiness and reflux after a cos lettuce infusion](../Cultural-and-Experiential/Personal-Reports/2021-Spinoff-Cos-Lettuce-Infusion-Drowsiness-and-Reflux.txt).
+
+After trying hot and cold lettuce drinks, the writer reported no overall sleep improvement. Perceived drowsiness varied along with exercise, surroundings and timing. [A week of romaine lettuce drinks and no perceived improvement in sleep quality](../Cultural-and-Experiential/Personal-Reports/2021-Vice-Romaine-Lettuce-Water-and-Variable-Sleep.txt).
+
+One writer described easier sleep and next-day grogginess after lemon balm and nettle tea, then reported that the grogginess had stopped. Another stopped using fresh lemon balm tea because of the following day’s effects. [Bedtime tea with fresh lemon balm, relief of anxiety and morning grogginess](../Cultural-and-Experiential/Conversations/2024-Reddit-Fresh-Lemon-Balm-Nettle-and-Morning-Grogginess.txt).
+
+The person asking about sleep was already drinking chamomile nightly, with little perceived help. A separate blend, stress and prior melatonin use complicate interpretation. [Persistent difficulty settling and staying asleep despite nightly chamomile](../Cultural-and-Experiential/Conversations/2024-Forocoches-Nightly-Chamomile-and-Persistent-Sleep-Difficulty.txt).
+
+A Kakchikel field guide lists tea and horchata under peppermint. It includes stomach pain among the uses without assigning a particular drink to each complaint. [Peppermint tea and horchata in a Kakchikel account of stomach pain](../Cultural-and-Experiential/Traditional-Practices/2020-Trigueros-Mazapa-Peppermint-Tea-Horchata-and-Stomach-Pain.txt).
+
+Actopan market vendors described a nighttime chamomile decoction, preferably of flowers, for insomnia, stomach pain and colic. The survey recorded purposes without following symptom changes. [Nighttime chamomile decoction for insomnia and abdominal pain in Actopan](../Cultural-and-Experiential/Traditional-Practices/2020-Villanueva-Actopan-Nighttime-Chamomile-Decoction-Pain-and-Insomnia.txt).
+
+Sellers in Teixeira de Freitas distinguished chamomile flowers from lemon balm leaves in their accounts of teas for anxiety. The interviews left the brewing method open. [Chamomile flowers and lemon balm leaves in teas sold for anxiety in Bahia](../Cultural-and-Experiential/Traditional-Practices/2022-Oliveira-Teixeira-de-Freitas-Chamomile-Flowers-Lemon-Balm-Leaves-and-Anxiety.txt).
+
+In San José Iturbide, nine reports concerned dried whole chamomile infused for stomach pain. Fresh infusions were recorded separately for colic and fever. [Dried chamomile for stomach pain and fresh chamomile for colic in San José Iturbide](../Cultural-and-Experiential/Traditional-Practices/2023-Lara-Reimers-San-Jose-Iturbide-Dried-and-Fresh-Chamomile-for-Abdominal-Complaints.txt).
+
+The San Miguel Tecomatlán chapter gives different accounts of the chamomile parts infused for stomach pain. Its separate caraway entry identifies the fruit and leaves toasting unspecified. [Chamomile and caraway infusions for stomach pain in San Miguel Tecomatlán](../Cultural-and-Experiential/Traditional-Practices/2024-White-Tecomatlan-Chamomile-and-Caraway-Infusions-for-Stomach-Pain.txt).
+
+A caregiver associated morning dried apricots with regular bowel movements and described unwanted leakage with prune juice. The question and reply concern different households. [A caregiver’s comparison of dried apricots and prune juice for constipation](../Cultural-and-Experiential/Conversations/2021-Reddit-Parkinsons-Dried-Apricots-Bowel-Regularity-and-Prune-Juice.txt).
+
+A short trial of soaked chia in pancakes left stool consistency unchanged. Other contributors described relief or harder stools with different preparations. [Briefly soaked chia in pancakes and conflicting reports of stool changes](../Cultural-and-Experiential/Conversations/2024-Reddit-Briefly-Soaked-Chia-in-Pancakes-and-Variable-Stool-Changes.txt).
+
+Ground flaxseed and soaked chia were used together with magnesium and changes in diet. Improvement in the reported routine cannot isolate the contribution of either seed. [Overnight-soaked ground chia and flaxseed in a mixed constipation routine](../Cultural-and-Experiential/Conversations/2024-Reddit-Ground-Chia-and-Flaxseed-Overnight-Mixture-and-Constipation.txt).
+
+The Yerevan inventory specifies both fresh and dried figs for constipation. Its apricot entry leaves the form used for constipation unclear. [Fresh and dried figs for constipation in Yerevan markets](../Cultural-and-Experiential/Traditional-Practices/2020-Nanagulyan-Yerevan-Fresh-and-Dried-Figs-for-Constipation.txt).
+
+The southern Khyber Pakhtunkhwa survey specifically identifies raw fig for constipation. Its citation count covers more than one local use. [Raw fig fruit for constipation in southern Khyber Pakhtunkhwa](../Cultural-and-Experiential/Traditional-Practices/2023-Ul-Abidin-Southern-Khyber-Pakhtunkhwa-Raw-Fig-and-Constipation.txt).
+
+The Jimma survey recorded 16 mentions of flaxseed for constipation or obstipation. Separate reports of adverse events lack a verified link to that use or to the preparation itself. [Pounded flaxseed soup and reported constipation use in a Jimma maternity survey](../Cultural-and-Experiential/Personal-Reports/2021-Ahmed-Jimma-Pounded-Flaxseed-Soup-and-Constipation-During-Pregnancy.txt).

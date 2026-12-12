@@ -42,3 +42,5 @@ The [dried-date pain original-source review](../2025-2029/Food-Experiment-Dried-
 - [PMID:14139096 | Royal Apothecaries of the Tudor Period](Cultural-and-Experiential/Local-Knowledge/1964-PMID14139096-Tudor-Anise-and-Fennel-Accounts.txt)
 
 - [November 26 Round 1 original-source and access records](../../experiments/1000_see_what_sticks_food/followup/last-pairs-and-near-completion-nov26/originals-by-period.md#1960-1964)
+
+- [Pounded flaxseed and anise seed teas at a weekly market in Piaçabuçu, Brazil](Cultural-and-Experiential/Traditional-Practices/1961-Araujo-Piacabucu-Pounded-Flaxseed-and-Anise-Seed-Teas.txt).

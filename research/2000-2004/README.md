@@ -381,3 +381,5 @@ The [Finley feeding study](Source-Text/2003-PMID12949376-Finley-Corn-Oil-and-Neu
 ## November 27 later sample authenticated originals
 
 - [PMID:14640303 | Toward An Understanding of Developmental Coordination Disorder: Terminological and Diagnostic Issues](Source-Text/2003-PMC2565424-Round1-Original-Scope.txt)
+
+The [December 12 Round 3 evidence review](../../experiments/1000_see_what_sticks_food_round_3/followup/open-review-dec12/README.md#2000-2004) links the dated primary records and explains their relevance to the frozen claims.

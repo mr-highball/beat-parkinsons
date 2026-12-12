@@ -750,3 +750,29 @@ A writer reported a small overall improvement during a week of bedtime chamomile
 A respondent linked nightly pickle juice with an end to painful calf cramps. A second participant was considering it but had not reported trying it. The brine’s ingredients and the first respondent’s diagnosis were unspecified. [Pickle juice and nighttime calf cramps in a Parkinson’s community discussion](../Cultural-and-Experiential/Conversations/Capture-2026-Mayo-Connect-Pickle-Juice-and-Night-Calf-Cramps.txt).
 
 One person taking a commercial fava-derived powder with applesauce alongside usual Parkinson’s therapy described easier buttoning and fewer walking blocks. An earlier independent forum also contains a caregiver’s contrary report on the product. [Commercially published fava supplement interview on hand dexterity and freezing](../Cultural-and-Experiential/Personal-Reports/2025-AtremoPlus-Commercial-Interview-Fava-Powder-and-Hand-Dexterity.txt).
+
+The writer reported short-lived alertness followed by a crash. The post grouped coffee with an energy drink and also described nighttime medication use. [Brief alertness and a later crash after trying coffee and an energy drink](../Cultural-and-Experiential/Conversations/2026-Reddit-Coffee-Energy-Drink-and-Returning-Daytime-Sleepiness.txt).
+
+One respondent reported sleep benefit with melatonin and chamomile tea together, with no comparison for the tea alone. [Chamomile tea with melatonin in a young Parkinson’s community sleep discussion](../Cultural-and-Experiential/Conversations/2026-Reddit-Young-Parkinson-Community-Chamomile-Tea-and-Melatonin.txt).
+
+Daulat Nagar respondents described clove buds for stomach pain and listed turmeric and ginger for joint pain. Each plant entry combines several uses and preparations. [Clove buds for stomach pain and separate joint pain practices in Daulat Nagar](../Cultural-and-Experiential/Traditional-Practices/2026-Hussain-Daulat-Nagar-Clove-Buds-and-Pain-Practices.txt).
+
+The opener described little benefit from chamomile tea. The person who suggested it reported drowsiness without actually falling asleep. [Chamomile tea and drowsiness without falling asleep in an Argentine forum](../Cultural-and-Experiential/Conversations/2025-AskArgentina-Chamomile-Drowsiness-Without-Sleep-Onset.txt).
+
+One contributor associated eating pumpkin seeds while making dinner with better sleep quality even on short nights. The post does not establish roasting or a change in sleep duration. [Evening pumpkin seeds and perceived sleep quality in a perimenopause discussion](../Cultural-and-Experiential/Conversations/2025-Reddit-Evening-Pumpkin-Seeds-and-Perceived-Sleep-Quality.txt).
+
+A writer described better sleep after tea with saffron strands but also reported daytime exhaustion, headache, nausea and irritability. The comments distinguish the strands from other participants’ supplements. [Longer sleep with daytime exhaustion and headache after saffron in tea](../Cultural-and-Experiential/Conversations/2026-Reddit-Saffron-Strands-in-Tea-Sleep-and-Daytime-Exhaustion.txt).
+
+A writer reported greater comfort and a higher watch score with plain peeled kiwi than with skin-on kiwi and dark chocolate a week earlier. Both the snack and the night changed. [Kiwifruit with and without chocolate on two nights of sleep tracking](../Cultural-and-Experiential/Personal-Reports/2026-Toms-Guide-Kiwifruit-Chocolate-and-Two-Nights-of-Tracker-Scores.txt).
+
+In a Brazilian interview study, one person mentioned chamomile tea without describing a change in anxiety or depression. Perceived help with another drink came from a different interviewee. [Chamomile tea in interviews about anxiety and depression in southern Brazil](../Cultural-and-Experiential/Personal-Reports/2026-Gallina-Rio-Grande-do-Sul-Chamomile-Tea-and-Mood-Symptom-Interviews.txt).
+
+One respondent described a short improvement with morning kiwifruit. A caregiver described kiwifruit in a larger breakfast routine with continuing need for laxatives. [Two accounts of kiwifruit and constipation in a Parkinson’s forum](../Cultural-and-Experiential/Conversations/2026-Parkinsons-News-Today-Morning-Kiwifruit-and-Mixed-Breakfast-Routines.txt).
+
+The opening account links water-soaked chia with easier bowel movements and less trapped gas. A separate pain report lacks preparation details. [Water-soaked chia, easier bowel movements and a contrasting pain report](../Cultural-and-Experiential/Conversations/2025-Reddit-Water-Soaked-Chia-Constipation-Trapped-Gas-and-Pain.txt).
+
+An update on soaked chia describes daily bowel movements for a week. Other contributors report little benefit or adverse experiences with uncertain preparations and causes. [A week of perceived regularity with soaked chia and adverse bowel reports](../Cultural-and-Experiential/Conversations/2026-Reddit-Brief-Water-Soak-Chia-Weeklong-Update-and-Adverse-Bowel-Reports.txt).
+
+Two generations in Valle Imagna described lavender and chamomile infusions for sleep. The anxiety uses differed between the two groups, and the accounts do not measure symptom changes. [Lavender and chamomile infusions for sleep and anxiety across generations in Valle Imagna](../Cultural-and-Experiential/Traditional-Practices/2025-Milani-Valle-Imagna-Lavender-and-Chamomile-Infusions-for-Sleep-and-Anxiety.txt).
+
+In two Ethiopian sub-districts, informants described chewing lemon balm stems for stomachache. The field inventory distinguishes fresh and dried materials and records separate seed uses without a toasting step. [Chewed lemon balm stems and seed preparations for abdominal pain in the Yem Zone](../Cultural-and-Experiential/Traditional-Practices/2025-Lulesa-Yem-Lemon-Balm-Stems-Coriander-and-Nigella-for-Abdominal-Pain.txt).

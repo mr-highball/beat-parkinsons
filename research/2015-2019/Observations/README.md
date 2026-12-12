@@ -717,3 +717,25 @@ A writer who replaced much of their usual coffee with roasted barley tea describ
 One MS forum participant associated daily rye bread with daily bowel movements. Others described only slight improvement with linseed or chia, benefit during a combined regimen, or persistent constipation despite dietary changes. [Daily rye bread and differing responses to seeds in an MS forum](../Cultural-and-Experiential/Conversations/2019-MS-Society-Rye-Bread-Seeds-and-Constipation.txt).
 
 One third of 51 respondents with a history of bladder symptom flares identified cranberry as a perceived trigger. The questionnaire grouped fruit and juice and asked about flares as a whole. [Cranberry as a perceived bladder flare trigger in the MAPP questionnaire](../Cultural-and-Experiential/Personal-Reports/2019-Lai-MAPP-Cranberry-and-Patient-Reported-Bladder-Flares.txt).
+
+The Durgapur survey groups ripe and unripe papaya under several digestive uses. It does not specify which fruit form was eaten for constipation or whether it was cooked. [Papaya ripeness and digestive uses in the Garo Hills of Durgapur](../Cultural-and-Experiential/Traditional-Practices/2015-Khan-Durgapur-Papaya-Ripeness-and-Constipation.txt).
+
+The Bambamarca thesis lists a drink made with overnight-soaked chia for constipation. Its separate literature column discusses boiling the seeds for another complaint. [Soaked chia seed and constipation in a Bambamarca market survey](../Cultural-and-Experiential/Traditional-Practices/2018-Cruzado-Bambamarca-Soaked-Chia-Seed-and-Constipation.txt).
+
+A caregiver described occasional improvement after coffee when a parent became tired following Sinemet. The report stressed day-to-day variability and left brewing details open. [A caregiver’s account of variable alertness after coffee following Sinemet](../Cultural-and-Experiential/Conversations/2019-Reddit-Coffee-After-Sinemet-and-Variable-Daytime-Sleepiness.txt).
+
+In Dera Ismail Khan, fennel fruit was ground with other ingredients for abdominal pain. The survey cannot isolate fennel or establish symptom change. [Ground fennel in a mixed powder for abdominal pain in Dera Ismail Khan](../Cultural-and-Experiential/Traditional-Practices/2015-Tariq-Dera-Ismail-Khan-Ground-Fennel-Mixture-and-Abdominal-Pain.txt).
+
+The Azad Kashmir survey lists two kinds of fennel drink. Its detailed stomachache account specifically describes a boiled seed drink, with no grinding documented. [Fennel seed decoction for stomachache in an Azad Kashmir herbal drink survey](../Cultural-and-Experiential/Traditional-Practices/2018-Rashid-Azad-Kashmir-Fennel-Seed-Decoction-and-Stomachache.txt).
+
+The Lower Kurram inventory gives a broad plant-part label while the formulation table specifies fennel fruit. Direct and powdered forms share a list of uses including stomach pain. [Fennel fruit eaten directly or powdered in Lower Kurram accounts of stomach pain](../Cultural-and-Experiential/Traditional-Practices/2018-Hussain-Lower-Kurram-Fennel-Fruit-Powder-and-Stomach-Pain.txt).
+
+On difficult nights one writer ate ground flaxseed with a drink or cottage cheese. The account reports calm and good sleep but gives no comparison among the foods. [Ground flaxseed with different foods on nights of difficulty sleeping](../Cultural-and-Experiential/Personal-Reports/2015-Earth-Clinic-Ground-Flaxseed-and-Sleep-on-Difficult-Nights.txt).
+
+One reader associated brown rice with longer stretches of sleep during a period of nighttime urination. The reported interval does not establish fewer voids or an effect on insomnia. [Brown rice and longer stretches of sleep in a discussion of nocturia](../Cultural-and-Experiential/Conversations/2015-Earth-Clinic-Brown-Rice-Nocturia-and-Uninterrupted-Sleep.txt).
+
+One writer described sleep, leg pain and anxiety changes over three weeks of a mixed turmeric drink. The ingredients varied and the form of turmeric was unclear. [A writer’s observations on turmeric milk, sleep, leg pain and anxiety](../Cultural-and-Experiential/Personal-Reports/2017-Plaid-Zebra-Turmeric-Milk-Sleep-Leg-Pain-and-Anxiety.txt).
+
+A writer associated kiwifruit with sleepiness and poorer next-day energy. A later respondent felt sleepy without noticing more restorative sleep. Neither account verifies a proposed sleep-stage mechanism. [Bedtime kiwifruit, sleepiness and worse next-day energy](../Cultural-and-Experiential/Conversations/2019-Low-Toxin-Forum-Kiwifruit-Sleepiness-and-Next-Day-Energy.txt).
+
+The Toli Peer inventory lists eaten figs for constipation and apricots as a laxative. It leaves the condition of both fruits unspecified and repeats constipation within a single fig entry. [Eating figs for constipation and apricots as a laxative at Toli Peer](../Cultural-and-Experiential/Traditional-Practices/2017-Amjad-Toli-Peer-Fig-Fruit-and-Apricot-Uses.txt).

@@ -6790,3 +6790,51 @@ The [ESOC meeting book](Source-Text/2023-PMC11391898-ESOC-Ingredient-and-MRI-Sco
 - [Plain yogurt, kefir, mixed fruit and differing prune experiences in a Parkinson’s forum](Cultural-and-Experiential/Conversations/2023-Parkinsons-News-Today-Plain-Yogurt-Kefir-Mixed-Fruit-and-Constipation.txt).
 
 - [Different sleep experiences after the same tart cherry and magnesium drink](Cultural-and-Experiential/Personal-Reports/2024-Broadsheet-Tart-Cherry-Magnesium-and-Divergent-Sleep-Reports.txt).
+
+- [Raw and cooked papaya for constipation in Dinajpur, Bangladesh](Cultural-and-Experiential/Traditional-Practices/2023-Rifat-Dinajpur-Raw-and-Cooked-Papaya-for-Constipation.txt).
+
+- [Skin-on kiwifruit and contrasting sleep reports in a fitness tracker community](Cultural-and-Experiential/Conversations/2020-Reddit-Skin-On-Kiwifruit-and-Contrasting-Sleep-Reports.txt).
+
+- [Walnuts at bedtime and differing sleep experiences in an insomnia forum](Cultural-and-Experiential/Conversations/2024-Reddit-Walnuts-and-Uneven-Sleep-Experiences.txt).
+
+- [Faster sleep onset and later waking after chamomile tea](Cultural-and-Experiential/Conversations/2022-Reddit-Chamomile-Tea-Sleep-Onset-and-Night-Waking.txt).
+
+- [Ground clove in a toothache rinse described in Hernandeztla, Hidalgo](Cultural-and-Experiential/Traditional-Practices/2022-Huautla-Hernandeztla-Ground-Clove-Rinse-and-Toothache.txt).
+
+- [Fresh broad beans alongside medication and an abandoned attempt to balance the two](Cultural-and-Experiential/Conversations/2023-Reddit-Fresh-Broad-Beans-Medication-Overlap-and-Adverse-Effects.txt).
+
+- [Camomile tea with milk and a later banana in a discussion of early waking](Cultural-and-Experiential/Conversations/2020-Parkinsons-UK-Camomile-Milk-Banana-and-Early-Waking.txt).
+
+- [Chamomile for sleep, lemon balm for mood and clove infusion for stomachache in Croatia](Cultural-and-Experiential/Traditional-Practices/2024-Krstin-Croatia-Chamomile-Lemon-Balm-and-Clove-Uses.txt).
+
+- [Drowsiness, queasiness and reflux after a cos lettuce infusion](Cultural-and-Experiential/Personal-Reports/2021-Spinoff-Cos-Lettuce-Infusion-Drowsiness-and-Reflux.txt).
+
+- [A week of romaine lettuce drinks and no perceived improvement in sleep quality](Cultural-and-Experiential/Personal-Reports/2021-Vice-Romaine-Lettuce-Water-and-Variable-Sleep.txt).
+
+- [Bedtime tea with fresh lemon balm, relief of anxiety and morning grogginess](Cultural-and-Experiential/Conversations/2024-Reddit-Fresh-Lemon-Balm-Nettle-and-Morning-Grogginess.txt).
+
+- [Persistent difficulty settling and staying asleep despite nightly chamomile](Cultural-and-Experiential/Conversations/2024-Forocoches-Nightly-Chamomile-and-Persistent-Sleep-Difficulty.txt).
+
+- [Peppermint tea and horchata in a Kakchikel account of stomach pain](Cultural-and-Experiential/Traditional-Practices/2020-Trigueros-Mazapa-Peppermint-Tea-Horchata-and-Stomach-Pain.txt).
+
+- [Nighttime chamomile decoction for insomnia and abdominal pain in Actopan](Cultural-and-Experiential/Traditional-Practices/2020-Villanueva-Actopan-Nighttime-Chamomile-Decoction-Pain-and-Insomnia.txt).
+
+- [Chamomile flowers and lemon balm leaves in teas sold for anxiety in Bahia](Cultural-and-Experiential/Traditional-Practices/2022-Oliveira-Teixeira-de-Freitas-Chamomile-Flowers-Lemon-Balm-Leaves-and-Anxiety.txt).
+
+- [Dried chamomile for stomach pain and fresh chamomile for colic in San José Iturbide](Cultural-and-Experiential/Traditional-Practices/2023-Lara-Reimers-San-Jose-Iturbide-Dried-and-Fresh-Chamomile-for-Abdominal-Complaints.txt).
+
+- [Chamomile and caraway infusions for stomach pain in San Miguel Tecomatlán](Cultural-and-Experiential/Traditional-Practices/2024-White-Tecomatlan-Chamomile-and-Caraway-Infusions-for-Stomach-Pain.txt).
+
+- [A caregiver’s comparison of dried apricots and prune juice for constipation](Cultural-and-Experiential/Conversations/2021-Reddit-Parkinsons-Dried-Apricots-Bowel-Regularity-and-Prune-Juice.txt).
+
+- [Briefly soaked chia in pancakes and conflicting reports of stool changes](Cultural-and-Experiential/Conversations/2024-Reddit-Briefly-Soaked-Chia-in-Pancakes-and-Variable-Stool-Changes.txt).
+
+- [Overnight-soaked ground chia and flaxseed in a mixed constipation routine](Cultural-and-Experiential/Conversations/2024-Reddit-Ground-Chia-and-Flaxseed-Overnight-Mixture-and-Constipation.txt).
+
+- [Fresh and dried figs for constipation in Yerevan markets](Cultural-and-Experiential/Traditional-Practices/2020-Nanagulyan-Yerevan-Fresh-and-Dried-Figs-for-Constipation.txt).
+
+- [Raw fig fruit for constipation in southern Khyber Pakhtunkhwa](Cultural-and-Experiential/Traditional-Practices/2023-Ul-Abidin-Southern-Khyber-Pakhtunkhwa-Raw-Fig-and-Constipation.txt).
+
+- [Pounded flaxseed soup and reported constipation use in a Jimma maternity survey](Cultural-and-Experiential/Personal-Reports/2021-Ahmed-Jimma-Pounded-Flaxseed-Soup-and-Constipation-During-Pregnancy.txt).
+
+The [December 12 Round 3 evidence review](../../experiments/1000_see_what_sticks_food_round_3/followup/open-review-dec12/README.md#2020-2024) links the dated primary records and explains their relevance to the frozen claims.

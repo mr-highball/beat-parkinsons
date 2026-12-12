@@ -533,3 +533,13 @@ A respondent found dried apricots helpful and associated bran with worse constip
 Magar interviewees described an overnight spearmint leaf infusion for insomnia. Their back-pain practice involved powdered dill and garden cress seeds cooked with rice and other plants. [Spearmint leaf infusion for insomnia and a dill seed meal for back pain in Salija](../Cultural-and-Experiential/Traditional-Practices/2012-Thapa-Salija-Spearmint-Leaf-Infusion-and-Dill-Seed-Meal.txt).
 
 A Kashmir Himalaya survey distinguished warmed walnut kernel oil applied for rheumatism from oil massaged into sore limbs for muscular pain. Oral walnut preparations for memory used kernels boiled in milk. [Walnut kernel oil for painful limbs in a Kashmir Himalaya field study](../Cultural-and-Experiential/Traditional-Practices/2013-Ganie-Kashmir-Walnut-Kernel-Oil-and-Painful-Limbs.txt).
+
+A contributor used coffee to get going despite medication-associated sluggishness and reported no tremor relief. The post leaves the brewing method and any worsening unclear. [Coffee for alertness and a concern about tremor in a Parkinson’s UK fatigue discussion](../Cultural-and-Experiential/Conversations/2014-Parkinsons-UK-Coffee-Sleepiness-and-Tremor-Tradeoff.txt).
+
+In the Oeiras survey the number beside constipation denotes unprocessed papaya fruit. It gives no count of users or improvements. [Unprocessed papaya fruit for constipation in rural Oeiras, Brazil](../Cultural-and-Experiential/Traditional-Practices/2010-Oliveira-Oeiras-Papaya-Fruit-and-Constipation.txt).
+
+The Pantanal field table lists peppermint for stomachache and chamomile for colic. Its lemon balm counts combine insomnia with a separate use for high blood pressure. [Lemon balm, peppermint and chamomile infusions in the Pantanal and nearby markets](../Cultural-and-Experiential/Traditional-Practices/2011-Oliveira-Pantanal-Lemon-Balm-Peppermint-and-Chamomile-Infusions.txt).
+
+A reader distinguished less shaking on the first evening from abdominal warmth and little perceived change after bean cookies the next day. The initial cooking method and tremor type remain uncertain. [Less shaking after fava beans and a different experience with bean cookies](../Cultural-and-Experiential/Personal-Reports/2012-Parkinsons-Recovery-Fava-Beans-Cookies-and-Shaking.txt).
+
+A family member observed more hand shaking with homegrown broad beans. The prior suggestion named leaves, but the account leaves the part actually eaten and its preparation open. [A family report of increased hand shaking with homegrown broad beans](../Cultural-and-Experiential/Conversations/2013-Kadinlar-Kulubu-Broad-Beans-and-Increased-Hand-Shaking.txt).

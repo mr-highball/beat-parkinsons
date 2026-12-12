@@ -25,3 +25,5 @@ Locate Barbeau’s earliest oral-treatment reports, expand non-English coverage,
 The Japanese pepper fraction study added recorded mouse motor tone to the historical motor literature. The immediate toxicology outcomes and preparation differ from the previous period's symptom observations in people. [Original source context](../Food-Experiment-Japanese-Pepper-Motor-Toxicology.md)
 
 Gotoh’s 1960 paper continues the 1955–1956 bark work. The routes are local application or injection. At one dose, the original prose and Table 1 give differing accounts of the response. Both remain in the dated source note. [Earlier bark records](../../1955-1959/Food-Experiment-Japanese-Pepper-Bark-Preparations.md)
+
+An herbal seller’s inventory describes pounding flaxseed before making tea for constipation. It does not say whether the seed solids were swallowed. [Pounded flaxseed and anise seed teas at a weekly market in Piaçabuçu, Brazil](../Cultural-and-Experiential/Traditional-Practices/1961-Araujo-Piacabucu-Pounded-Flaxseed-and-Anise-Seed-Teas.txt).

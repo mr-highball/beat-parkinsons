@@ -829,3 +829,13 @@ The [2005 neuroscience proceedings](Source-Text/2005-PMC2565472-Round1-Proceedin
 - [Lettuce and lemon balm uses reported by Colombians in London](Cultural-and-Experiential/Traditional-Practices/2008-Ceuterick-London-Colombian-Lettuce-Lemon-Balm-and-Calming-Uses.txt).
 
 - [Nigella seed preparations and arthritis in the Mujib region](Cultural-and-Experiential/Traditional-Practices/2008-Hudaib-Mujib-Nigella-Seed-Preparations-and-Arthritis.txt).
+
+- [Fresh lemon balm for insomnia and two infusions for stomach pain in southern Ecuador](Cultural-and-Experiential/Traditional-Practices/2006-Tene-Loja-Zamora-Chinchipe-Lemon-Balm-Chamomile-and-Peppermint.txt).
+
+- [Partial relief and persistent shaking after boiled fava beans in an essential tremor account](Cultural-and-Experiential/Personal-Reports/2009-Earth-Clinic-Boiled-Fava-Beans-and-Persistent-Essential-Tremor.txt).
+
+- [Falling asleep after a warm drink of chamomile tea and milk](Cultural-and-Experiential/Personal-Reports/2007-Earth-Clinic-Chamomile-Tea-Milk-and-Sleep-Onset.txt).
+
+- [Fresh and dried basil in evening infusions for insomnia](Cultural-and-Experiential/Personal-Reports/2009-Earth-Clinic-Fresh-and-Dried-Basil-Infusions-for-Sleep.txt).
+
+- [Prolonged wakefulness after a bedtime drink with turmeric, honey and black pepper](Cultural-and-Experiential/Personal-Reports/2009-Earth-Clinic-Turmeric-Milk-and-Prolonged-Wakefulness.txt).
